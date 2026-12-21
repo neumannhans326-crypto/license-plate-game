@@ -6,7 +6,6 @@ import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
 import kotlinx.coroutines.flow.Flow
-import java.util.List
 
 @Dao
 interface KennzeichenDao {
@@ -14,11 +13,11 @@ interface KennzeichenDao {
     @Query("SELECT * FROM kennzeichen ORDER BY kuerzel ASC")
     fun getAll(): Flow<List<KennzeichenEntity>>
 
-    @Query("SELECT * FROM kennzeichen WHERE kuerzel = :kuerzel")
+    @Query("SELECT * FROM kennzeichen WHERE kuerzel = :kuerzel LIMIT 1")
     fun getByKuerzel(kuerzel: String): Flow<KennzeichenEntity?>
 
-    @Query("SELECT * FROM kennzeichen WHERE kuerzel = :kuerzel")
-    fun getByKuerzelSync(kuerzel: String): KennzeichenEntity?
+    @Query("SELECT * FROM kennzeichen WHERE kuerzel = :kuerzel LIMIT 1")
+    suspend fun getByKuerzelSync(kuerzel: String): KennzeichenEntity?
 
     @Query("SELECT * FROM kennzeichen WHERE kuerzel LIKE :query OR stadt LIKE :query OR bundesland LIKE :query ORDER BY kuerzel ASC")
     fun search(query: String): Flow<List<KennzeichenEntity>>

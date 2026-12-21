@@ -6,7 +6,6 @@ import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
 import kotlinx.coroutines.flow.Flow
-import java.util.List
 
 @Dao
 interface PlayerDao {
@@ -18,9 +17,9 @@ interface PlayerDao {
     fun getById(id: Long): Flow<PlayerEntity?>
 
     @Query("SELECT * FROM players WHERE id = :id LIMIT 1")
-    fun getByIdSync(id: Long): PlayerEntity?
+    suspend fun getByIdSync(id: Long): PlayerEntity?
 
-    @Query("SELECT * FROM players WHERE name = :name")
+    @Query("SELECT * FROM players WHERE name = :name LIMIT 1")
     fun getByName(name: String): Flow<PlayerEntity?>
 
     @Query("SELECT COUNT(*) FROM players WHERE aktiv = 1")

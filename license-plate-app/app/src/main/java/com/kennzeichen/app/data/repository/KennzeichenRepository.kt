@@ -3,7 +3,6 @@ package com.kennzeichen.app.data.repository
 import com.kennzeichen.app.data.database.AppDatabase
 import com.kennzeichen.app.data.database.KennzeichenEntity
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.map
 
 class KennzeichenRepository(private val database: AppDatabase) {
 
@@ -36,35 +35,47 @@ class KennzeichenRepository(private val database: AppDatabase) {
     }
 
     fun calculatePunkte(kennzeichen: KennzeichenEntity): Int {
-        // Sonderfall BÜS = 100 Punkte
-        if (kennzeichen.kuerzel == "BÜS" || kennzeichen.kuerzel == "BUS") {
+        // Sonderfall BÜS (Büsingen am Hochrhein) = 100 Punkte
+        if (kennzeichen.kuerzel.equals("BÜS", ignoreCase = true) || kennzeichen.kuerzel.equals("BUS", ignoreCase = true)) {
             return 100
         }
 
-        // Basispunkte basierend auf KFZ-Zahl (seltenere Kennzeichen = mehr Punkte)
-        val kfz = kennzeichen.kfz ?: kennzeichen.gesamt ?: 0
+        // Basispunkte basierend auf der Kennzeichen-Größe (seltener = mehr Punkte).
+        // Fällt auf die Einwohnerzahl zurück, solange keine Kfz-Zahlen gepflegt sind.
+        val groesse = firstPositive(kennzeichen.kfz, kennzeichen.gesamt, kennzeichen.bevoelkerung)
 
         return when {
-            kfz <= 10000 -> 10
-            kfz <= 50000 -> 8
-            kfz <= 100000 -> 6
-            kfz <= 200000 -> 4
-            kfz <= 500000 -> 2
+            groesse <= 10_000 -> 10
+            groesse <= 50_000 -> 8
+            groesse <= 100_000 -> 6
+            groesse <= 200_000 -> 4
+            groesse <= 500_000 -> 2
             else -> 1
         }
     }
 
     fun getKennzeichenInfo(kennzeichen: KennzeichenEntity): String {
-        val stadt = kennzeichen.stadt
-        val kfz = kennzeichen.kfz ?: kennzeichen.gesamt ?: 0
-        return "$stadt ist das Kennzeichen der Stadt $stadt, es gibt ${formatNumber(kfz)} Fahrzeuge mit diesem Kennzeichen."
+        val parts = mutableListOf<String>()
+        parts += "${kennzeichen.kuerzel} steht für ${kennzeichen.stadt} (${kennzeichen.bundesland}, ${kennzeichen.typ})"
+        val bewohner = kennzeichen.bevoelkerung
+        if (bewohner != null && bewohner > 0) {
+            parts += "${formatNumber(bewohner)} Einwohner"
+        }
+        val flaeche = kennzeichen.flaeche
+        if (flaeche != null && flaeche > 0) {
+            parts += "${flaeche.toInt()} km²"
+        }
+        return parts.joinToString(" · ") + "."
     }
 
+    private fun firstPositive(vararg values: Int?): Int =
+        values.firstOrNull { it != null && it > 0 } ?: 0
+
     private fun formatNumber(number: Int): String {
-        return if (number >= 1000000) {
-            "${number / 1000000}M"
-        } else if (number >= 1000) {
-            "${number / 1000}K"
+        return if (number >= 1_000_000) {
+            "${number / 1_000_000}M"
+        } else if (number >= 1_000) {
+            "${number / 1_000}K"
         } else {
             number.toString()
         }

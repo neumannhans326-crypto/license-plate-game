@@ -5,8 +5,6 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import kotlinx.coroutines.flow.Flow
-import java.time.LocalDateTime
-import java.util.List
 
 @Dao
 interface ScannedKennzeichenDao {
@@ -14,11 +12,11 @@ interface ScannedKennzeichenDao {
     @Query("SELECT * FROM scanned_kennzeichen ORDER BY timestamp DESC")
     fun getAll(): Flow<List<ScannedKennzeichenEntity>>
 
-    @Query("SELECT * FROM scanned_kennzeichen WHERE kennzeichen = :kennzeichen")
+    @Query("SELECT * FROM scanned_kennzeichen WHERE kennzeichen = :kennzeichen LIMIT 1")
     fun getByKennzeichen(kennzeichen: String): Flow<ScannedKennzeichenEntity?>
 
-    @Query("SELECT * FROM scanned_kennzeichen WHERE kennzeichen = :kennzeichen")
-    fun getByKennzeichenSync(kennzeichen: String): ScannedKennzeichenEntity?
+    @Query("SELECT * FROM scanned_kennzeichen WHERE kennzeichen = :kennzeichen LIMIT 1")
+    suspend fun getByKennzeichenSync(kennzeichen: String): ScannedKennzeichenEntity?
 
     @Query("SELECT * FROM scanned_kennzeichen WHERE playerId = :playerId ORDER BY timestamp DESC")
     fun getByPlayer(playerId: Long): Flow<List<ScannedKennzeichenEntity>>

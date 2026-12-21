@@ -2,10 +2,8 @@ package com.kennzeichen.app.data.database
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import kotlinx.serialization.Serializable
 
 @Entity(tableName = "kennzeichen")
-@Serializable
 data class KennzeichenEntity(
     @PrimaryKey val kuerzel: String,
     val stadt: String,

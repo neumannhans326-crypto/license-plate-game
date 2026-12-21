@@ -74,18 +74,18 @@ BRB;Brandenburg an der Havel;Brandenburg;Stadt;70000;229;BRB 1;BRB 9999;true;fal
 BRG;Burg;Sachsen-Anhalt;Landkreis;90000;1416;BRG 1;BRG 9999;false;true;false;false;false;0;0;0;0;0;0;0
 BRK;Bad Brückenau;Bayern;Landkreis;100000;569;BRK 1;BRK 9999;false;true;false;false;false;0;0;0;0;0;0;0
 BRL;Braunlage;Niedersachsen;Landkreis;50000;1056;BRL 1;BRL 9999;false;true;false;false;false;0;0;0;0;0;0;0
-BRV;Bremervörde;Niedersachsen;Landkreis=160000;1056;BRV 1;BRV 9999;false;true;false;false;false;0;0;0;0;0;0;0
+BRV;Bremervörde;Niedersachsen;Landkreis;160000;1056;BRV 1;BRV 9999;false;true;false;false;false;0;0;0;0;0;0;0
 BS;Braunschweig;Niedersachsen;Stadt;250000;192;BS 1;BS 9999;true;false;false;false;false;0;0;0;0;0;0;0
-BSB;Bersenbrück;Niedersachsen;Landkreis=360000;2121;BSB 1;BSB 9999;false;true;false;false;false;0;0;0;0;0;0;0
-BSK;Beeskow;Brandenburg;Landkreis=180000;2566;BSK 1;BSK 9999;false;true;false;false;false;0;0;0;0;0;0;0
-BT;Bayreuth;Bayern;Stadt=75000;66;BT 1;BT 9999;true;true;false;false;false;0;0;0;0;0;0;0
-BTF;Bitterfeld;Sachsen-Anhalt;Landkreis=160000;770;BTF 1;BTF 9999;false;true;false;false;false;0;0;0;0;0;0;0
-BÜD;Büdingen;Hessen;Landkreis=300000;1100;BÜD 1;BÜD 9999;false;true;false;false;false;0;0;0;0;0;0;0
-BUL;Burglengenfeld;Bayern;Landkreis=170000;1388;BUL 1;BUL 9999;false;true;false;false;false;0;0;0;0;0;0;0
-BÜR;Büren;Nordrhein-Westfalen;Landkreis=300000;1975;BÜR 1;BÜR 9999;false;true;false;false;false;0;0;0;0;0;0;0
-BÜS;Büsingen am Hochrhein;Baden-Württemberg;Gemeinde=1500;12;BÜS 1;BÜS 9999;true;false;false;false;false;0;0;0;0;0;0;0
-BÜZ;Bützow;Mecklenburg-Vorpommern;Landkreis=220000;2356;BÜZ 1;BÜZ 9999;false;true;false;false;false;0;0;0;0;0;0;0
-BW;Bundeswasserstraßen;bundesweit;Bundesweit=0;0;BW 1;BW 9999;false;false;false;false;true;0;0;0;0;0;0;0
-BWL;Baden-Württemberg Landtag;Baden-Württemberg;Landesregierung=0;0;BWL 1;BWL 9999;false;false;false;false;true;0;0;0;0;0;0;0
-BYL;Bayern Landtag;Bayern;Landesregierung=0;0;BYL 1;BYL 9999;false;false;false;false;true;0;0;0;0;0;0;0
-BZ;Bautzen;Sachsen;Landkreis=300000;2391;BZ 1;BZ 9999;false;true;false;false;false;0;0;0;0;0;0;0
+BSB;Bersenbrück;Niedersachsen;Landkreis;360000;2121;BSB 1;BSB 9999;false;true;false;false;false;0;0;0;0;0;0;0
+BSK;Beeskow;Brandenburg;Landkreis;180000;2566;BSK 1;BSK 9999;false;true;false;false;false;0;0;0;0;0;0;0
+BT;Bayreuth;Bayern;Stadt;75000;66;BT 1;BT 9999;true;true;false;false;false;0;0;0;0;0;0;0
+BTF;Bitterfeld;Sachsen-Anhalt;Landkreis;160000;770;BTF 1;BTF 9999;false;true;false;false;false;0;0;0;0;0;0;0
+BÜD;Büdingen;Hessen;Landkreis;300000;1100;BÜD 1;BÜD 9999;false;true;false;false;false;0;0;0;0;0;0;0
+BUL;Burglengenfeld;Bayern;Landkreis;170000;1388;BUL 1;BUL 9999;false;true;false;false;false;0;0;0;0;0;0;0
+BÜR;Büren;Nordrhein-Westfalen;Landkreis;300000;1975;BÜR 1;BÜR 9999;false;true;false;false;false;0;0;0;0;0;0;0
+BÜS;Büsingen am Hochrhein;Baden-Württemberg;Gemeinde;1500;12;BÜS 1;BÜS 9999;true;false;false;false;false;0;0;0;0;0;0;0
+BÜZ;Bützow;Mecklenburg-Vorpommern;Landkreis;220000;2356;BÜZ 1;BÜZ 9999;false;true;false;false;false;0;0;0;0;0;0;0
+BW;Bundeswasserstraßen;bundesweit;Bundesweit;0;0;BW 1;BW 9999;false;false;false;false;true;0;0;0;0;0;0;0
+BWL;Baden-Württemberg Landtag;Baden-Württemberg;Landesregierung;0;0;BWL 1;BWL 9999;false;false;false;false;true;0;0;0;0;0;0;0
+BYL;Bayern Landtag;Bayern;Landesregierung;0;0;BYL 1;BYL 9999;false;false;false;false;true;0;0;0;0;0;0;0
+BZ;Bautzen;Sachsen;Landkreis;300000;2391;BZ 1;BZ 9999;false;true;false;false;false;0;0;0;0;0;0;0
