@@ -3,7 +3,6 @@ package com.kennzeichen.app.data.repository
 import com.kennzeichen.app.data.database.AppDatabase
 import com.kennzeichen.app.data.database.ScannedKennzeichenEntity
 import kotlinx.coroutines.flow.Flow
-import java.time.LocalDateTime
 
 class ScannedRepository(private val database: AppDatabase) {
 
@@ -24,7 +23,7 @@ class ScannedRepository(private val database: AppDatabase) {
             kennzeichen = kennzeichen,
             playerId = playerId,
             punkte = punkte,
-            timestamp = LocalDateTime.now()
+            timestamp = System.currentTimeMillis()
         )
         return dao.insert(entity)
     }
@@ -33,7 +32,7 @@ class ScannedRepository(private val database: AppDatabase) {
         dao.deleteAll()
     }
 
-    fun getTotalPoints(): Flow<Int> = dao.getTotalPoints()
+    fun getTotalPoints(): Flow<Int?> = dao.getTotalPoints()
 
     fun getScannedCount(): Flow<Int> = dao.getScannedCount()
 }

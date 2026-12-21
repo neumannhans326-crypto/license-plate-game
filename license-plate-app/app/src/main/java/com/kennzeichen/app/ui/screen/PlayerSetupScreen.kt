@@ -1,39 +1,47 @@
 package com.kennzeichen.app.ui.screen
 
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.focus.FocusDirection
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.kennzeichen.app.ui.viewmodel.PlayerSetupViewModel
 import com.kennzeichen.app.ui.component.PrimaryButton
 import com.kennzeichen.app.ui.component.PlayerNameInput
-import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.input.KeyboardCapitalization
+import com.kennzeichen.app.ui.viewmodel.PlayerSetupViewModel
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PlayerSetupScreen(
     onStartGame: (List<String>) -> Unit
 ) {
     val viewModel: PlayerSetupViewModel = viewModel()
-    val playerNames by viewModel.playerNames.collectAsStateWithLifecycle()
-    val newPlayerName by remember { mutableStateOf("") }
-    val focusedField by remember { mutableStateOf(-1) }
+    val playerNames by viewModel.playerNames.collectAsState()
     val focusManager = LocalFocusManager.current
 
     Column(
-        modifier = Modifier.fillMaxSize().padding(24.dp),
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
+        Spacer(modifier = Modifier.height(24.dp))
+
         Text(
             text = "Kennzeichen-Spiel",
             fontSize = 32.sp,
@@ -55,17 +63,11 @@ fun PlayerSetupScreen(
                 PlayerNameInput(
                     name = name,
                     index = index,
-                    isFocused = focusedField == index,
                     onNameChange = { newName ->
                         viewModel.updatePlayerName(index, newName)
                     },
                     onRemove = {
-                        if (playerNames.size > 1) {
-                            viewModel.removePlayer(index)
-                        }
-                    },
-                    onFocusChange = { hasFocus ->
-                        focusedField = if (hasFocus) index else -1
+                        viewModel.removePlayer(index)
                     },
                     onNext = {
                         if (index == playerNames.size - 1) {
@@ -82,7 +84,6 @@ fun PlayerSetupScreen(
             PrimaryButton(
                 text = "Spieler hinzufügen",
                 onClick = { viewModel.addPlayer() },
-                modifier = Modifier.fillMaxWidth(),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = MaterialTheme.colorScheme.secondaryContainer,
                     contentColor = MaterialTheme.colorScheme.onSecondaryContainer
@@ -93,9 +94,8 @@ fun PlayerSetupScreen(
         Spacer(modifier = Modifier.height(24.dp))
 
         PrimaryButton(
-            text = "Spiel starten (${playerNames.size} Spieler)",
+            text = "Spiel starten (${playerNames.count { it.isNotBlank() }} Spieler)",
             onClick = { onStartGame(playerNames.filter { it.isNotBlank() }) },
-            modifier = Modifier.fillMaxWidth(),
             enabled = playerNames.any { it.isNotBlank() }
         )
     }
