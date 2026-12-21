@@ -44,9 +44,22 @@ license-plate-app/
 
 ## Build
 
+Requirements: JDK 17 and an Android SDK (set `ANDROID_HOME` or create
+`license-plate-app/local.properties` with `sdk.dir=/path/to/android-sdk`).
+
 ```bash
 cd license-plate-app
-./gradlew assembleDebug
+sh gradlew assembleDebug        # or ./gradlew if the file is executable
+```
+
+The APK is written to `license-plate-app/app/build/outputs/apk/debug/app-debug.apk`.
+
+On the first start the app copies the 90 license plates from
+`assets/kennzeichen.csv` into the Room database. The launcher icons are not
+checked in as binaries – generate them once with:
+
+```bash
+python3 tools/generate_icons.py   # requires Pillow
 ```
 
 ## License
