@@ -8,3 +8,5 @@ build/
 .externalNativeBuild
 .cxx
 *.keystore
+/license-plate-app/local.properties
+*.apk

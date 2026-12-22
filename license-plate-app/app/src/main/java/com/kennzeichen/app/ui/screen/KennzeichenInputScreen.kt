@@ -3,25 +3,32 @@ package com.kennzeichen.app.ui.screen
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
+import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.kennzeichen.app.ui.component.KeyboardButton
 
 @Composable
 fun KennzeichenInputScreen(
@@ -50,55 +57,49 @@ fun KennzeichenInputScreen(
             )
         }
 
-        // Input display
-        Card(
+        // License plate input using the device's native system keyboard.
+        // The field is focused automatically when the screen opens, so the
+        // system keyboard appears without a tap.
+        val focusRequester = remember { FocusRequester() }
+        LaunchedEffect(Unit) {
+            focusRequester.requestFocus()
+        }
+
+        TextField(
+            value = inputText,
+            onValueChange = { newValue -> onTextChange(filterPlateInput(newValue)) },
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 24.dp),
-            elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
-        ) {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(80.dp)
-                    .padding(16.dp),
-                contentAlignment = Alignment.Center
-            ) {
+                .padding(horizontal = 24.dp)
+                .focusRequester(focusRequester),
+            singleLine = true,
+            textStyle = TextStyle(
+                fontSize = 48.sp,
+                fontWeight = FontWeight.Bold,
+                letterSpacing = 8.sp,
+                textAlign = TextAlign.Center,
+                color = MaterialTheme.colorScheme.primary
+            ),
+            placeholder = {
                 Text(
-                    text = inputText.ifEmpty { "— — —" },
+                    text = "— — —",
                     fontSize = 48.sp,
                     fontWeight = FontWeight.Bold,
                     letterSpacing = 8.sp,
-                    textAlign = TextAlign.Center,
-                    color = if (inputText.isNotEmpty())
-                        MaterialTheme.colorScheme.primary
-                    else
-                        MaterialTheme.colorScheme.onSurfaceVariant
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
-            }
-        }
-
-        // Keyboard
-        Keyboard(
-            onKeyPress = { key ->
-                when (key) {
-                    "BACKSPACE" -> {
-                        if (inputText.isNotEmpty()) {
-                            onTextChange(inputText.dropLast(1))
-                        }
-                    }
-                    "ENTER" -> onSubmit()
-                    else -> {
-                        if (inputText.length < 6 && key.matches(Regex("[A-ZÄÖÜ]"))) {
-                            onTextChange(inputText + key)
-                        }
-                    }
-                }
             },
-            modifier = Modifier
-                .fillMaxWidth()
-                .weight(1f)
-                .padding(horizontal = 8.dp)
+            keyboardOptions = KeyboardOptions(
+                keyboardType = KeyboardType.Text,
+                imeAction = ImeAction.Done
+            ),
+            keyboardActions = KeyboardActions(
+                onDone = { onSubmit() }
+            ),
+            colors = TextFieldDefaults.colors(
+                focusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+                unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant
+            )
         )
 
         // Back button
@@ -115,42 +116,11 @@ fun KennzeichenInputScreen(
     }
 }
 
-@Composable
-fun Keyboard(
-    onKeyPress: (String) -> Unit,
-    modifier: Modifier = Modifier
-) {
-    val rows = listOf(
-        "Q W E R T Z U I O P".split(" "),
-        "A S D F G H J K L".split(" "),
-        "Ä Y X C V B N M".split(" "),
-        listOf("Ü", "Ö", "BACKSPACE", "ENTER")
-    )
-
-    Column(
-        modifier = modifier,
-        verticalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        rows.forEachIndexed { rowIndex, row ->
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .weight(1f),
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                row.forEach { key ->
-                    val isWide = key == "BACKSPACE" || key == "ENTER"
-                    KeyboardButton(
-                        text = key,
-                        onClick = { onKeyPress(key) },
-                        modifier = Modifier
-                            .weight(if (isWide) 2f else 1f)
-                            .height(56.dp),
-                        isWide = isWide
-                    )
-                }
-            }
-        }
-    }
-}
+/**
+ * Keeps only the characters valid for a license plate input:
+ * A-Z and the German umlauts Ä, Ö, Ü, uppercased, max 6 characters.
+ */
+private fun filterPlateInput(input: String): String =
+    input.uppercase()
+        .filter { it in 'A'..'Z' || it == 'Ä' || it == 'Ö' || it == 'Ü' }
+        .take(6)
