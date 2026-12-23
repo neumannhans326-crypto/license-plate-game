@@ -31,7 +31,6 @@ import com.kennzeichen.app.ui.screen.MainViewModel
 import com.kennzeichen.app.ui.screen.PlayerSelectionScreen
 import com.kennzeichen.app.ui.screen.PlayerSetupScreen
 import com.kennzeichen.app.ui.screen.ScanResultDialog
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
@@ -62,16 +61,23 @@ class MainActivity : ComponentActivity() {
         loadInitialData()
     }
 
-    /** Seeds the Room database from the bundled CSV on first start. */
+    /**
+     * Seeds the Room database from the bundled CSV on first start and re-seeds it
+     * whenever the app is upgraded to a version whose CSV contains more entries
+     * than the database currently holds (e.g. v1.0.2 with the complete 736-code
+     * catalog on top of an older v1.0.0/v1.0.1 install).
+     */
     private fun loadInitialData() {
         lifecycleScope.launch {
-            val count = database.kennzeichenDao().getCount().first()
-            if (count == 0) {
-                val loader = DataLoader(this@MainActivity)
-                val kennzeichenList = loader.loadKennzeichenData()
-                if (kennzeichenList.isNotEmpty()) {
-                    database.kennzeichenDao().insertAll(kennzeichenList)
-                }
+            val loader = DataLoader(this@MainActivity)
+            val kennzeichenList = loader.loadKennzeichenData()
+            if (kennzeichenList.isEmpty()) return@launch
+            val count = database.kennzeichenDao().getCountSync()
+            if (count < kennzeichenList.size) {
+                // stale or missing catalog: replace it with the current bundled one.
+                // Player and scanned-plate data is kept.
+                database.kennzeichenDao().deleteAll()
+                database.kennzeichenDao().insertAll(kennzeichenList)
             }
         }
     }

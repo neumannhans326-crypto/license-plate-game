@@ -34,6 +34,9 @@ interface KennzeichenDao {
     @Query("SELECT COUNT(*) FROM kennzeichen")
     fun getCount(): Flow<Int>
 
+    @Query("SELECT COUNT(*) FROM kennzeichen")
+    suspend fun getCountSync(): Int
+
     @Query("SELECT COUNT(*) FROM kennzeichen WHERE istGefunden = 1")
     fun getGefundenCount(): Flow<Int>
 
