@@ -47,8 +47,9 @@ private fun Modifier.picture(name: String, night: Boolean, draw: DrawScope.(nigh
         onDrawBehind { drawImage(bitmap) }
     }
 
-/** Colors of the sky by day, from top to horizon. */
+/** Colors of the sky, from top to horizon. */
 internal val DaySky = listOf(Color(0xFF6FA3C8), Color(0xFFA9C8DA), Color(0xFFDDE6E6))
+internal val NightSky = listOf(Color(0xFF050912), Color(0xFF101B2E), Color(0xFF26364A))
 
 /** Sky, mountains, a forest edge, a field and the meadow the signs stand in. */
 @Composable
@@ -56,7 +57,7 @@ fun Modifier.landscape(): Modifier = picture("landscape", LocalDayNight.current.
     val w = size.width
     val h = size.height
     val horizon = h * 0.76f
-    val sky = if (night) listOf(Color(0xFF050912), Color(0xFF101B2E), Color(0xFF26364A)) else DaySky
+    val sky = if (night) NightSky else DaySky
     drawRect(Brush.verticalGradient(sky, endY = horizon))
     if (night) {
         repeat(110) {

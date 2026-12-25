@@ -332,7 +332,7 @@ fun Roadside(content: @Composable () -> Unit) {
     Box(Modifier.fillMaxSize()) {
         // own layer: stays still while the signs scroll
         Box(Modifier.fillMaxSize().landscape())
-        if (!night) DriftingClouds(Modifier.fillMaxSize())
+        DriftingClouds(night, Modifier.fillMaxSize())
         BoxWithConstraints(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
             val signsHeight = maxHeight - 64.dp - 34.dp
             Column(

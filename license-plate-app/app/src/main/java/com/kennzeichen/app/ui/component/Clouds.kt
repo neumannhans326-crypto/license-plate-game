@@ -102,12 +102,14 @@ private fun List<Puff>.surface(from: Vec, way: Vec): Vec {
 private val FineBall by lazy { Ball(6) }
 private val CoarseBall by lazy { Ball(4) }
 
-private val Lit = Color(0xFFFFFBF4)
-private val Middle = Color(0xFFDCDBDB)
-private val Shade = Color(0xFF9FB1C0)
+/** Colors of the clouds, from the underside to the side that is lit by the sun or the moon. */
+private class Lighting(val shade: Color, val middle: Color, val lit: Color)
+
+private val DayLight = Lighting(Color(0xFF9FB1C0), Color(0xFFDCDBDB), Color(0xFFFFFBF4))
+private val MoonLight = Lighting(Color(0xFF1B2738), Color(0xFF34455B), Color(0xFF66798F))
 
 /** Draws a cloud whose underside is centered at [base]. [haze] from 0 to 1 lets it fade into the [sky]. */
-private fun DrawScope.cloud(base: Offset, width: Float, shape: CloudShape, seed: Int, haze: Float, sky: Color) {
+private fun DrawScope.cloud(base: Offset, width: Float, shape: CloudShape, seed: Int, haze: Float, sky: Color, colors: Lighting) {
     val random = Random(seed)
     val puffs = puffs(shape)
     val mesh = if (shape == CloudShape.SMALL) CoarseBall else FineBall
@@ -136,8 +138,8 @@ private fun DrawScope.cloud(base: Offset, width: Float, shape: CloudShape, seed:
             val height = (a.y + b.y + c.y) / 3f
             val light = 0.08f + 0.8f * normal.dot(Sun).coerceAtLeast(0f) + 0.2f * normal.y +
                 0.28f * (height / 0.6f).coerceIn(0f, 1f) + (random.nextFloat() - 0.5f) * 0.1f
-            val color = if (light < 0.55f) mix(Shade, Middle, (light / 0.55f).coerceIn(0f, 1f))
-            else mix(Middle, Lit, ((light - 0.55f) / 0.62f).coerceIn(0f, 1f))
+            val color = if (light < 0.55f) mix(colors.shade, colors.middle, (light / 0.55f).coerceIn(0f, 1f))
+            else mix(colors.middle, colors.lit, ((light - 0.55f) / 0.62f).coerceIn(0f, 1f))
             facets += Facet(a, b, c, mix(color, sky, haze).toArgb())
         }
     }
@@ -161,7 +163,14 @@ private val Drifters = listOf(
     Drifter(0.23f, 0.094f, 0.42f, CloudShape.TOWER, 3, 0f, 5f)
 )
 
-private data class CloudKey(val seed: Int, val width: Int)
+// by night only a few small ones, so that the stars stay visible
+private val NightDrifters = listOf(
+    Drifter(0.78f, 0.66f, 0.14f, CloudShape.SMALL, 6, 0.25f, 2.4f),
+    Drifter(0.4f, 0.625f, 0.25f, CloudShape.LONG, 5, 0.1f, 3.2f),
+    Drifter(0.32f, 0.07f, 0.2f, CloudShape.TOWER, 3, 0f, 4f)
+)
+
+private data class CloudKey(val seed: Int, val width: Int, val night: Boolean)
 
 /** Finished clouds, so that changing screens does not calculate them again. */
 private val cloudPictures = LruCache<CloudKey, ImageBitmap>(10)
@@ -176,7 +185,7 @@ private const val TICK_MS = 33L
  * only while the app is visible, and stand still when animations are switched off in the system.
  */
 @Composable
-internal fun DriftingClouds(modifier: Modifier = Modifier) {
+internal fun DriftingClouds(night: Boolean, modifier: Modifier = Modifier) {
     var seconds by remember { mutableStateOf((SystemClock.uptimeMillis() - driftStart) / 1000f) }
     LaunchedEffect(Unit) {
         if (coroutineContext[MotionDurationScale]?.scaleFactor == 0f) return@LaunchedEffect
@@ -190,7 +199,7 @@ internal fun DriftingClouds(modifier: Modifier = Modifier) {
     Spacer(
         modifier.graphicsLayer().drawWithCache {
             val unit = minOf(size.width, size.height * 0.6f)
-            val clouds = Drifters.map { it to cloudPicture(it, unit * it.width) }
+            val clouds = (if (night) NightDrifters else Drifters).map { it to cloudPicture(it, unit * it.width, night) }
             onDrawBehind {
                 clouds.forEach { (cloud, picture) ->
                     val way = size.width + picture.width
@@ -205,15 +214,15 @@ internal fun DriftingClouds(modifier: Modifier = Modifier) {
 /** Where the underside of a cloud is in its picture. */
 private const val UNDERSIDE = 0.9f
 
-private fun CacheDrawScope.cloudPicture(cloud: Drifter, width: Float): ImageBitmap {
-    val key = CloudKey(cloud.seed, width.toInt())
+private fun CacheDrawScope.cloudPicture(cloud: Drifter, width: Float, night: Boolean): ImageBitmap {
+    val key = CloudKey(cloud.seed, width.toInt(), night)
     cloudPictures[key]?.let { return it }
     val picture = ImageBitmap((width * 1.12f).toInt().coerceAtLeast(1), (width * 0.52f).toInt().coerceAtLeast(1))
     val area = Size(picture.width.toFloat(), picture.height.toFloat())
     CanvasDrawScope().draw(this, layoutDirection, Canvas(picture), area) {
         cloud(
             Offset(area.width / 2f, area.height * UNDERSIDE), width, cloud.shape, cloud.seed, cloud.haze,
-            if (cloud.y < 0.4f) DaySky[0] else DaySky[1]
+            (if (night) NightSky else DaySky)[if (cloud.y < 0.4f) 0 else 1], if (night) MoonLight else DayLight
         )
     }
     cloudPictures.put(key, picture)
