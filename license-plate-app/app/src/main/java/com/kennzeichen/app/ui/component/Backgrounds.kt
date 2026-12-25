@@ -18,7 +18,6 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
 import androidx.compose.ui.graphics.drawscope.DrawScope
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -69,9 +68,12 @@ fun Modifier.landscape(): Modifier = picture("landscape", LocalDayNight.current.
             )
         }
     } else {
-        cloud(Offset(w * 0.2f, h * 0.09f), w * 0.2f, random)
-        cloud(Offset(w * 0.72f, h * 0.55f), w * 0.26f, random)
-        cloud(Offset(w * 0.08f, h * 0.62f), w * 0.2f, random)
+        val unit = minOf(w, h * 0.6f)
+        cloud(Offset(w * 0.23f, h * 0.094f), unit * 0.42f, CloudShape.TOWER, 3, 0f, sky[0])
+        cloud(Offset(w * 0.6f, h * 0.05f), unit * 0.17f, CloudShape.SMALL, 8, 0.12f, sky[0])
+        cloud(Offset(w * 0.76f, h * 0.655f), unit * 0.5f, CloudShape.LONG, 5, 0.12f, sky[1])
+        cloud(Offset(w * 0.12f, h * 0.7f), unit * 0.34f, CloudShape.TOWER, 12, 0.22f, sky[1])
+        cloud(Offset(w * 0.47f, h * 0.715f), unit * 0.16f, CloudShape.SMALL, 6, 0.32f, sky[1])
     }
 
     val haze = if (night) Color(0xFF1B2838) else Color(0xFF9DB4B4)
@@ -93,15 +95,6 @@ fun Modifier.landscape(): Modifier = picture("landscape", LocalDayNight.current.
     grass(h * 0.835f, night, random)
 }
 
-private fun DrawScope.cloud(center: Offset, width: Float, random: Random) {
-    repeat(16) {
-        val dx = random.nextFloat() * 2f - 1f
-        val r = width * (0.16f + 0.2f * (1f - dx * dx) * random.nextFloat() + 0.08f)
-        val c = center + Offset(dx * width * 0.75f, (random.nextFloat() - 0.6f) * width * 0.16f)
-        drawCircle(Brush.radialGradient(listOf(Color.White.copy(alpha = 0.34f), Color.Transparent), c, r), r, c)
-    }
-}
-
 private fun DrawScope.ridge(y: Float, amplitude: Float, waves: Float) = Path().apply {
     moveTo(0f, size.height)
     for (i in 0..40) {
@@ -112,14 +105,24 @@ private fun DrawScope.ridge(y: Float, amplitude: Float, waves: Float) = Path().a
     close()
 }
 
+/**
+ * Mixes two opaque colors. The lerp of Compose converts to another color space each time, which is
+ * noticeable for the thousands of blades, leaves and triangles of the landscape.
+ */
+internal fun mix(from: Color, to: Color, amount: Float) = Color(
+    red = from.red + (to.red - from.red) * amount,
+    green = from.green + (to.green - from.green) * amount,
+    blue = from.blue + (to.blue - from.blue) * amount
+)
+
 /** Edge of a forest. Every crown is a heap of leaves, lit from the upper right. */
 private fun DrawScope.forest(base: Float, treeHeight: Float, color: Color, random: Random) {
-    drawRect(lerp(color, Color.Black, 0.35f), Offset(0f, base - treeHeight * 0.5f), Size(size.width, treeHeight * 0.55f))
+    drawRect(mix(color, Color.Black, 0.35f), Offset(0f, base - treeHeight * 0.5f), Size(size.width, treeHeight * 0.55f))
     var x = -treeHeight
     while (x < size.width + treeHeight) {
         val r = treeHeight * (0.4f + random.nextFloat() * 0.45f)
         val c = Offset(x, base - r * (0.75f + random.nextFloat() * 0.3f))
-        val leaves = lerp(color, if (random.nextBoolean()) Color.Black else Color(0xFF9A9A4A), random.nextFloat() * 0.16f)
+        val leaves = mix(color, if (random.nextBoolean()) Color.Black else Color(0xFF9A9A4A), random.nextFloat() * 0.16f)
         repeat(34) { i ->
             val t = i / 34f
             // from the dark lower left to the bright upper right
@@ -128,7 +131,7 @@ private fun DrawScope.forest(base: Float, treeHeight: Float, color: Color, rando
             if (dx * dx + dy * dy < 0.85f) {
                 val light = ((dx - dy) * 0.5f + t - 0.5f).coerceIn(-0.6f, 0.6f)
                 drawCircle(
-                    if (light > 0) lerp(leaves, Color.White, light * 0.22f) else lerp(leaves, Color.Black, -light * 0.55f),
+                    if (light > 0) mix(leaves, Color.White, light * 0.22f) else mix(leaves, Color.Black, -light * 0.55f),
                     r * (0.16f + random.nextFloat() * 0.2f), c + Offset(dx * r, dy * r)
                 )
             }
@@ -167,7 +170,7 @@ internal fun DrawScope.blade(foot: Offset, length: Float, lean: Float, width: Fl
 private fun DrawScope.grass(top: Float, night: Boolean, random: Random) {
     val colors = GrassColors(night)
     val depth = size.height - top
-    drawRect(Brush.verticalGradient(listOf(lerp(colors.average, colors.shadow, 0.15f), colors.shadow), top, size.height), Offset(0f, top))
+    drawRect(Brush.verticalGradient(listOf(mix(colors.average, colors.shadow, 0.15f), colors.shadow), top, size.height), Offset(0f, top))
     // tufts from back to front, without visible rows; each one stands in its own shadow
     val tufts = 1500
     repeat(tufts) { i ->
@@ -179,7 +182,7 @@ private fun DrawScope.grass(top: Float, night: Boolean, random: Random) {
         val width = (0.9f + 2.9f * near).dp.toPx()
         val spread = length * 0.55f
         drawOval(colors.shadow.copy(alpha = 0.16f + 0.16f * t), Offset(x - spread, y - spread * 0.45f), Size(spread * 2f, spread * 0.7f))
-        val tone = lerp(colors.average, colors.pick(random), 0.45f + 0.55f * t)
+        val tone = mix(colors.average, colors.pick(random), 0.45f + 0.55f * t)
         val blades = 4 + random.nextInt(3)
         repeat(blades) { k ->
             val side = k / (blades - 1f) * 2f - 1f
@@ -188,7 +191,7 @@ private fun DrawScope.grass(top: Float, night: Boolean, random: Random) {
                 Offset(x + side * width * 1.7f, y + random.nextFloat() * width), l,
                 l * (side * 0.42f + (random.nextFloat() - 0.35f) * 0.3f),
                 width * (0.65f + random.nextFloat() * 0.6f),
-                lerp(tone, if (random.nextBoolean()) colors.shadow else Color.White, random.nextFloat() * 0.18f)
+                mix(tone, if (random.nextBoolean()) colors.shadow else Color.White, random.nextFloat() * 0.18f)
             )
         }
     }
