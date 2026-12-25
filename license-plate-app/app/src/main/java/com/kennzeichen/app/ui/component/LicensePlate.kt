@@ -67,10 +67,10 @@ fun PlateFrame(
     height: Dp,
     modifier: Modifier = Modifier,
     seals: Boolean = false,
+    shade: Float = LocalSignTones.current.shade,
     content: @Composable RowScope.() -> Unit
 ) {
     val night = LocalDayNight.current.night
-    val shade = LocalSignTones.current.shade
     Row(
         modifier = modifier.height(height).drawWithContent {
             drawContent()

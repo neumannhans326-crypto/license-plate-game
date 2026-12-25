@@ -49,8 +49,8 @@ class DayNight(val night: Boolean, val toggle: () -> Unit)
 val LocalDayNight = staticCompositionLocalOf { DayNight(false) {} }
 
 /**
- * Colors of the signs that stand outdoors. By night they keep their colors, only darker. The album is
- * read indoors and always uses [SignColors].
+ * Colors of the signs. By night they keep their colors, only darker: outdoors and in the detail dialog
+ * of the album.
  */
 class SignTones(
     val blue: Color, val onBlue: Color,
@@ -82,7 +82,7 @@ private val NightSigns = SignTones(
 
 val LocalSignTones = staticCompositionLocalOf { DaySigns }
 
-/** Everything in [content] stands outdoors and gets dark by night. */
+/** Signs and plates in [content] get dark by night, like the ones standing outdoors. */
 @Composable
 fun Outdoors(content: @Composable () -> Unit) {
     CompositionLocalProvider(LocalSignTones provides if (LocalDayNight.current.night) NightSigns else DaySigns, content = content)
@@ -91,14 +91,16 @@ fun Outdoors(content: @Composable () -> Unit) {
 private val NightColors = darkColorScheme(
     primary = SignColors.Yellow,
     onPrimary = SignColors.Black,
-    background = Color(0xFF26251F),
-    onBackground = Color(0xFFEDE8DA),
-    surface = Color(0xFF34332C),
-    onSurface = Color(0xFFEDE8DA),
-    surfaceVariant = Color(0xFF45433A),
-    onSurfaceVariant = Color(0xFFB9B29C),
+    // the album at night: blue ink cardboard, cream ink, a little gold
+    secondary = Color(0xFFBFA970),
+    background = Color(0xFF1D2B40),
+    onBackground = Color(0xFFE9E1CB),
+    surface = Color(0xFF283A56),
+    onSurface = Color(0xFFE9E1CB),
+    surfaceVariant = Color(0xFF344765),
+    onSurfaceVariant = Color(0xFFBAC4D6),
     surfaceTint = Color.Transparent,
-    outline = Color(0xFF858069),
+    outline = Color(0xFF8291AD),
     error = Color(0xFFFF8F80),
     onError = SignColors.Black
 )

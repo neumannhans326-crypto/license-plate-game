@@ -48,6 +48,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -71,7 +72,8 @@ import com.kennzeichen.app.ui.component.paper
 import com.kennzeichen.app.ui.component.plateTextStyle
 import com.kennzeichen.app.ui.formatFoundAt
 import com.kennzeichen.app.ui.theme.LocalDayNight
-import com.kennzeichen.app.ui.theme.SignColors
+import com.kennzeichen.app.ui.theme.LocalSignTones
+import com.kennzeichen.app.ui.theme.Outdoors
 import com.kennzeichen.app.ui.theme.StatusBarIcons
 import java.text.Collator
 import java.util.Locale
@@ -209,7 +211,11 @@ private fun Contents(pages: List<AlbumPage>, onOpen: (Int) -> Unit) {
                 // the count is measured first, so a long name wraps and never squeezes it
                 Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
                     Text(page.title.breakable(), style = MaterialTheme.typography.titleMedium, color = ink)
-                    val dots = MaterialTheme.colorScheme.outline
+                    val dots = if (LocalDayNight.current.night) {
+                        MaterialTheme.colorScheme.secondary.copy(alpha = 0.7f)
+                    } else {
+                        MaterialTheme.colorScheme.outline
+                    }
                     Canvas(Modifier.weight(1f).height(2.dp).padding(horizontal = 6.dp)) {
                         drawLine(
                             dots,
@@ -251,7 +257,9 @@ private fun PageHeader(title: String, count: String) {
                 }
             }
         }
-        Box(Modifier.fillMaxWidth().height(4.dp).background(ink))
+        // the rule under the headline is printed in gold on the dark page
+        val rule = if (LocalDayNight.current.night) MaterialTheme.colorScheme.secondary else ink
+        Box(Modifier.fillMaxWidth().height(4.dp).background(rule))
     }
 }
 
@@ -280,16 +288,17 @@ private fun StickerPage(page: AlbumPage, onSelect: (String) -> Unit) {
             }
         }
         items(page.entries, key = { it.kuerzel }, contentType = { "slot" }) { entry ->
-            Slot(entry) { onSelect(entry.kuerzel) }
+            Slot(entry, field = !recent) { onSelect(entry.kuerzel) }
         }
     }
 }
 
-/** Empty dashed field in the album; a found plate is stuck on top, a little crooked. */
+/** Dashed field in the album, left out without [field]; a found plate lies on top, a little crooked. */
 @Composable
-private fun Slot(entry: AlbumEntry, onClick: () -> Unit) {
+private fun Slot(entry: AlbumEntry, field: Boolean, onClick: () -> Unit) {
     val found = entry.fund != null
     val outline = MaterialTheme.colorScheme.outline
+    val night = LocalDayNight.current.night
     Box(
         Modifier
             .fillMaxWidth()
@@ -301,6 +310,9 @@ private fun Slot(entry: AlbumEntry, onClick: () -> Unit) {
                 .fillMaxSize()
                 .clearAndSetSemantics { contentDescription = entry.kuerzel + if (found) ", gefunden" else ", fehlt" }
                 .drawBehind {
+                    if (!field) return@drawBehind
+                    // at night a field lies a little deeper than the page
+                    if (night) drawRoundRect(Color.Black.copy(alpha = 0.14f), cornerRadius = CornerRadius(4.dp.toPx()))
                     drawRoundRect(
                         outline,
                         cornerRadius = CornerRadius(4.dp.toPx()),
@@ -312,8 +324,11 @@ private fun Slot(entry: AlbumEntry, onClick: () -> Unit) {
                 },
             contentAlignment = Alignment.Center
         ) {
-            Text(entry.kuerzel, style = MaterialTheme.typography.titleLarge, color = outline, maxLines = 1)
-            if (found) Sticker(entry.kuerzel)
+            if (found) {
+                Sticker(entry.kuerzel)
+            } else {
+                Text(entry.kuerzel, style = MaterialTheme.typography.titleLarge, color = outline, maxLines = 1)
+            }
         }
     }
 }
@@ -332,17 +347,31 @@ private fun Sticker(code: String) {
     ) {
         val seals = code.length <= 2
         val height = fitPlateHeight(code, maxWidth - 6.dp, 50.dp, seals)
-        Box(
-            Modifier
+        // at night the plate is dimmed only slightly, so that it does not glare but stays white
+        val night = LocalDayNight.current.night
+        PlateFrame(
+            height = height,
+            modifier = Modifier
+                .padding(horizontal = 3.dp)
                 .fillMaxWidth()
-                .drawBehind { drawRect(Color.Black.copy(alpha = 0.25f), Offset(1.dp.toPx(), 2.dp.toPx()), size) }
-                .background(Color(0xFFFFFEF8))
-                .padding(3.dp)
+                .drawBehind {
+                    // soft shadow in the shape of the plate, built from a few layers
+                    val corner = size.height * 0.11f
+                    repeat(4) { i ->
+                        val grow = i * 0.9f.dp.toPx()
+                        drawRoundRect(
+                            Color.Black.copy(alpha = if (night) 0.16f else 0.08f),
+                            Offset(1.dp.toPx() - grow, 2.5f.dp.toPx() - grow),
+                            Size(size.width + 2 * grow, size.height + 2 * grow),
+                            CornerRadius(corner + grow)
+                        )
+                    }
+                },
+            seals = seals,
+            shade = if (night) 0.14f else 0f
         ) {
-            PlateFrame(height = height, modifier = Modifier.fillMaxWidth(), seals = seals) {
-                Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
-                    Text(code, maxLines = 1, softWrap = false, style = plateTextStyle(height))
-                }
+            Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+                Text(code, maxLines = 1, softWrap = false, style = plateTextStyle(height))
             }
         }
     }
@@ -355,45 +384,50 @@ private fun PlateDialog(entry: AlbumEntry, onDismiss: () -> Unit, onWikipedia: (
     val region = if (entry.bundesland == "bundesweit") "Bundesweit" else entry.bundesland
     val points = if (entry.punkte == 1) "1 Punkt" else "${entry.punkte} Punkte"
     Dialog(onDismissRequest = onDismiss) {
-        Sign(
-            color = if (fund != null) SignColors.Yellow else SignColors.White,
-            contentColor = SignColors.Black,
-            modifier = Modifier.padding(bottom = 6.dp).widthIn(max = 380.dp).fillMaxWidth()
-        ) {
-            Column(
-                Modifier
-                    .fillMaxWidth()
-                    .padding(8.dp)
-                    .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 12.dp, vertical = 10.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(8.dp)
+        // the same sign as outdoors, dimmed by night
+        Outdoors {
+            val tones = LocalSignTones.current
+            val ink = if (fund != null) tones.onYellow else tones.onWhite
+            Sign(
+                color = if (fund != null) tones.yellow else tones.white,
+                contentColor = ink,
+                modifier = Modifier.padding(bottom = 6.dp).widthIn(max = 380.dp).fillMaxWidth()
             ) {
-                if (fund != null) {
-                    BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                        val seals = entry.kuerzel.length <= 2
-                        LicensePlate(
-                            entry.kuerzel,
-                            height = fitPlateHeight(entry.kuerzel, maxWidth, 72.dp, seals),
-                            seals = seals
-                        )
-                    }
-                    FittingText(entry.stadt, MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center)
-                    DialogText(region)
-                    DialogText(points)
-                    DialogText("${fund.playerName}, ${formatFoundAt(fund.timestamp)}")
-                } else {
-                    FittingText(entry.kuerzel, MaterialTheme.typography.displaySmall, textAlign = TextAlign.Center)
-                    FittingText("Noch nicht gefunden", MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
-                    DialogText(points)
-                    DialogText(region)
-                }
-                FlowRow(
-                    Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)
+                Column(
+                    Modifier
+                        .fillMaxWidth()
+                        .padding(8.dp)
+                        .verticalScroll(rememberScrollState())
+                        .padding(horizontal = 12.dp, vertical = 10.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    if (fund != null) DialogButton("Wikipedia") { onWikipedia(entry.stadt) }
-                    DialogButton("Schließen", onDismiss)
+                    if (fund != null) {
+                        BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                            val seals = entry.kuerzel.length <= 2
+                            LicensePlate(
+                                entry.kuerzel,
+                                height = fitPlateHeight(entry.kuerzel, maxWidth, 72.dp, seals),
+                                seals = seals
+                            )
+                        }
+                        FittingText(entry.stadt, MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center)
+                        DialogText(region)
+                        DialogText(points)
+                        DialogText("${fund.playerName}, ${formatFoundAt(fund.timestamp)}")
+                    } else {
+                        FittingText(entry.kuerzel, MaterialTheme.typography.displaySmall, textAlign = TextAlign.Center)
+                        FittingText("Noch nicht gefunden", MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
+                        DialogText(points)
+                        DialogText(region)
+                    }
+                    FlowRow(
+                        Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)
+                    ) {
+                        if (fund != null) DialogButton("Wikipedia", ink) { onWikipedia(entry.stadt) }
+                        DialogButton("Schließen", ink, onDismiss)
+                    }
                 }
             }
         }
@@ -406,12 +440,12 @@ private fun DialogText(text: String) {
 }
 
 @Composable
-private fun DialogButton(text: String, onClick: () -> Unit) {
+private fun DialogButton(text: String, color: Color, onClick: () -> Unit) {
     TextButton(
         onClick = onClick,
         modifier = Modifier.heightIn(min = 48.dp),
         shape = MaterialTheme.shapes.small,
-        colors = ButtonDefaults.textButtonColors(contentColor = SignColors.Black)
+        colors = ButtonDefaults.textButtonColors(contentColor = color)
     ) {
         Text(text, style = MaterialTheme.typography.labelLarge)
     }
