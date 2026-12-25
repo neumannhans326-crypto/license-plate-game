@@ -3,19 +3,43 @@ package com.kennzeichen.app.ui.screen
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.kennzeichen.app.data.database.AppDatabase
 import com.kennzeichen.app.data.database.KennzeichenEntity
-import com.kennzeichen.app.data.database.PlayerEntity
 import com.kennzeichen.app.data.repository.KennzeichenRepository
 import com.kennzeichen.app.data.repository.PlayerRepository
 import com.kennzeichen.app.data.repository.ScannedRepository
-import kotlinx.coroutines.flow.MutableStateFlow
+import com.kennzeichen.app.ui.PlayerStanding
+import com.kennzeichen.app.ui.buildStandings
+import com.kennzeichen.app.ui.formatFoundAt
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import java.text.SimpleDateFormat
-import java.util.Date
 import java.util.Locale
+
+enum class Screen { STANDINGS, ADD_PLAYERS, INPUT, ALBUM }
+
+sealed interface ScanResult {
+    data class Success(val kennzeichen: KennzeichenEntity, val punkte: Int) : ScanResult
+    data class AlreadyScanned(val kennzeichen: String, val playerName: String, val foundAt: String) : ScanResult
+    data class NotFound(val kennzeichen: String) : ScanResult
+}
+
+data class AlbumEntry(
+    val kuerzel: String,
+    val stadt: String,
+    val bundesland: String,
+    val punkte: Int,
+    val fund: AlbumFund?
+)
+
+data class AlbumFund(val playerName: String, val playerColor: Color?, val timestamp: Long)
 
 class MainViewModel(
     private val database: AppDatabase,
@@ -26,137 +50,98 @@ class MainViewModel(
     private val playerRepository = PlayerRepository(database)
     private val scannedRepository = ScannedRepository(database)
 
-    private val _players = MutableStateFlow<List<PlayerEntity>>(emptyList())
-    val players = _players
+    /** null until the database has answered, so that the setup screen does not flash on start. */
+    val standings: StateFlow<List<PlayerStanding>?> =
+        combine(playerRepository.getAll(), scannedRepository.getAll(), ::buildStandings)
+            .stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
-    private val _selectedPlayerId = mutableStateOf<Long?>(null)
-    var selectedPlayerId: Long?
-        get() = _selectedPlayerId.value
-        set(value) {
-            _selectedPlayerId.value = value
-        }
-
-    private val _inputText = mutableStateOf("")
-    var inputText: String
-        get() = _inputText.value
-        set(value) {
-            _inputText.value = value
-        }
-
-    private val _scanResult = MutableStateFlow<ScanResult?>(null)
-    val scanResult = _scanResult
-
-    private val _lastScannedKennzeichen = MutableStateFlow<String?>(null)
-    var lastScannedKennzeichen: String?
-        get() = _lastScannedKennzeichen.value
-        set(value) {
-            _lastScannedKennzeichen.value = value
-        }
-
-    init {
-        loadPlayers()
-    }
-
-    private fun loadPlayers() {
-        viewModelScope.launch {
-            playerRepository.getAll().collect { playerList ->
-                _players.value = playerList
-                val currentSelection = _selectedPlayerId.value
-                if (playerList.none { it.id == currentSelection }) {
-                    _selectedPlayerId.value = playerList.firstOrNull()?.id
-                }
+    /**
+     * The whole catalog with its finds. Finds come from the scanned plates and not from
+     * KennzeichenEntity.istGefunden, because re-seeding the catalog clears that flag.
+     */
+    val album: StateFlow<List<AlbumEntry>> =
+        combine(kennzeichenRepository.getAll(), scannedRepository.getAll(), playerRepository.getAll()) { catalog, scans, players ->
+            val scanByCode = scans.associateBy { it.kennzeichen }
+            val playerById = buildStandings(players, scans).associateBy { it.id }
+            catalog.map { entry ->
+                val scan = scanByCode[entry.kuerzel]
+                AlbumEntry(
+                    kuerzel = entry.kuerzel,
+                    stadt = entry.stadt,
+                    bundesland = entry.bundesland,
+                    punkte = scan?.punkte ?: kennzeichenRepository.calculatePunkte(entry),
+                    fund = scan?.let {
+                        val player = playerById[it.playerId]
+                        AlbumFund(player?.name ?: UNKNOWN_PLAYER, player?.color, it.timestamp)
+                    }
+                )
             }
         }
-    }
+            .flowOn(Dispatchers.Default)
+            .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
 
-    fun addPlayer(name: String) {
-        val trimmed = name.trim()
-        if (trimmed.isEmpty()) return
+    var screen by mutableStateOf(Screen.STANDINGS)
+    var selectedPlayerId by mutableStateOf<Long?>(null)
+        private set
+    var inputText by mutableStateOf("")
+    var scanResult by mutableStateOf<ScanResult?>(null)
+        private set
+
+    private var submitting = false
+
+    fun addPlayers(names: List<String>) {
         viewModelScope.launch {
-            val id = playerRepository.createPlayer(trimmed)
-            if (id != -1L) {
-                _selectedPlayerId.value = id
-            }
+            names.forEach { playerRepository.createPlayer(it) }
+            screen = Screen.STANDINGS
         }
     }
 
     fun deletePlayer(id: Long) {
-        viewModelScope.launch {
-            playerRepository.deletePlayer(id)
-        }
+        viewModelScope.launch { playerRepository.deletePlayer(id) }
     }
 
-    fun selectPlayer(id: Long) {
-        _selectedPlayerId.value = id
+    fun startInput(playerId: Long) {
+        selectedPlayerId = playerId
+        inputText = ""
+        screen = Screen.INPUT
     }
 
     fun onKennzeichenInput(kennzeichen: String) {
-        val cleaned = kennzeichen.trim().uppercase(Locale.getDefault())
-        if (cleaned.isEmpty()) return
-
-        val selectedId = _selectedPlayerId.value ?: return
-
+        val cleaned = kennzeichen.trim().uppercase(Locale.GERMANY)
+        val playerId = selectedPlayerId ?: return
+        // a double tap must not count the same plate twice
+        if (cleaned.isEmpty() || submitting) return
+        submitting = true
         viewModelScope.launch {
-            // Duplikate erkennen (ohne Abzug) – wie im README beschrieben
-            val existingScan = scannedRepository.isScanned(cleaned)
-            if (existingScan) {
-                val scannedEntity = database.scannedKennzeichenDao().getByKennzeichenSync(cleaned)
-                val playerName = scannedEntity?.let { database.playerDao().getByIdSync(it.playerId)?.name } ?: "Jemand"
-                val timeStr = scannedEntity?.let { formatTime(it.timestamp) } ?: "unbekannt"
-                _scanResult.value = ScanResult.AlreadyScanned(playerName, timeStr, cleaned)
-                return@launch
+            try {
+                scanResult = scan(cleaned, playerId)
+            } finally {
+                submitting = false
             }
-
-            val kennzeichenEntity = database.kennzeichenDao().getByKuerzelSync(cleaned)
-            if (kennzeichenEntity == null) {
-                _scanResult.value = ScanResult.NotFound(cleaned)
-                return@launch
-            }
-
-            val punkte = kennzeichenRepository.calculatePunkte(kennzeichenEntity)
-            val info = kennzeichenRepository.getKennzeichenInfo(kennzeichenEntity)
-
-            scannedRepository.addScanned(cleaned, selectedId, punkte)
-            kennzeichenRepository.markAsFound(cleaned, System.currentTimeMillis(), null, null)
-            playerRepository.addPoints(selectedId, punkte)
-
-            _lastScannedKennzeichen.value = cleaned
-            _scanResult.value = ScanResult.Success(kennzeichenEntity, punkte, info)
         }
     }
 
-    fun dismissScanResult() {
-        _scanResult.value = null
-        _inputText.value = ""
+    private suspend fun scan(code: String, playerId: Long): ScanResult {
+        // duplicates are reported but cost no points
+        database.scannedKennzeichenDao().getByKennzeichenSync(code)?.let { earlier ->
+            val name = database.playerDao().getByIdSync(earlier.playerId)?.name ?: UNKNOWN_PLAYER
+            return ScanResult.AlreadyScanned(code, name, formatFoundAt(earlier.timestamp))
+        }
+        val entry = database.kennzeichenDao().getByKuerzelSync(code) ?: return ScanResult.NotFound(code)
+        val punkte = kennzeichenRepository.calculatePunkte(entry)
+        scannedRepository.addScanned(code, playerId, punkte)
+        kennzeichenRepository.markAsFound(code, System.currentTimeMillis(), null, null)
+        playerRepository.addPoints(playerId, punkte)
+        return ScanResult.Success(entry, punkte)
     }
 
-    private fun formatTime(timestampMillis: Long): String =
-        SimpleDateFormat("HH:mm", Locale.getDefault()).format(Date(timestampMillis))
+    fun dismissScanResult(next: Screen) {
+        scanResult = null
+        inputText = ""
+        screen = next
+    }
 
-    data class ScanResult(
-        val type: ScanResultType,
-        val kennzeichenEntity: KennzeichenEntity? = null,
-        val punkte: Int = 0,
-        val info: String = "",
-        val playerName: String = "",
-        val time: String = "",
-        val kennzeichen: String = ""
-    ) {
-        sealed class ScanResultType {
-            object Success : ScanResultType()
-            object AlreadyScanned : ScanResultType()
-            object NotFound : ScanResultType()
-        }
-
-        companion object {
-            fun Success(kennzeichenEntity: KennzeichenEntity, punkte: Int, info: String) =
-                ScanResult(ScanResultType.Success, kennzeichenEntity, punkte, info)
-
-            fun AlreadyScanned(playerName: String, time: String, kennzeichen: String) =
-                ScanResult(ScanResultType.AlreadyScanned, playerName = playerName, time = time, kennzeichen = kennzeichen)
-
-            fun NotFound(kennzeichen: String) =
-                ScanResult(ScanResultType.NotFound, kennzeichen = kennzeichen)
-        }
+    private companion object {
+        const val UNKNOWN_PLAYER = "Jemand"
     }
 }

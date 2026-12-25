@@ -1,0 +1,418 @@
+package com.kennzeichen.app.ui.screen
+
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.ExperimentalTextApi
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
+import com.kennzeichen.app.ui.component.LicensePlate
+import com.kennzeichen.app.ui.component.PlateFrame
+import com.kennzeichen.app.ui.component.Sign
+import com.kennzeichen.app.ui.component.fitPlateHeight
+import com.kennzeichen.app.ui.component.paper
+import com.kennzeichen.app.ui.component.plateTextStyle
+import com.kennzeichen.app.ui.formatFoundAt
+import com.kennzeichen.app.ui.theme.LocalDayNight
+import com.kennzeichen.app.ui.theme.SignColors
+import com.kennzeichen.app.ui.theme.StatusBarIcons
+import java.text.Collator
+import java.util.Locale
+import kotlinx.coroutines.launch
+
+/** One page of the album. */
+private class AlbumPage(val key: String, val title: String, val entries: List<AlbumEntry>) {
+    val found = entries.count { it.fund != null }
+}
+
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+fun AlbumScreen(entries: List<AlbumEntry>, onBack: () -> Unit, onWikipedia: (String) -> Unit) {
+    var selectedCode by rememberSaveable { mutableStateOf<String?>(null) }
+
+    // "Zuletzt gefunden" first, then one page per Bundesland; the table of contents comes before them
+    val pages = remember(entries) {
+        val collator = Collator.getInstance(Locale.GERMANY)
+        val recent = entries.filter { it.fund != null }.sortedByDescending { it.fund?.timestamp }
+        val regions = entries.groupBy { it.bundesland }
+            .toList()
+            .sortedWith { a, b ->
+                val last = (a.first == "bundesweit").compareTo(b.first == "bundesweit")
+                if (last != 0) last else collator.compare(a.first, b.first)
+            }
+            .map { (name, list) ->
+                AlbumPage(
+                    key = "land:$name",
+                    title = if (name == "bundesweit") "Bundesweit" else name,
+                    entries = list.sortedWith { a, b -> collator.compare(a.kuerzel, b.kuerzel) }
+                )
+            }
+        listOf(AlbumPage("recent", "Zuletzt gefunden", recent)) + regions
+    }
+    val pageCount = pages.size + 1
+    val pager = rememberPagerState { pageCount }
+    val scope = rememberCoroutineScope()
+
+    BackHandler {
+        if (pager.currentPage > 0) scope.launch { pager.scrollToPage(0) } else onBack()
+    }
+    StatusBarIcons(dark = !LocalDayNight.current.night)
+
+    val ink = MaterialTheme.colorScheme.onBackground
+    Box(Modifier.fillMaxSize().paper()) {
+        Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
+            Row(
+                Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Box(
+                    Modifier.heightIn(min = 48.dp).clickable(role = Role.Button, onClick = onBack),
+                    contentAlignment = Alignment.CenterStart
+                ) {
+                    Text("‹ Rangliste", style = MaterialTheme.typography.titleMedium, color = ink)
+                }
+                Text(
+                    "${pages.first().entries.size} von ${entries.size}",
+                    style = MaterialTheme.typography.titleMedium,
+                    color = ink
+                )
+            }
+            HorizontalPager(
+                state = pager,
+                modifier = Modifier.weight(1f).fillMaxWidth(),
+                key = { index -> if (index == 0) "toc" else pages.getOrNull(index - 1)?.key ?: index }
+            ) { index ->
+                if (index == 0) {
+                    Contents(pages) { target -> scope.launch { pager.scrollToPage(target) } }
+                } else {
+                    val page = pages.getOrNull(index - 1)
+                    if (page != null) StickerPage(page) { selectedCode = it }
+                }
+            }
+            val current = pager.currentPage
+            fun title(index: Int) = if (index == 0) "Sammelalbum" else pages.getOrNull(index - 1)?.title.orEmpty()
+            Row(Modifier.fillMaxWidth().height(48.dp).padding(horizontal = 16.dp)) {
+                PageLink(
+                    text = if (current > 0) "‹ " + title(current - 1) else "",
+                    align = Alignment.CenterStart,
+                    enabled = current > 0,
+                    modifier = Modifier.weight(1f)
+                ) { scope.launch { pager.animateScrollToPage(current - 1) } }
+                PageLink(
+                    text = if (current < pageCount - 1) title(current + 1) + " ›" else "",
+                    align = Alignment.CenterEnd,
+                    enabled = current < pageCount - 1,
+                    modifier = Modifier.weight(1f)
+                ) { scope.launch { pager.animateScrollToPage(current + 1) } }
+            }
+        }
+    }
+
+    val selected = remember(entries, selectedCode) { entries.firstOrNull { it.kuerzel == selectedCode } }
+    if (selected != null) {
+        PlateDialog(selected, onDismiss = { selectedCode = null }, onWikipedia = onWikipedia)
+    }
+}
+
+@Composable
+private fun PageLink(text: String, align: Alignment, enabled: Boolean, modifier: Modifier, onClick: () -> Unit) {
+    Box(
+        modifier.height(48.dp).clickable(enabled = enabled, role = Role.Button, onClick = onClick).padding(horizontal = 4.dp),
+        contentAlignment = align
+    ) {
+        Text(
+            text,
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.onBackground,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
+    }
+}
+
+/** Table of contents. [onOpen] gets the pager index of the chosen page. */
+@Composable
+private fun Contents(pages: List<AlbumPage>, onOpen: (Int) -> Unit) {
+    val ink = MaterialTheme.colorScheme.onBackground
+    LazyColumn(
+        Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, bottom = 16.dp)
+    ) {
+        item(key = "header") { PageHeader("Sammelalbum", "") }
+        itemsIndexed(pages, key = { _, page -> page.key }) { index, page ->
+            val count = if (index == 0) "${page.found}" else "${page.found} von ${page.entries.size}"
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .clickable(role = Role.Button) { onOpen(index + 1) }
+                    .heightIn(min = 48.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                // the count is measured first, so a long name wraps and never squeezes it
+                Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
+                    Text(page.title.breakable(), style = MaterialTheme.typography.titleMedium, color = ink)
+                    val dots = MaterialTheme.colorScheme.outline
+                    Canvas(Modifier.weight(1f).height(2.dp).padding(horizontal = 6.dp)) {
+                        drawLine(
+                            dots,
+                            Offset(0f, size.height / 2),
+                            Offset(size.width, size.height / 2),
+                            2.dp.toPx(),
+                            pathEffect = PathEffect.dashPathEffect(floatArrayOf(2.dp.toPx(), 4.dp.toPx()))
+                        )
+                    }
+                }
+                Text(count, style = MaterialTheme.typography.titleMedium, color = ink, maxLines = 1)
+            }
+        }
+    }
+}
+
+/** Headline with a count on the same baseline, or below if both do not fit, and a thick line. */
+@OptIn(ExperimentalTextApi::class)
+@Composable
+private fun PageHeader(title: String, count: String) {
+    val ink = MaterialTheme.colorScheme.onBackground
+    val titleStyle = MaterialTheme.typography.headlineLarge
+    val countStyle = MaterialTheme.typography.titleLarge
+    val measurer = rememberTextMeasurer()
+    Column(Modifier.fillMaxWidth().padding(bottom = 8.dp)) {
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            val needed = measurer.measure(AnnotatedString(title), titleStyle).size.width +
+                measurer.measure(AnnotatedString(count), countStyle).size.width +
+                with(LocalDensity.current) { 16.dp.roundToPx() }
+            if (needed <= constraints.maxWidth) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                    Text(title, style = titleStyle, color = ink, modifier = Modifier.alignByBaseline())
+                    Text(count, style = countStyle, color = ink, modifier = Modifier.alignByBaseline())
+                }
+            } else {
+                Column(Modifier.fillMaxWidth()) {
+                    FittingText(title, titleStyle.copy(color = ink))
+                    if (count.isNotEmpty()) Text(count, style = countStyle, color = ink)
+                }
+            }
+        }
+        Box(Modifier.fillMaxWidth().height(4.dp).background(ink))
+    }
+}
+
+@Composable
+private fun StickerPage(page: AlbumPage, onSelect: (String) -> Unit) {
+    val recent = page.key == "recent"
+    LazyVerticalGrid(
+        columns = GridCells.Adaptive(104.dp),
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 16.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        item(key = "header", span = { GridItemSpan(maxLineSpan) }, contentType = "header") {
+            PageHeader(page.title, if (recent) "" else "${page.found} von ${page.entries.size}")
+        }
+        if (page.entries.isEmpty()) {
+            item(key = "empty", span = { GridItemSpan(maxLineSpan) }, contentType = "empty") {
+                Text(
+                    "Noch keine Kennzeichen eingeklebt.",
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onBackground,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth().padding(vertical = 32.dp)
+                )
+            }
+        }
+        items(page.entries, key = { it.kuerzel }, contentType = { "slot" }) { entry ->
+            Slot(entry) { onSelect(entry.kuerzel) }
+        }
+    }
+}
+
+/** Empty dashed field in the album; a found plate is stuck on top, a little crooked. */
+@Composable
+private fun Slot(entry: AlbumEntry, onClick: () -> Unit) {
+    val found = entry.fund != null
+    val outline = MaterialTheme.colorScheme.outline
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .height(62.dp)
+            .clickable(role = Role.Button, onClick = onClick)
+    ) {
+        Box(
+            Modifier
+                .fillMaxSize()
+                .clearAndSetSemantics { contentDescription = entry.kuerzel + if (found) ", gefunden" else ", fehlt" }
+                .drawBehind {
+                    drawRoundRect(
+                        outline,
+                        cornerRadius = CornerRadius(4.dp.toPx()),
+                        style = Stroke(
+                            1.5.dp.toPx(),
+                            pathEffect = PathEffect.dashPathEffect(floatArrayOf(5.dp.toPx(), 4.dp.toPx()))
+                        )
+                    )
+                },
+            contentAlignment = Alignment.Center
+        ) {
+            Text(entry.kuerzel, style = MaterialTheme.typography.titleLarge, color = outline, maxLines = 1)
+            if (found) Sticker(entry.kuerzel)
+        }
+    }
+}
+
+@Composable
+private fun Sticker(code: String) {
+    // pseudo random, but the same for a code every time
+    val mix = remember(code) { code.hashCode() * -1640531535 }
+    BoxWithConstraints(
+        Modifier.fillMaxWidth().graphicsLayer {
+            rotationZ = ((mix ushr 8) % 81) / 10f - 4f
+            translationX = (((mix ushr 16) % 5) - 2).dp.toPx()
+            translationY = (((mix ushr 24) % 5) - 2).dp.toPx()
+        },
+        contentAlignment = Alignment.Center
+    ) {
+        val seals = code.length <= 2
+        val height = fitPlateHeight(code, maxWidth - 6.dp, 50.dp, seals)
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .drawBehind { drawRect(Color.Black.copy(alpha = 0.25f), Offset(1.dp.toPx(), 2.dp.toPx()), size) }
+                .background(Color(0xFFFFFEF8))
+                .padding(3.dp)
+        ) {
+            PlateFrame(height = height, modifier = Modifier.fillMaxWidth(), seals = seals) {
+                Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+                    Text(code, maxLines = 1, softWrap = false, style = plateTextStyle(height))
+                }
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun PlateDialog(entry: AlbumEntry, onDismiss: () -> Unit, onWikipedia: (String) -> Unit) {
+    val fund = entry.fund
+    val region = if (entry.bundesland == "bundesweit") "Bundesweit" else entry.bundesland
+    val points = if (entry.punkte == 1) "1 Punkt" else "${entry.punkte} Punkte"
+    Dialog(onDismissRequest = onDismiss) {
+        Sign(
+            color = if (fund != null) SignColors.Yellow else SignColors.White,
+            contentColor = SignColors.Black,
+            modifier = Modifier.padding(bottom = 6.dp).widthIn(max = 380.dp).fillMaxWidth()
+        ) {
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    .padding(8.dp)
+                    .verticalScroll(rememberScrollState())
+                    .padding(horizontal = 12.dp, vertical = 10.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                if (fund != null) {
+                    BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                        val seals = entry.kuerzel.length <= 2
+                        LicensePlate(
+                            entry.kuerzel,
+                            height = fitPlateHeight(entry.kuerzel, maxWidth, 72.dp, seals),
+                            seals = seals
+                        )
+                    }
+                    FittingText(entry.stadt, MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center)
+                    DialogText(region)
+                    DialogText(points)
+                    DialogText("${fund.playerName}, ${formatFoundAt(fund.timestamp)}")
+                } else {
+                    FittingText(entry.kuerzel, MaterialTheme.typography.displaySmall, textAlign = TextAlign.Center)
+                    FittingText("Noch nicht gefunden", MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
+                    DialogText(points)
+                    DialogText(region)
+                }
+                FlowRow(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)
+                ) {
+                    if (fund != null) DialogButton("Wikipedia") { onWikipedia(entry.stadt) }
+                    DialogButton("Schließen", onDismiss)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun DialogText(text: String) {
+    Text(text, style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
+}
+
+@Composable
+private fun DialogButton(text: String, onClick: () -> Unit) {
+    TextButton(
+        onClick = onClick,
+        modifier = Modifier.heightIn(min = 48.dp),
+        shape = MaterialTheme.shapes.small,
+        colors = ButtonDefaults.textButtonColors(contentColor = SignColors.Black)
+    ) {
+        Text(text, style = MaterialTheme.typography.labelLarge)
+    }
+}

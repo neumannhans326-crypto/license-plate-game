@@ -45,30 +45,6 @@ class KennzeichenRepository(
     fun calculatePunkte(kennzeichen: KennzeichenEntity): Int =
         punkte[kennzeichen.kuerzel] ?: DEFAULT_PUNKTE
 
-    fun getKennzeichenInfo(kennzeichen: KennzeichenEntity): String {
-        val parts = mutableListOf<String>()
-        parts += "${kennzeichen.kuerzel} steht für ${kennzeichen.stadt} (${kennzeichen.bundesland}, ${kennzeichen.typ})"
-        val bewohner = kennzeichen.bevoelkerung
-        if (bewohner != null && bewohner > 0) {
-            parts += "${formatNumber(bewohner)} Einwohner"
-        }
-        val flaeche = kennzeichen.flaeche
-        if (flaeche != null && flaeche > 0) {
-            parts += "${flaeche.toInt()} km²"
-        }
-        return parts.joinToString(" · ") + "."
-    }
-
-    private fun formatNumber(number: Int): String {
-        return if (number >= 1_000_000) {
-            "${number / 1_000_000}M"
-        } else if (number >= 1_000) {
-            "${number / 1_000}K"
-        } else {
-            number.toString()
-        }
-    }
-
     private companion object {
         const val DEFAULT_PUNKTE = 5
     }

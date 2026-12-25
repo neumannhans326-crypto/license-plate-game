@@ -10,27 +10,35 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.kennzeichen.app.data.database.AppDatabase
 import com.kennzeichen.app.data.repository.DataLoader
+import com.kennzeichen.app.ui.screen.AlbumScreen
 import com.kennzeichen.app.ui.screen.KennzeichenInputScreen
 import com.kennzeichen.app.ui.screen.MainViewModel
 import com.kennzeichen.app.ui.screen.PlayerSelectionScreen
 import com.kennzeichen.app.ui.screen.PlayerSetupScreen
-import com.kennzeichen.app.ui.screen.ScanResultDialog
+import com.kennzeichen.app.ui.screen.ScanResult
+import com.kennzeichen.app.ui.screen.ScanResultScreen
+import com.kennzeichen.app.ui.screen.Screen
+import com.kennzeichen.app.ui.theme.RoadTripTheme
+import com.kennzeichen.app.ui.viewmodel.PlayerSetupViewModel
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
@@ -49,7 +57,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            MaterialTheme {
+            RoadTripTheme {
                 Surface(
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
@@ -83,54 +91,68 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+/** What is on screen right now; the animation keeps the old one while it slides out. */
+private data class Page(val screen: Screen, val result: ScanResult?)
+
 @Composable
 fun KennzeichenAppScreen(viewModel: MainViewModel) {
     val context = LocalContext.current
-    var showSetup by remember { mutableStateOf(false) }
-    var showKeyboard by remember { mutableStateOf(false) }
+    val setupViewModel: PlayerSetupViewModel = viewModel()
+    val standings = viewModel.standings.collectAsState().value ?: return
+    val album by viewModel.album.collectAsState()
 
-    val players by viewModel.players.collectAsState()
-    val scanResult by viewModel.scanResult.collectAsState()
-    val selectedPlayerId = viewModel.selectedPlayerId
-
-    if (showSetup || players.isEmpty()) {
-        PlayerSetupScreen(onStartGame = { names ->
-            names.forEach { viewModel.addPlayer(it) }
-            showSetup = false
-        })
-    } else if (showKeyboard) {
-        val selectedPlayer = players.find { it.id == selectedPlayerId }
-        KennzeichenInputScreen(
-            selectedPlayerName = selectedPlayer?.name ?: "",
-            inputText = viewModel.inputText,
-            onTextChange = { viewModel.inputText = it },
-            onSubmit = { viewModel.onKennzeichenInput(viewModel.inputText) },
-            onBack = { showKeyboard = false }
-        )
-    } else {
-        PlayerSelectionScreen(
-            players = players,
-            selectedPlayerId = selectedPlayerId,
-            onPlayerClick = { id ->
-                viewModel.selectPlayer(id)
-                showKeyboard = true
-            },
-            onAddPlayer = { showSetup = true },
-            onDeletePlayer = { id -> viewModel.deletePlayer(id) }
-        )
-    }
-
-    scanResult?.let { result ->
-        ScanResultDialog(
-            result = result,
-            onDismiss = { viewModel.dismissScanResult() },
-            onWikipedia = {
-                result.kennzeichenEntity?.let { entity ->
-                    openWikipedia(context, entity.stadt)
-                }
-                viewModel.dismissScanResult()
-            }
-        )
+    val screen = if (standings.isEmpty()) Screen.ADD_PLAYERS else viewModel.screen
+    AnimatedContent(
+        targetState = Page(screen, viewModel.scanResult),
+        transitionSpec = {
+            fadeIn(tween(200)) togetherWith fadeOut(tween(200))
+        },
+        label = "page"
+    ) { page ->
+        val player = standings.find { it.id == viewModel.selectedPlayerId }
+        when {
+            page.result != null -> ScanResultScreen(
+                result = page.result,
+                onContinue = { viewModel.dismissScanResult(Screen.INPUT) },
+                onStandings = { viewModel.dismissScanResult(Screen.STANDINGS) },
+                onWikipedia = { openWikipedia(context, it) }
+            )
+            page.screen == Screen.ADD_PLAYERS -> PlayerSetupScreen(
+                viewModel = setupViewModel,
+                existingPlayers = standings.size,
+                onStartGame = viewModel::addPlayers,
+                onBack = if (standings.isEmpty()) null else ({ viewModel.screen = Screen.STANDINGS })
+            )
+            page.screen == Screen.ALBUM -> AlbumScreen(
+                entries = album,
+                onBack = { viewModel.screen = Screen.STANDINGS },
+                onWikipedia = { openWikipedia(context, it) }
+            )
+            page.screen == Screen.INPUT && player != null -> KennzeichenInputScreen(
+                player = player,
+                inputText = viewModel.inputText,
+                onTextChange = { viewModel.inputText = it },
+                onSubmit = { viewModel.onKennzeichenInput(viewModel.inputText) },
+                onBack = { viewModel.screen = Screen.STANDINGS }
+            )
+            else -> PlayerSelectionScreen(
+                standings = standings,
+                foundCount = album.count { it.fund != null },
+                totalCount = album.size,
+                onPlayerClick = viewModel::startInput,
+                onAddPlayer = {
+                    setupViewModel.reset(1)
+                    viewModel.screen = Screen.ADD_PLAYERS
+                },
+                onDeletePlayer = { id ->
+                    // the last one leads back to an empty setup screen
+                    if (standings.size == 1) setupViewModel.reset()
+                    viewModel.screen = Screen.STANDINGS
+                    viewModel.deletePlayer(id)
+                },
+                onOpenAlbum = { viewModel.screen = Screen.ALBUM }
+            )
+        }
     }
 }
 

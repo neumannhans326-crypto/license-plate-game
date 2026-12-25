@@ -1,126 +1,190 @@
 package com.kennzeichen.app.ui.screen
 
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextField
-import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import com.kennzeichen.app.ui.PlayerStanding
+import com.kennzeichen.app.ui.component.ArrowSign
+import com.kennzeichen.app.ui.component.PlateFrame
+import com.kennzeichen.app.ui.component.SunMoonButton
+import com.kennzeichen.app.ui.component.asphalt
+import com.kennzeichen.app.ui.component.plateTextStyle
+import com.kennzeichen.app.ui.theme.SignColors
+import com.kennzeichen.app.ui.theme.StatusBarIcons
 
+private val Muted = Color(0xFFC9C9C4)
+private val PlateHeight = 118.dp
+
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun KennzeichenInputScreen(
-    selectedPlayerName: String,
+    player: PlayerStanding,
     inputText: String,
     onTextChange: (String) -> Unit,
     onSubmit: () -> Unit,
     onBack: () -> Unit
 ) {
-    Column(
-        modifier = Modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
-    ) {
-        // Header
-        Box(
+    val focusManager = LocalFocusManager.current
+    val keyboard = LocalSoftwareKeyboardController.current
+    // focus the field right away so the system keyboard opens without a tap
+    val focusRequester = remember { FocusRequester() }
+    LaunchedEffect(Unit) { focusRequester.requestFocus() }
+
+    val submit = {
+        if (inputText.isNotBlank()) {
+            focusManager.clearFocus()
+            keyboard?.hide()
+            onSubmit()
+        }
+    }
+
+    BackHandler(onBack = onBack)
+
+    StatusBarIcons(dark = false)
+    // little room for text (narrow phone or large font): use the smaller sign lettering
+    val compact = LocalConfiguration.current.screenWidthDp / LocalDensity.current.fontScale < 320f
+
+    // asphalt is dark by day and by night, so all text on it is light
+    Box(Modifier.fillMaxSize().asphalt()) {
+        Column(
             modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp),
-            contentAlignment = Alignment.Center
+                .fillMaxSize()
+                // includes the keyboard, so the button stays reachable above it
+                .windowInsetsPadding(WindowInsets.safeDrawing)
+                .verticalScroll(rememberScrollState()),
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Text(
-                text = "Spieler: $selectedPlayerName",
-                fontSize = 24.sp,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.primary
-            )
-        }
+            Column(
+                modifier = Modifier
+                    .widthIn(max = 480.dp)
+                    .fillMaxWidth()
+                    .padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .heightIn(min = 48.dp)
+                            .clickable(role = Role.Button, onClick = onBack)
+                            .padding(horizontal = 4.dp),
+                        contentAlignment = Alignment.CenterStart
+                    ) {
+                        Text("‹ Rangliste", style = MaterialTheme.typography.titleMedium, color = SignColors.White)
+                    }
+                    SunMoonButton()
+                }
 
-        // License plate input using the device's native system keyboard.
-        // The field is focused automatically when the screen opens, so the
-        // system keyboard appears without a tap.
-        val focusRequester = remember { FocusRequester() }
-        LaunchedEffect(Unit) {
-            focusRequester.requestFocus()
-        }
-
-        TextField(
-            value = inputText,
-            onValueChange = { newValue -> onTextChange(filterPlateInput(newValue)) },
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 24.dp)
-                .focusRequester(focusRequester),
-            singleLine = true,
-            textStyle = TextStyle(
-                fontSize = 48.sp,
-                fontWeight = FontWeight.Bold,
-                letterSpacing = 8.sp,
-                textAlign = TextAlign.Center,
-                color = MaterialTheme.colorScheme.primary
-            ),
-            placeholder = {
                 Text(
-                    text = "— — —",
-                    fontSize = 48.sp,
-                    fontWeight = FontWeight.Bold,
-                    letterSpacing = 8.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    "${player.name}, was steht drauf?",
+                    style = if (compact) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.headlineMedium,
+                    color = SignColors.White,
+                    textAlign = TextAlign.Center
                 )
-            },
-            keyboardOptions = KeyboardOptions(
-                keyboardType = KeyboardType.Text,
-                imeAction = ImeAction.Done
-            ),
-            keyboardActions = KeyboardActions(
-                onDone = { onSubmit() }
-            ),
-            colors = TextFieldDefaults.colors(
-                focusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
-                unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant
-            )
-        )
 
-        // Back button
-        Button(
-            onClick = onBack,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 24.dp, vertical = 8.dp)
-                .height(48.dp),
-            colors = ButtonDefaults.buttonColors()
-        ) {
-            Text(text = "Zurück zur Spielerauswahl", fontSize = 16.sp)
+                PlateFrame(height = PlateHeight, modifier = Modifier.fillMaxWidth(), seals = true) {
+                    BoxWithConstraints(Modifier.weight(1f).padding(horizontal = 4.dp)) {
+                        // shrink long codes so that 7 letters also fit on narrow phones
+                        val letters = maxOf(4, inputText.length)
+                        val size = minOf(PlateHeight * 0.82f, maxWidth / (letters * 0.56f))
+                        val fontSize = with(LocalDensity.current) { size.toSp() }
+                        val style = plateTextStyle(PlateHeight).copy(
+                            fontSize = fontSize,
+                            lineHeight = fontSize,
+                            letterSpacing = fontSize * 0.04f,
+                            textAlign = TextAlign.Center
+                        )
+                        BasicTextField(
+                            value = inputText,
+                            onValueChange = { onTextChange(filterPlateInput(it)) },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .focusRequester(focusRequester),
+                            singleLine = true,
+                            textStyle = style,
+                            cursorBrush = SolidColor(SignColors.Black),
+                            keyboardOptions = KeyboardOptions(
+                                capitalization = KeyboardCapitalization.Characters,
+                                autoCorrect = false,
+                                imeAction = ImeAction.Done
+                            ),
+                            keyboardActions = KeyboardActions(onDone = { submit() }),
+                            decorationBox = { field ->
+                                Box(contentAlignment = Alignment.Center) {
+                                    if (inputText.isEmpty()) {
+                                        Text(
+                                            "ABC",
+                                            style = style.copy(color = Color(0xFFC4C7CF), shadow = null),
+                                            modifier = Modifier.fillMaxWidth()
+                                        )
+                                    }
+                                    field()
+                                }
+                            }
+                        )
+                    }
+                }
+
+                Text(
+                    "Nur die Buchstaben vor den Plaketten",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = Muted,
+                    textAlign = TextAlign.Center
+                )
+
+                ArrowSign("Eintragen", { submit() }, enabled = inputText.isNotBlank())
+            }
         }
     }
 }
 
 /**
  * Keeps only the characters valid for a license plate input:
- * A-Z and the German umlauts Ä, Ö, Ü, uppercased, max 6 characters.
+ * A-Z and the German umlauts Ä, Ö, Ü, uppercased, max 7 characters.
  */
 private fun filterPlateInput(input: String): String =
     input.uppercase()
         .filter { it in 'A'..'Z' || it == 'Ä' || it == 'Ö' || it == 'Ü' }
-        .take(6)
+        .take(7)

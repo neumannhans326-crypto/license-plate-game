@@ -17,9 +17,11 @@ Android app for kids to collect license plates during car trips.
 ## Features
 
 - Enter player names (1–6 kids/players)
-- Standby screen: buttons with names + current score
+- Every screen is made of German road signs; day and night mode, switched by tapping the sun or the moon
+- Standings: a motorway sign with all players ranked by points
 - Plate entry with the device's native system keyboard
-- After capture: stats info + points + Wikipedia button
+- After capture: city on a town sign, points and Wikipedia button; confetti for plates worth 15 points or more
+- Sticker album: all 736 codes, one page per federal state, with who found which plate and when
 - Offline-capable (data in Assets + Room database)
 
 ## Tech Stack
@@ -40,7 +42,8 @@ license-plate-app/
 │   │   │   ├── data/repository/        # Business Logic & CSV Loader
 │   │   │   ├── ui/
 │   │   │   ├── screen/                 # Compose Screens
-│   │   │   ├── component/              # UI Components
+│   │   │   ├── component/              # Signs, plates, backgrounds, confetti
+│   │   │   ├── theme/                  # Colors, type, shapes
 │   │   │   ├── viewmodel/              # ViewModels
 │   │   ├── assets/kennzeichen.csv      # KBA Data
 │   │   ├── assets/punkte.csv           # Points per code
@@ -77,6 +80,11 @@ The points in `assets/punkte.csv` are calculated by `tools/punkte_build/build_pu
 
 Counts of current codes are estimates (district total minus re-introduced codes). Points for special
 codes and for MU, MUC and WBG are set by hand.
+
+## Font
+
+[D-DIN](https://github.com/amcchord/datto-d-din) by Datto Inc., licensed under the SIL Open Font License 1.1
+(text in `app/src/main/assets/licenses/`).
 
 ## License
 
