@@ -97,7 +97,7 @@ private fun RankingSign(
     Sign(SignColors.Blue, SignColors.White, Modifier.fillMaxWidth()) {
         Column(Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
             Text(
-                "Rangliste",
+                "Spielerliste",
                 style = MaterialTheme.typography.headlineLarge,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
