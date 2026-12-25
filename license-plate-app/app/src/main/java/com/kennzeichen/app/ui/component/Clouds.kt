@@ -1,7 +1,5 @@
 package com.kennzeichen.app.ui.component
 
-import android.graphics.Paint
-import android.graphics.Path
 import android.os.SystemClock
 import android.util.LruCache
 import androidx.compose.foundation.layout.Spacer
@@ -30,7 +28,6 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.unit.dp
 import kotlin.math.abs
 import kotlin.math.cos
-import kotlin.math.roundToInt
 import kotlin.math.sin
 import kotlin.math.sqrt
 import kotlin.random.Random
@@ -40,15 +37,6 @@ import kotlinx.coroutines.delay
  * Low poly clouds: every cloud is one closed 3D model with soft bulges, lit by the sun in the upper right.
  * It is calculated and drawn once into a small bitmap; while it drifts, only that bitmap is moved.
  */
-
-private class Vec(val x: Float, val y: Float, val z: Float) {
-    operator fun plus(o: Vec) = Vec(x + o.x, y + o.y, z + o.z)
-    operator fun minus(o: Vec) = Vec(x - o.x, y - o.y, z - o.z)
-    operator fun times(f: Float) = Vec(x * f, y * f, z * f)
-    fun dot(o: Vec) = x * o.x + y * o.y + z * o.z
-    fun cross(o: Vec) = Vec(y * o.z - z * o.y, z * o.x - x * o.z, x * o.y - y * o.x)
-    fun unit() = this * (1f / sqrt(dot(this)).coerceAtLeast(1e-6f))
-}
 
 /**
  * One bulge of a cloud. The balls only give the cloud its form and are never drawn themselves. The cloud
@@ -111,47 +99,9 @@ private fun List<Puff>.surface(from: Vec, way: Vec): Vec {
     return from + way * inside
 }
 
-/** Ball made of triangles with shared corners: an icosahedron, whose edges are divided into [parts]. */
-private class Ball(parts: Int) {
-    val corners = ArrayList<Vec>()
-    val faces = ArrayList<IntArray>()
-
-    init {
-        val g = 1.618034f
-        val base = ArrayList<Vec>()
-        for (a in listOf(-1f, 1f)) for (b in listOf(-g, g)) {
-            base += Vec(a, b, 0f).unit(); base += Vec(0f, a, b).unit(); base += Vec(b, 0f, a).unit()
-        }
-        val known = HashMap<Triple<Int, Int, Int>, Int>()
-        fun corner(p: Vec) = known.getOrPut(Triple((p.x * 1000).roundToInt(), (p.y * 1000).roundToInt(), (p.z * 1000).roundToInt())) {
-            corners += p.unit()
-            corners.size - 1
-        }
-        // the neighbours of a corner are the five nearest ones
-        val near = { a: Vec, b: Vec -> a.dot(b) > 0.4f }
-        for (i in 0 until 12) for (j in i + 1 until 12) for (k in j + 1 until 12) {
-            val a = base[i]
-            if (!near(a, base[j]) || !near(base[j], base[k]) || !near(a, base[k])) continue
-            val outwards = (base[j] - a).cross(base[k] - a).dot(a) > 0
-            val b = if (outwards) base[j] else base[k]
-            val c = if (outwards) base[k] else base[j]
-            fun at(u: Int, v: Int) = corner(a + (b - a) * (u / parts.toFloat()) + (c - a) * (v / parts.toFloat()))
-            for (u in 0 until parts) for (v in 0 until parts - u) {
-                faces += intArrayOf(at(u, v), at(u + 1, v), at(u, v + 1))
-                if (u + v < parts - 1) faces += intArrayOf(at(u + 1, v), at(u + 1, v + 1), at(u, v + 1))
-            }
-        }
-    }
-}
-
-private class Facet(val a: Vec, val b: Vec, val c: Vec, val color: Int) {
-    val depth = a.z + b.z + c.z
-}
-
 private val FineBall by lazy { Ball(6) }
 private val CoarseBall by lazy { Ball(4) }
 
-private val Sun = Vec(0.62f, 0.62f, 0.48f).unit()
 private val Lit = Color(0xFFFFFBF4)
 private val Middle = Color(0xFFDCDBDB)
 private val Shade = Color(0xFF9FB1C0)
@@ -191,22 +141,7 @@ private fun DrawScope.cloud(base: Offset, width: Float, shape: CloudShape, seed:
             facets += Facet(a, b, c, mix(color, sky, haze).toArgb())
         }
     }
-    facets.sortBy { it.depth }
-    val scale = width / 2f
-    // the thin outline in the same color closes the seams between the triangles
-    val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL_AND_STROKE; strokeWidth = 0.8f; strokeJoin = Paint.Join.ROUND }
-    val path = Path()
-    drawIntoCanvas { canvas ->
-        facets.forEach { f ->
-            path.rewind()
-            path.moveTo(base.x + f.a.x * scale, base.y - f.a.y * scale)
-            path.lineTo(base.x + f.b.x * scale, base.y - f.b.y * scale)
-            path.lineTo(base.x + f.c.x * scale, base.y - f.c.y * scale)
-            path.close()
-            paint.color = f.color
-            canvas.nativeCanvas.drawPath(path, paint)
-        }
-    }
+    drawIntoCanvas { FacetPainter().draw(it.nativeCanvas, facets, base, width / 2f) }
 }
 
 /**

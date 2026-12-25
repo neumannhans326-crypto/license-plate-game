@@ -23,7 +23,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.kennzeichen.app.ui.theme.LocalDayNight
-import kotlin.math.sin
 import kotlin.random.Random
 
 private data class PictureKey(val name: String, val width: Int, val height: Int, val night: Boolean)
@@ -52,7 +51,7 @@ private fun Modifier.picture(name: String, night: Boolean, draw: DrawScope.(nigh
 /** Colors of the sky by day, from top to horizon. */
 internal val DaySky = listOf(Color(0xFF6FA3C8), Color(0xFFA9C8DA), Color(0xFFDDE6E6))
 
-/** Sky, distant forest, a field and the grass verge the signs stand in. */
+/** Sky, mountains, a forest edge, a field and the grass verge the signs stand in. */
 @Composable
 fun Modifier.landscape(): Modifier = picture("landscape", LocalDayNight.current.night) { night, random ->
     val w = size.width
@@ -71,13 +70,10 @@ fun Modifier.landscape(): Modifier = picture("landscape", LocalDayNight.current.
         }
     }
 
-    val haze = if (night) Color(0xFF1B2838) else Color(0xFF9DB4B4)
-    drawPath(ridge(horizon - h * 0.035f, h * 0.018f, 1.3f), haze)
-    forest(horizon - h * 0.006f, h * 0.022f, if (night) Color(0xFF0E1620) else Color(0xFF5E7A62), random)
-    forest(horizon + h * 0.004f, h * 0.014f, if (night) Color(0xFF0A1016) else Color(0xFF46633F), random)
-
+    mountains(horizon, night)
     val field = if (night) listOf(Color(0xFF1A2119), Color(0xFF141B12)) else listOf(Color(0xFFC2B26A), Color(0xFFA69C52))
     drawRect(Brush.verticalGradient(field, startY = horizon, endY = h * 0.85f), Offset(0f, horizon))
+    trees(horizon, night)
     // stubble, denser towards the horizon
     repeat(1500) {
         val t = random.nextFloat()
@@ -90,50 +86,15 @@ fun Modifier.landscape(): Modifier = picture("landscape", LocalDayNight.current.
     grass(h * 0.835f, night, random)
 }
 
-private fun DrawScope.ridge(y: Float, amplitude: Float, waves: Float) = Path().apply {
-    moveTo(0f, size.height)
-    for (i in 0..40) {
-        val t = i / 40f
-        lineTo(t * size.width, y - amplitude * (sin(t * waves * 6.28f) + 0.5f * sin(t * waves * 15f)))
-    }
-    lineTo(size.width, size.height)
-    close()
-}
-
 /**
  * Mixes two opaque colors. The lerp of Compose converts to another color space each time, which is
- * noticeable for the thousands of blades, leaves and triangles of the landscape.
+ * noticeable for the thousands of blades and triangles of the landscape.
  */
 internal fun mix(from: Color, to: Color, amount: Float) = Color(
     red = from.red + (to.red - from.red) * amount,
     green = from.green + (to.green - from.green) * amount,
     blue = from.blue + (to.blue - from.blue) * amount
 )
-
-/** Edge of a forest. Every crown is a heap of leaves, lit from the upper right. */
-private fun DrawScope.forest(base: Float, treeHeight: Float, color: Color, random: Random) {
-    drawRect(mix(color, Color.Black, 0.35f), Offset(0f, base - treeHeight * 0.5f), Size(size.width, treeHeight * 0.55f))
-    var x = -treeHeight
-    while (x < size.width + treeHeight) {
-        val r = treeHeight * (0.4f + random.nextFloat() * 0.45f)
-        val c = Offset(x, base - r * (0.75f + random.nextFloat() * 0.3f))
-        val leaves = mix(color, if (random.nextBoolean()) Color.Black else Color(0xFF9A9A4A), random.nextFloat() * 0.16f)
-        repeat(34) { i ->
-            val t = i / 34f
-            // from the dark lower left to the bright upper right
-            val dx = (random.nextFloat() * 2f - 1f) * 0.85f
-            val dy = (random.nextFloat() * 2f - 1f) * 0.85f
-            if (dx * dx + dy * dy < 0.85f) {
-                val light = ((dx - dy) * 0.5f + t - 0.5f).coerceIn(-0.6f, 0.6f)
-                drawCircle(
-                    if (light > 0) mix(leaves, Color.White, light * 0.22f) else mix(leaves, Color.Black, -light * 0.55f),
-                    r * (0.16f + random.nextFloat() * 0.2f), c + Offset(dx * r, dy * r)
-                )
-            }
-        }
-        x += r * (0.45f + random.nextFloat() * 0.5f)
-    }
-}
 
 /** Shades of one meadow: shadow between the blades, usual greens and a few dry stalks. */
 internal class GrassColors(night: Boolean) {
