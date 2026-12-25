@@ -15,7 +15,7 @@ Android app for kids to collect license plates during car trips.
 
 - Enter player names (1–6 kids/players)
 - Standby screen: buttons with names + current score
-- Capital letter keyboard for quick entry
+- Plate entry with the device's native system keyboard
 - After capture: stats info + points + Wikipedia button
 - Offline-capable (data in Assets + Room database)
 
@@ -23,7 +23,7 @@ Android app for kids to collect license plates during car trips.
 
 - Kotlin + Jetpack Compose (Material3)
 - Room Database (offline-first)
-- CSV data in Assets folder (90 license plates with KBA data(planned to expand later when the app works with 90 plates))
+- CSV data in Assets folder (736 codes: 717 official German district codes and 19 special codes)
 - Min SDK 24, Target SDK 34
 
 ## Project Structure
@@ -54,9 +54,9 @@ sh gradlew assembleDebug        # or ./gradlew if the file is executable
 
 The APK is written to `license-plate-app/app/build/outputs/apk/debug/app-debug.apk`.
 
-On the first start the app copies the 90 license plates from
-`assets/kennzeichen.csv` into the Room database. The launcher icons are not
-checked in as binaries – generate them once with:
+On the first start the app copies the 736 license plate codes from
+`assets/kennzeichen.csv` into the Room database. The launcher icons are checked
+in; to regenerate them run:
 
 ```bash
 python3 tools/generate_icons.py   # requires Pillow

@@ -1,0 +1,737 @@
+Kürzel;Stadt;Bundesland;Typ;Bevölkerung;Fläche;Kennzeichen_Start;Kennzeichen_Ende;Ist_Stadt;Ist_Landkreis;Ist_Region;Ist_Kreis;Ist_Region_Kreis;Gesamt;Kfz;Kraftrad;Lastkraftwagen;Zugmaschine;Anhänger;Sonstige
+A;Augsburg;Bayern;Stadt;295000;147;A 1;A 9999;true;true;false;false;false;0;0;0;0;0;0;0
+AA;Aalen;Baden-Württemberg;Landkreis;155000;1443;AA 1;AA 9999;false;true;false;false;false;0;0;0;0;0;0;0
+AB;Aschaffenburg;Bayern;Stadt;70000;62;AB 1;AB 9999;true;true;false;false;false;0;0;0;0;0;0;0
+ABG;Altenburg;Thüringen;Landkreis;90000;569;ABG 1;ABG 9999;false;true;false;false;false;0;0;0;0;0;0;0
+ABI;Anhalt-Bitterfeld;Sachsen-Anhalt;Landkreis;160000;770;ABI 1;ABI 9999;false;true;false;false;false;0;0;0;0;0;0;0
+AC;Aachen;Nordrhein-Westfalen;Städteregion;560000;560;AC 1;AC 9999;false;true;false;false;false;0;0;0;0;0;0;0
+AE;Auerbach;Sachsen;Landkreis;230000;1065;AE 1;AE 9999;false;true;false;false;false;0;0;0;0;0;0;0
+AH;Ahaus;Nordrhein-Westfalen;Landkreis;360000;1418;AH 1;AH 9999;false;true;false;false;false;0;0;0;0;0;0;0
+AIB;Bad Aibling;Bayern;Landkreis;350000;667;AIB 1;AIB 9999;false;true;false;false;false;0;0;0;0;0;0;0
+AIC;Aichach;Bayern;Landkreis;130000;441;AIC 1;AIC 9999;false;true;false;false;false;0;0;0;0;0;0;0
+AK;Altenkirchen;Rheinland-Pfalz;Landkreis;125000;642;AK 1;AK 9999;false;true;false;false;false;0;0;0;0;0;0;0
+ALF;Alfeld;Niedersachsen;Landkreis;280000;546;ALF 1;ALF 9999;false;true;false;false;false;0;0;0;0;0;0;0
+ALZ;Alzenau;Bayern;Landkreis;180000;699;ALZ 1;ALZ 9999;false;true;false;false;false;0;0;0;0;0;0;0
+AM;Amberg;Bayern;Stadt;42000;50;AM 1;AM 9999;true;false;false;false;false;0;0;0;0;0;0;0
+AN;Ansbach;Bayern;Stadt;40000;38;AN 1;AN 9999;true;true;false;false;false;0;0;0;0;0;0;0
+ANA;Annaberg;Sachsen;Landkreis;130000;728;ANA 1;ANA 9999;false;true;false;false;false;0;0;0;0;0;0;0
+ANG;Angermünde;Brandenburg;Landkreis;120000;3058;ANG 1;ANG 9999;false;true;false;false;false;0;0;0;0;0;0;0
+ANK;Anklam;Mecklenburg-Vorpommern;Landkreis;150000;2458;ANK 1;ANK 9999;false;true;false;false;false;0;0;0;0;0;0;0
+AÖ;Altötting;Bayern;Landkreis;110000;569;AÖ 1;AÖ 9999;false;true;false;false;false;0;0;0;0;0;0;0
+AP;Apolda;Thüringen;Landkreis;110000;487;AP 1;AP 9999;false;true;false;false;false;0;0;0;0;0;0;0
+APD;Apolda;Thüringen;Landkreis;110000;487;APD 1;APD 9999;false;true;false;false;false;0;0;0;0;0;0;0
+ARN;Arnstadt;Thüringen;Landkreis;100000;487;ARN 1;ARN 9999;false;true;false;false;false;0;0;0;0;0;0;0
+ART;Artern;Thüringen;Landkreis;70000;546;ART 1;ART 9999;false;true;false;false;false;0;0;0;0;0;0;0
+AS;Amberg-Sulzbach;Bayern;Landkreis;100000;956;AS 1;AS 9999;false;true;false;false;false;0;0;0;0;0;0;0
+ASL;Aschersleben;Sachsen-Anhalt;Landkreis;190000;619;ASL 1;ASL 9999;false;true;false;false;false;0;0;0;0;0;0;0
+ASZ;Aue-Schwarzenberg;Sachsen;Landkreis;110000;532;ASZ 1;ASZ 9999;false;true;false;false;false;0;0;0;0;0;0;0
+AT;Altentreptow;Mecklenburg-Vorpommern;Landkreis;150000;2356;AT 1;AT 9999;false;true;false;false;false;0;0;0;0;0;0;0
+AU;Aue;Sachsen;Landkreis;110000;532;AU 1;AU 9999;false;true;false;false;false;0;0;0;0;0;0;0
+AUR;Aurich;Niedersachsen;Landkreis;190000;1298;AUR 1;AUR 9999;false;true;false;false;false;0;0;0;0;0;0;0
+AW;Ahrweiler;Rheinland-Pfalz;Landkreis;130000;788;AW 1;AW 9999;false;true;false;false;false;0;0;0;0;0;0;0
+AZ;Alzey-Worms;Rheinland-Pfalz;Landkreis;130000;588;AZ 1;AZ 9999;false;true;false;false;false;0;0;0;0;0;0;0
+AZE;Zerbst;Sachsen-Anhalt;Landkreis;160000;770;AZE 1;AZE 9999;false;true;false;false;false;0;0;0;0;0;0;0
+B;Berlin;Berlin;Stadt;3700000;891;B 1;B 9999;true;false;false;false;false;0;0;0;0;0;0;0
+BA;Bamberg;Bayern;Stadt;75000;54;BA 1;BA 9999;true;true;false;false;false;0;0;0;0;0;0;0
+BAD;Baden-Baden;Baden-Württemberg;Stadt;55000;140;BAD 1;BAD 9999;true;false;false;false;false;0;0;0;0;0;0;0
+BAR;Barnim;Brandenburg;Landkreis;180000;1494;BAR 1;BAR 9999;false;true;false;false;false;0;0;0;0;0;0;0
+BB;Böblingen;Baden-Württemberg;Landkreis;400000;618;BB 1;BB 9999;false;true;false;false;false;0;0;0;0;0;0;0
+BC;Biberach;Baden-Württemberg;Landkreis;200000;1410;BC 1;BC 9999;false;true;false;false;false;0;0;0;0;0;0;0
+BCH;Buchen;Baden-Württemberg;Landkreis;150000;1124;BCH 1;BCH 9999;false;true;false;false;false;0;0;0;0;0;0;0
+BD;Bundesdienst;bundesweit;Bundesweit;0;0;BD 1;BD 9999;false;false;false;false;true;0;0;0;0;0;0;0
+BE;Beckum;Nordrhein-Westfalen;Landkreis;270000;1304;BE 1;BE 9999;false;true;false;false;false;0;0;0;0;0;0;0
+BED;Brand-Erbisdorf;Sachsen;Landkreis;300000;770;BED 1;BED 9999;false;true;false;false;false;0;0;0;0;0;0;0
+BEL;Bad Belzig;Brandenburg;Landkreis;80000;1756;BEL 1;BEL 9999;false;true;false;false;false;0;0;0;0;0;0;0
+BER;Bernau;Brandenburg;Landkreis;180000;1494;BER 1;BER 9999;false;true;false;false;false;0;0;0;0;0;0;0
+BF;Burgsteinfurt;Nordrhein-Westfalen;Landkreis;450000;1796;BF 1;BF 9999;false;true;false;false;false;0;0;0;0;0;0;0
+BGD;Berchtesgaden;Bayern;Landkreis;100000;840;BGD 1;BGD 9999;false;true;false;false;false;0;0;0;0;0;0;0
+BGL;Berchtesgadener Land;Bayern;Landkreis;100000;840;BGL 1;BGL 9999;false;true;false;false;false;0;0;0;0;0;0;0
+BH;Bühl;Baden-Württemberg;Landkreis;400000;1056;BH 1;BH 9999;false;true;false;false;false;0;0;0;0;0;0;0
+BI;Bielefeld;Nordrhein-Westfalen;Stadt;330000;258;BI 1;BI 9999;true;false;false;false;false;0;0;0;0;0;0;0
+BID;Biedenkopf;Hessen;Landkreis;240000;1262;BID 1;BID 9999;false;true;false;false;false;0;0;0;0;0;0;0
+BIN;Bingen;Rheinland-Pfalz;Landkreis;210000;606;BIN 1;BIN 9999;false;true;false;false;false;0;0;0;0;0;0;0
+BIR;Birkenfeld;Rheinland-Pfalz;Landkreis;80000;776;BIR 1;BIR 9999;false;true;false;false;false;0;0;0;0;0;0;0
+BIT;Bitburg;Rheinland-Pfalz;Landkreis;100000;1142;BIT 1;BIT 9999;false;true;false;false;false;0;0;0;0;0;0;0
+BIW;Bischofswerda;Sachsen;Landkreis;300000;1432;BIW 1;BIW 9999;false;true;false;false;false;0;0;0;0;0;0;0
+BK;Backnang;Baden-Württemberg;Landkreis;400000;1110;BK 1;BK 9999;false;true;false;false;false;0;0;0;0;0;0;0
+BKS;Bernkastel-Kues;Rheinland-Pfalz;Landkreis;100000;776;BKS 1;BKS 9999;false;true;false;false;false;0;0;0;0;0;0;0
+BL;Balingen;Baden-Württemberg;Landkreis;200000;917;BL 1;BL 9999;false;true;false;false;false;0;0;0;0;0;0;0
+BLB;Bad Berleburg;Nordrhein-Westfalen;Landkreis;130000;1132;BLB 1;BLB 9999;false;true;false;false;false;0;0;0;0;0;0;0
+BLK;Burgenlandkreis;Sachsen-Anhalt;Landkreis;180000;1352;BLK 1;BLK 9999;false;true;false;false;false;0;0;0;0;0;0;0
+BM;Bergheim;Nordrhein-Westfalen;Landkreis;470000;705;BM 1;BM 9999;false;true;false;false;false;0;0;0;0;0;0;0
+BN;Bonn;Nordrhein-Westfalen;Stadt;330000;141;BN 1;BN 9999;true;false;false;false;false;0;0;0;0;0;0;0
+BNA;Borna;Sachsen;Landkreis;150000;1002;BNA 1;BNA 9999;false;true;false;false;false;0;0;0;0;0;0;0
+BO;Bochum;Nordrhein-Westfalen;Stadt;360000;145;BO 1;BO 9999;true;false;false;false;false;0;0;0;0;0;0;0
+BÖ;Börde;Sachsen-Anhalt;Landkreis;170000;2366;BÖ 1;BÖ 9999;false;true;false;false;false;0;0;0;0;0;0;0
+BOG;Bogen;Bayern;Landkreis;120000;669;BOG 1;BOG 9999;false;true;false;false;false;0;0;0;0;0;0;0
+BOH;Bocholt;Nordrhein-Westfalen;Landkreis;370000;1796;BOH 1;BOH 9999;false;true;false;false;false;0;0;0;0;0;0;0
+BOR;Borken;Nordrhein-Westfalen;Landkreis;370000;1796;BOR 1;BOR 9999;false;true;false;false;false;0;0;0;0;0;0;0
+BOT;Bottrop;Nordrhein-Westfalen;Stadt;120000;100;BOT 1;BOT 9999;true;false;false;false;false;0;0;0;0;0;0;0
+BP;Bundespolizei;bundesweit;Bundesweit;0;0;BP 1;BP 9999;false;false;false;false;true;0;0;0;0;0;0;0
+BR;Bruchsal;Baden-Württemberg;Landkreis;450000;1056;BR 1;BR 9999;false;true;false;false;false;0;0;0;0;0;0;0
+BRA;Brake;Niedersachsen;Landkreis;60000;1056;BRA 1;BRA 9999;false;true;false;false;false;0;0;0;0;0;0;0
+BRB;Brandenburg an der Havel;Brandenburg;Stadt;70000;229;BRB 1;BRB 9999;true;false;false;false;false;0;0;0;0;0;0;0
+BRG;Burg;Sachsen-Anhalt;Landkreis;90000;1416;BRG 1;BRG 9999;false;true;false;false;false;0;0;0;0;0;0;0
+BRK;Bad Brückenau;Bayern;Landkreis;100000;569;BRK 1;BRK 9999;false;true;false;false;false;0;0;0;0;0;0;0
+BRL;Braunlage;Niedersachsen;Landkreis;50000;1056;BRL 1;BRL 9999;false;true;false;false;false;0;0;0;0;0;0;0
+BRV;Bremervörde;Niedersachsen;Landkreis;160000;1056;BRV 1;BRV 9999;false;true;false;false;false;0;0;0;0;0;0;0
+BS;Braunschweig;Niedersachsen;Stadt;250000;192;BS 1;BS 9999;true;false;false;false;false;0;0;0;0;0;0;0
+BSB;Bersenbrück;Niedersachsen;Landkreis;360000;2121;BSB 1;BSB 9999;false;true;false;false;false;0;0;0;0;0;0;0
+BSK;Beeskow;Brandenburg;Landkreis;180000;2566;BSK 1;BSK 9999;false;true;false;false;false;0;0;0;0;0;0;0
+BT;Bayreuth;Bayern;Stadt;75000;66;BT 1;BT 9999;true;true;false;false;false;0;0;0;0;0;0;0
+BTF;Bitterfeld;Sachsen-Anhalt;Landkreis;160000;770;BTF 1;BTF 9999;false;true;false;false;false;0;0;0;0;0;0;0
+BÜD;Büdingen;Hessen;Landkreis;300000;1100;BÜD 1;BÜD 9999;false;true;false;false;false;0;0;0;0;0;0;0
+BUL;Burglengenfeld;Bayern;Landkreis;170000;1388;BUL 1;BUL 9999;false;true;false;false;false;0;0;0;0;0;0;0
+BÜR;Büren;Nordrhein-Westfalen;Landkreis;300000;1975;BÜR 1;BÜR 9999;false;true;false;false;false;0;0;0;0;0;0;0
+BÜS;Büsingen am Hochrhein;Baden-Württemberg;Gemeinde;1500;12;BÜS 1;BÜS 9999;true;false;false;false;false;0;0;0;0;0;0;0
+BÜZ;Bützow;Mecklenburg-Vorpommern;Landkreis;220000;2356;BÜZ 1;BÜZ 9999;false;true;false;false;false;0;0;0;0;0;0;0
+BW;Bundeswasserstraßen;bundesweit;Bundesweit;0;0;BW 1;BW 9999;false;false;false;false;true;0;0;0;0;0;0;0
+BWL;Baden-Württemberg Landtag;Baden-Württemberg;Landesregierung;0;0;BWL 1;BWL 9999;false;false;false;false;true;0;0;0;0;0;0;0
+BYL;Bayern Landtag;Bayern;Landesregierung;0;0;BYL 1;BYL 9999;false;false;false;false;true;0;0;0;0;0;0;0
+BZ;Bautzen;Sachsen;Landkreis;300000;2391;BZ 1;BZ 9999;false;true;false;false;false;0;0;0;0;0;0;0
+BBG;Salzlandkreis;Sachsen-Anhalt;Landkreis;0;0;BBG 1;BBG 9999;false;true;false;false;false;0;0;0;0;0;0;0
+BBL;Brandenburg Landtag;Brandenburg;Landesregierung;0;0;BBL 1;BBL 9999;false;false;false;false;true;0;0;0;0;0;0;0
+C;Chemnitz;Sachsen;Stadt;0;0;C 1;C 9999;true;false;false;false;false;0;0;0;0;0;0;0
+CA;Oberspreewald-Lausitz;Brandenburg;Landkreis;0;0;CA 1;CA 9999;false;true;false;false;false;0;0;0;0;0;0;0
+CAS;Recklinghausen;Nordrhein-Westfalen;Landkreis;0;0;CAS 1;CAS 9999;false;true;false;false;false;0;0;0;0;0;0;0
+CB;Cottbus;Brandenburg;Stadt;0;0;CB 1;CB 9999;true;false;false;false;false;0;0;0;0;0;0;0
+CE;Celle;Niedersachsen;Landkreis;0;0;CE 1;CE 9999;false;true;false;false;false;0;0;0;0;0;0;0
+CHA;Cham;Bayern;Landkreis;0;0;CHA 1;CHA 9999;false;true;false;false;false;0;0;0;0;0;0;0
+CLP;Cloppenburg;Niedersachsen;Landkreis;0;0;CLP 1;CLP 9999;false;true;false;false;false;0;0;0;0;0;0;0
+CLZ;Goslar;Niedersachsen;Landkreis;0;0;CLZ 1;CLZ 9999;false;true;false;false;false;0;0;0;0;0;0;0
+CO;Zulassungsstelle Coburg, Zweckverband;Bayern;Stadt;0;0;CO 1;CO 9999;true;false;false;false;false;0;0;0;0;0;0;0
+COC;Cochem-Zell;Rheinland-Pfalz;Landkreis;0;0;COC 1;COC 9999;false;true;false;false;false;0;0;0;0;0;0;0
+COE;Coesfeld;Nordrhein-Westfalen;Landkreis;0;0;COE 1;COE 9999;false;true;false;false;false;0;0;0;0;0;0;0
+CR;Schwäbisch Hall;Baden-Württemberg;Landkreis;0;0;CR 1;CR 9999;false;true;false;false;false;0;0;0;0;0;0;0
+CUX;Cuxhaven;Niedersachsen;Landkreis;0;0;CUX 1;CUX 9999;false;true;false;false;false;0;0;0;0;0;0;0
+CW;Calw;Baden-Württemberg;Landkreis;0;0;CW 1;CW 9999;false;true;false;false;false;0;0;0;0;0;0;0
+D;Düsseldorf;Nordrhein-Westfalen;Stadt;0;0;D 1;D 9999;true;false;false;false;false;0;0;0;0;0;0;0
+DA;Darmstadt;Hessen;Landkreis;0;0;DA 1;DA 9999;false;true;false;false;false;0;0;0;0;0;0;0
+DAH;Dachau;Bayern;Landkreis;0;0;DAH 1;DAH 9999;false;true;false;false;false;0;0;0;0;0;0;0
+DAN;Lüchow-Dannenberg;Niedersachsen;Landkreis;0;0;DAN 1;DAN 9999;false;true;false;false;false;0;0;0;0;0;0;0
+DAU;Vulkaneifel;Rheinland-Pfalz;Landkreis;0;0;DAU 1;DAU 9999;false;true;false;false;false;0;0;0;0;0;0;0
+DBR;Rostock, Landkreis;Mecklenburg-Vorpommern;Landkreis;0;0;DBR 1;DBR 9999;false;true;false;false;false;0;0;0;0;0;0;0
+DD;Dresden;Sachsen;Stadt;0;0;DD 1;DD 9999;true;false;false;false;false;0;0;0;0;0;0;0
+DE;Dessau-Roßlau;Sachsen-Anhalt;Stadt;0;0;DE 1;DE 9999;true;false;false;false;false;0;0;0;0;0;0;0
+DEG;Deggendorf;Bayern;Landkreis;0;0;DEG 1;DEG 9999;false;true;false;false;false;0;0;0;0;0;0;0
+DEL;Delmenhorst;Niedersachsen;Stadt;0;0;DEL 1;DEL 9999;true;false;false;false;false;0;0;0;0;0;0;0
+DGF;Dingolfing-Landau;Bayern;Landkreis;0;0;DGF 1;DGF 9999;false;true;false;false;false;0;0;0;0;0;0;0
+DH;Diepholz;Niedersachsen;Landkreis;0;0;DH 1;DH 9999;false;true;false;false;false;0;0;0;0;0;0;0
+DI;Darmstadt-Dieburg;Hessen;Landkreis;0;0;DI 1;DI 9999;false;true;false;false;false;0;0;0;0;0;0;0
+DIL;Lahn-Dill-Kreis;Hessen;Landkreis;0;0;DIL 1;DIL 9999;false;true;false;false;false;0;0;0;0;0;0;0
+DIN;Wesel;Nordrhein-Westfalen;Landkreis;0;0;DIN 1;DIN 9999;false;true;false;false;false;0;0;0;0;0;0;0
+DIZ;Rhein-Lahn-Kreis;Rheinland-Pfalz;Landkreis;0;0;DIZ 1;DIZ 9999;false;true;false;false;false;0;0;0;0;0;0;0
+DKB;Ansbach;Bayern;Landkreis;0;0;DKB 1;DKB 9999;false;true;false;false;false;0;0;0;0;0;0;0
+DL;Mittelsachsen;Sachsen;Landkreis;0;0;DL 1;DL 9999;false;true;false;false;false;0;0;0;0;0;0;0
+DLG;Dillingen an der Donau;Bayern;Landkreis;0;0;DLG 1;DLG 9999;false;true;false;false;false;0;0;0;0;0;0;0
+DM;Mecklenburgische Seenplatte;Mecklenburg-Vorpommern;Landkreis;0;0;DM 1;DM 9999;false;true;false;false;false;0;0;0;0;0;0;0
+DN;Düren;Nordrhein-Westfalen;Landkreis;0;0;DN 1;DN 9999;false;true;false;false;false;0;0;0;0;0;0;0
+DO;Dortmund;Nordrhein-Westfalen;Stadt;0;0;DO 1;DO 9999;true;false;false;false;false;0;0;0;0;0;0;0
+DON;Donau-Ries in Donauwörth;Bayern;Landkreis;0;0;DON 1;DON 9999;false;true;false;false;false;0;0;0;0;0;0;0
+DS;Schwarzwald-Baar-Kreis;Baden-Württemberg;Landkreis;0;0;DS 1;DS 9999;false;true;false;false;false;0;0;0;0;0;0;0
+DT;Lippe;Nordrhein-Westfalen;Landkreis;0;0;DT 1;DT 9999;false;true;false;false;false;0;0;0;0;0;0;0
+DU;Duisburg;Nordrhein-Westfalen;Stadt;0;0;DU 1;DU 9999;true;false;false;false;false;0;0;0;0;0;0;0
+DUD;Göttingen;Niedersachsen;Landkreis;0;0;DUD 1;DUD 9999;false;true;false;false;false;0;0;0;0;0;0;0
+DÜW;Bad Dürkheim;Rheinland-Pfalz;Landkreis;0;0;DÜW 1;DÜW 9999;false;true;false;false;false;0;0;0;0;0;0;0
+DW;Sächsische Schweiz-Osterzgebirge;Sachsen;Landkreis;0;0;DW 1;DW 9999;false;true;false;false;false;0;0;0;0;0;0;0
+DZ;Nordsachsen;Sachsen;Landkreis;0;0;DZ 1;DZ 9999;false;true;false;false;false;0;0;0;0;0;0;0
+E;Essen;Nordrhein-Westfalen;Stadt;0;0;E 1;E 9999;true;false;false;false;false;0;0;0;0;0;0;0
+EA;Wartburgkreis;Thüringen;Landkreis;0;0;EA 1;EA 9999;false;true;false;false;false;0;0;0;0;0;0;0
+EB;Nordsachsen;Sachsen;Landkreis;0;0;EB 1;EB 9999;false;true;false;false;false;0;0;0;0;0;0;0
+EBE;Ebersberg;Bayern;Landkreis;0;0;EBE 1;EBE 9999;false;true;false;false;false;0;0;0;0;0;0;0
+EBN;Haßberge;Bayern;Landkreis;0;0;EBN 1;EBN 9999;false;true;false;false;false;0;0;0;0;0;0;0
+EBS;Bayreuth, Forchheim, Kulmbach;Bayern;Landkreis;0;0;EBS 1;EBS 9999;false;true;false;false;false;0;0;0;0;0;0;0
+ECK;Rendsburg-Eckernförde;Schleswig-Holstein;Landkreis;0;0;ECK 1;ECK 9999;false;true;false;false;false;0;0;0;0;0;0;0
+ED;Erding;Bayern;Landkreis;0;0;ED 1;ED 9999;false;true;false;false;false;0;0;0;0;0;0;0
+EE;Elbe-Elster;Brandenburg;Landkreis;0;0;EE 1;EE 9999;false;true;false;false;false;0;0;0;0;0;0;0
+EF;Erfurt;Thüringen;Stadt;0;0;EF 1;EF 9999;true;false;false;false;false;0;0;0;0;0;0;0
+EG;Rottal-Inn;Bayern;Landkreis;0;0;EG 1;EG 9999;false;true;false;false;false;0;0;0;0;0;0;0
+EH;Oder-Spree;Brandenburg;Landkreis;0;0;EH 1;EH 9999;false;true;false;false;false;0;0;0;0;0;0;0
+EI;Eichstätt;Bayern;Landkreis;0;0;EI 1;EI 9999;false;true;false;false;false;0;0;0;0;0;0;0
+EIC;Eichsfeld;Thüringen;Landkreis;0;0;EIC 1;EIC 9999;false;true;false;false;false;0;0;0;0;0;0;0
+EIL;Mansfeld-Südharz;Sachsen-Anhalt;Landkreis;0;0;EIL 1;EIL 9999;false;true;false;false;false;0;0;0;0;0;0;0
+EIN;Northeim;Niedersachsen;Landkreis;0;0;EIN 1;EIN 9999;false;true;false;false;false;0;0;0;0;0;0;0
+EIS;Saale-Holzland-Kreis;Thüringen;Landkreis;0;0;EIS 1;EIS 9999;false;true;false;false;false;0;0;0;0;0;0;0
+EL;Emsland;Niedersachsen;Landkreis;0;0;EL 1;EL 9999;false;true;false;false;false;0;0;0;0;0;0;0
+EM;Emmendingen;Baden-Württemberg;Landkreis;0;0;EM 1;EM 9999;false;true;false;false;false;0;0;0;0;0;0;0
+EMD;Emden;Niedersachsen;Stadt;0;0;EMD 1;EMD 9999;true;false;false;false;false;0;0;0;0;0;0;0
+EMS;Rhein-Lahn-Kreis;Rheinland-Pfalz;Landkreis;0;0;EMS 1;EMS 9999;false;true;false;false;false;0;0;0;0;0;0;0
+EN;Ennepe-Ruhr-Kreis;Nordrhein-Westfalen;Landkreis;0;0;EN 1;EN 9999;false;true;false;false;false;0;0;0;0;0;0;0
+ER;Erlangen;Bayern;Stadt;0;0;ER 1;ER 9999;true;false;false;false;false;0;0;0;0;0;0;0
+ERB;Odenwaldkreis;Hessen;Landkreis;0;0;ERB 1;ERB 9999;false;true;false;false;false;0;0;0;0;0;0;0
+ERH;Erlangen-Höchstadt;Bayern;Landkreis;0;0;ERH 1;ERH 9999;false;true;false;false;false;0;0;0;0;0;0;0
+ERK;Heinsberg;Nordrhein-Westfalen;Landkreis;0;0;ERK 1;ERK 9999;false;true;false;false;false;0;0;0;0;0;0;0
+ERZ;Erzgebirgskreis;Sachsen;Landkreis;0;0;ERZ 1;ERZ 9999;false;true;false;false;false;0;0;0;0;0;0;0
+ES;Esslingen;Baden-Württemberg;Landkreis;0;0;ES 1;ES 9999;false;true;false;false;false;0;0;0;0;0;0;0
+ESB;Amberg-Sulzbach, Bayreuth, Neustadt a. d. Waldnaab, Nürnberger Land;Bayern;Landkreis;0;0;ESB 1;ESB 9999;false;true;false;false;false;0;0;0;0;0;0;0
+ESW;Werra-Meißner-Kreis;Hessen;Landkreis;0;0;ESW 1;ESW 9999;false;true;false;false;false;0;0;0;0;0;0;0
+EU;Euskirchen;Nordrhein-Westfalen;Landkreis;0;0;EU 1;EU 9999;false;true;false;false;false;0;0;0;0;0;0;0
+EW;Barnim;Brandenburg;Landkreis;0;0;EW 1;EW 9999;false;true;false;false;false;0;0;0;0;0;0;0
+F;Frankfurt/Main;Hessen;Stadt;0;0;F 1;F 9999;true;false;false;false;false;0;0;0;0;0;0;0
+FB;Wetteraukreis in Friedberg Hessen;Hessen;Landkreis;0;0;FB 1;FB 9999;false;true;false;false;false;0;0;0;0;0;0;0
+FD;Fulda;Hessen;Landkreis;0;0;FD 1;FD 9999;false;true;false;false;false;0;0;0;0;0;0;0
+FDB;Aichach-Friedberg;Bayern;Landkreis;0;0;FDB 1;FDB 9999;false;true;false;false;false;0;0;0;0;0;0;0
+FDS;Freudenstadt;Baden-Württemberg;Landkreis;0;0;FDS 1;FDS 9999;false;true;false;false;false;0;0;0;0;0;0;0
+FEU;Ansbach;Bayern;Landkreis;0;0;FEU 1;FEU 9999;false;true;false;false;false;0;0;0;0;0;0;0
+FF;Frankfurt (Oder);Brandenburg;Stadt;0;0;FF 1;FF 9999;true;false;false;false;false;0;0;0;0;0;0;0
+FFB;Fürstenfeldbruck;Bayern;Landkreis;0;0;FFB 1;FFB 9999;false;true;false;false;false;0;0;0;0;0;0;0
+FG;Mittelsachsen;Sachsen;Landkreis;0;0;FG 1;FG 9999;false;true;false;false;false;0;0;0;0;0;0;0
+FI;Elbe-Elster;Brandenburg;Landkreis;0;0;FI 1;FI 9999;false;true;false;false;false;0;0;0;0;0;0;0
+FKB;Waldeck-Frankenberg;Hessen;Landkreis;0;0;FKB 1;FKB 9999;false;true;false;false;false;0;0;0;0;0;0;0
+FL;Flensburg;Schleswig-Holstein;Stadt;0;0;FL 1;FL 9999;true;false;false;false;false;0;0;0;0;0;0;0
+FLÖ;Mittelsachsen;Sachsen;Landkreis;0;0;FLÖ 1;FLÖ 9999;false;true;false;false;false;0;0;0;0;0;0;0
+FN;Bodenseekreis;Baden-Württemberg;Landkreis;0;0;FN 1;FN 9999;false;true;false;false;false;0;0;0;0;0;0;0
+FO;Forchheim;Bayern;Landkreis;0;0;FO 1;FO 9999;false;true;false;false;false;0;0;0;0;0;0;0
+FOR;Spree-Neiße;Brandenburg;Landkreis;0;0;FOR 1;FOR 9999;false;true;false;false;false;0;0;0;0;0;0;0
+FR;Freiburg im Breisgau, Stadt, Breisgau-Hochschwarzwald;Baden-Württemberg;Stadt;0;0;FR 1;FR 9999;true;false;false;false;false;0;0;0;0;0;0;0
+FRG;Freyung-Grafenau;Bayern;Landkreis;0;0;FRG 1;FRG 9999;false;true;false;false;false;0;0;0;0;0;0;0
+FRI;Friesland;Niedersachsen;Landkreis;0;0;FRI 1;FRI 9999;false;true;false;false;false;0;0;0;0;0;0;0
+FRW;Märkisch-Oderland;Brandenburg;Landkreis;0;0;FRW 1;FRW 9999;false;true;false;false;false;0;0;0;0;0;0;0
+FS;Freising, Moosburg;Bayern;Landkreis;0;0;FS 1;FS 9999;false;true;false;false;false;0;0;0;0;0;0;0
+FT;Frankenthal (Pfalz);Rheinland-Pfalz;Stadt;0;0;FT 1;FT 9999;true;false;false;false;false;0;0;0;0;0;0;0
+FTL;Sächsische Schweiz-Osterzgebirge;Sachsen;Landkreis;0;0;FTL 1;FTL 9999;false;true;false;false;false;0;0;0;0;0;0;0
+FÜ;Fürth;Bayern;Stadt;0;0;FÜ 1;FÜ 9999;true;false;false;false;false;0;0;0;0;0;0;0
+FÜS;Ostallgäu;Bayern;Landkreis;0;0;FÜS 1;FÜS 9999;false;true;false;false;false;0;0;0;0;0;0;0
+FW;Oder-Spree;Brandenburg;Landkreis;0;0;FW 1;FW 9999;false;true;false;false;false;0;0;0;0;0;0;0
+FZ;Schwalm-Eder-Kreis;Hessen;Landkreis;0;0;FZ 1;FZ 9999;false;true;false;false;false;0;0;0;0;0;0;0
+G;Gera;Thüringen;Stadt;0;0;G 1;G 9999;true;false;false;false;false;0;0;0;0;0;0;0
+GA;Altmarkkreis Salzwedel;Sachsen-Anhalt;Landkreis;0;0;GA 1;GA 9999;false;true;false;false;false;0;0;0;0;0;0;0
+GAN;Northeim;Niedersachsen;Landkreis;0;0;GAN 1;GAN 9999;false;true;false;false;false;0;0;0;0;0;0;0
+GAP;Garmisch-Partenkirchen;Bayern;Landkreis;0;0;GAP 1;GAP 9999;false;true;false;false;false;0;0;0;0;0;0;0
+GC;Zwickau;Sachsen;Landkreis;0;0;GC 1;GC 9999;false;true;false;false;false;0;0;0;0;0;0;0
+GD;Ostalbkreis;Baden-Württemberg;Landkreis;0;0;GD 1;GD 9999;false;true;false;false;false;0;0;0;0;0;0;0
+GDB;Nordwestmecklenburg;Mecklenburg-Vorpommern;Landkreis;0;0;GDB 1;GDB 9999;false;true;false;false;false;0;0;0;0;0;0;0
+GE;Gelsenkirchen;Nordrhein-Westfalen;Stadt;0;0;GE 1;GE 9999;true;false;false;false;false;0;0;0;0;0;0;0
+GEL;Kleve;Nordrhein-Westfalen;Landkreis;0;0;GEL 1;GEL 9999;false;true;false;false;false;0;0;0;0;0;0;0
+GEO;Haßberge, Schweinfurt;Bayern;Landkreis;0;0;GEO 1;GEO 9999;false;true;false;false;false;0;0;0;0;0;0;0
+GER;Germersheim;Rheinland-Pfalz;Landkreis;0;0;GER 1;GER 9999;false;true;false;false;false;0;0;0;0;0;0;0
+GF;Gifhorn;Niedersachsen;Landkreis;0;0;GF 1;GF 9999;false;true;false;false;false;0;0;0;0;0;0;0
+GG;Groß-Gerau;Hessen;Landkreis;0;0;GG 1;GG 9999;false;true;false;false;false;0;0;0;0;0;0;0
+GHA;Leipzig;Sachsen;Landkreis;0;0;GHA 1;GHA 9999;false;true;false;false;false;0;0;0;0;0;0;0
+GHC;Wittenberg;Sachsen-Anhalt;Landkreis;0;0;GHC 1;GHC 9999;false;true;false;false;false;0;0;0;0;0;0;0
+GI;Gießen;Hessen;Landkreis;0;0;GI 1;GI 9999;false;true;false;false;false;0;0;0;0;0;0;0
+GK;Heinsberg;Nordrhein-Westfalen;Landkreis;0;0;GK 1;GK 9999;false;true;false;false;false;0;0;0;0;0;0;0
+GL;Rheinisch-Bergischer Kreis;Nordrhein-Westfalen;Landkreis;0;0;GL 1;GL 9999;false;true;false;false;false;0;0;0;0;0;0;0
+GLA;Recklinghausen;Nordrhein-Westfalen;Landkreis;0;0;GLA 1;GLA 9999;false;true;false;false;false;0;0;0;0;0;0;0
+GM;Oberbergischer Kreis;Nordrhein-Westfalen;Landkreis;0;0;GM 1;GM 9999;false;true;false;false;false;0;0;0;0;0;0;0
+GMN;Vorpommern-Rügen;Mecklenburg-Vorpommern;Landkreis;0;0;GMN 1;GMN 9999;false;true;false;false;false;0;0;0;0;0;0;0
+GN;Main-Kinzig-Kreis;Hessen;Landkreis;0;0;GN 1;GN 9999;false;true;false;false;false;0;0;0;0;0;0;0
+GNT;Jerichower Land;Sachsen-Anhalt;Landkreis;0;0;GNT 1;GNT 9999;false;true;false;false;false;0;0;0;0;0;0;0
+GÖ;Göttingen;Niedersachsen;Landkreis;0;0;GÖ 1;GÖ 9999;false;true;false;false;false;0;0;0;0;0;0;0
+GOA;Rhein-Hunsrück-Kreis;Rheinland-Pfalz;Landkreis;0;0;GOA 1;GOA 9999;false;true;false;false;false;0;0;0;0;0;0;0
+GOH;Rhein-Lahn-Kreis;Rheinland-Pfalz;Landkreis;0;0;GOH 1;GOH 9999;false;true;false;false;false;0;0;0;0;0;0;0
+GP;Göppingen;Baden-Württemberg;Landkreis;0;0;GP 1;GP 9999;false;true;false;false;false;0;0;0;0;0;0;0
+GR;Görlitz;Sachsen;Landkreis;0;0;GR 1;GR 9999;false;true;false;false;false;0;0;0;0;0;0;0
+GRA;Freyung-Grafenau;Bayern;Landkreis;0;0;GRA 1;GRA 9999;false;true;false;false;false;0;0;0;0;0;0;0
+GRH;Meißen;Sachsen;Landkreis;0;0;GRH 1;GRH 9999;false;true;false;false;false;0;0;0;0;0;0;0
+GRI;Rottal-Inn;Bayern;Landkreis;0;0;GRI 1;GRI 9999;false;true;false;false;false;0;0;0;0;0;0;0
+GRM;Leipzig;Sachsen;Landkreis;0;0;GRM 1;GRM 9999;false;true;false;false;false;0;0;0;0;0;0;0
+GRZ;Greiz;Thüringen;Landkreis;0;0;GRZ 1;GRZ 9999;false;true;false;false;false;0;0;0;0;0;0;0
+GS;Goslar;Niedersachsen;Landkreis;0;0;GS 1;GS 9999;false;true;false;false;false;0;0;0;0;0;0;0
+GT;Gütersloh;Nordrhein-Westfalen;Landkreis;0;0;GT 1;GT 9999;false;true;false;false;false;0;0;0;0;0;0;0
+GTH;Gotha;Thüringen;Landkreis;0;0;GTH 1;GTH 9999;false;true;false;false;false;0;0;0;0;0;0;0
+GÜ;Landkreis Rostock;Mecklenburg-Vorpommern;Landkreis;0;0;GÜ 1;GÜ 9999;false;true;false;false;false;0;0;0;0;0;0;0
+GUB;Spree-Neiße;Brandenburg;Landkreis;0;0;GUB 1;GUB 9999;false;true;false;false;false;0;0;0;0;0;0;0
+GUN;Weißenburg-Gunzenhausen;Bayern;Landkreis;0;0;GUN 1;GUN 9999;false;true;false;false;false;0;0;0;0;0;0;0
+GV;Rhein-Kreis Neuss;Nordrhein-Westfalen;Landkreis;0;0;GV 1;GV 9999;false;true;false;false;false;0;0;0;0;0;0;0
+GVM;Nordwestmecklenburg;Mecklenburg-Vorpommern;Landkreis;0;0;GVM 1;GVM 9999;false;true;false;false;false;0;0;0;0;0;0;0
+GW;Vorpommern-Greifswald;Mecklenburg-Vorpommern;Landkreis;0;0;GW 1;GW 9999;false;true;false;false;false;0;0;0;0;0;0;0
+GZ;Günzburg;Bayern;Landkreis;0;0;GZ 1;GZ 9999;false;true;false;false;false;0;0;0;0;0;0;0
+H;Hannover;Niedersachsen;Region;0;0;H 1;H 9999;true;false;true;false;false;0;0;0;0;0;0;0
+HA;Hagen;Nordrhein-Westfalen;Stadt;0;0;HA 1;HA 9999;true;false;false;false;false;0;0;0;0;0;0;0
+HAB;Bad Kissingen;Bayern;Landkreis;0;0;HAB 1;HAB 9999;false;true;false;false;false;0;0;0;0;0;0;0
+HAL;Halle;Sachsen-Anhalt;Stadt;0;0;HAL 1;HAL 9999;true;false;false;false;false;0;0;0;0;0;0;0
+HAM;Hamm;Nordrhein-Westfalen;Stadt;0;0;HAM 1;HAM 9999;true;false;false;false;false;0;0;0;0;0;0;0
+HAS;Haßberge;Bayern;Landkreis;0;0;HAS 1;HAS 9999;false;true;false;false;false;0;0;0;0;0;0;0
+HB;Freie Hansestadt Bremen;Bremen;Stadt;0;0;HB 1;HB 9999;true;false;false;false;false;0;0;0;0;0;0;0
+HBN;Hildburghausen;Thüringen;Landkreis;0;0;HBN 1;HBN 9999;false;true;false;false;false;0;0;0;0;0;0;0
+HBS;Harz;Sachsen-Anhalt;Landkreis;0;0;HBS 1;HBS 9999;false;true;false;false;false;0;0;0;0;0;0;0
+HC;Mittelsachsen;Sachsen;Landkreis;0;0;HC 1;HC 9999;false;true;false;false;false;0;0;0;0;0;0;0
+HCH;Freudenstadt, Zollernalbkreis;Baden-Württemberg;Landkreis;0;0;HCH 1;HCH 9999;false;true;false;false;false;0;0;0;0;0;0;0
+HD;Heidelberg, Stadt, Rhein-Neckar-Kreis;Baden-Württemberg;Stadt;0;0;HD 1;HD 9999;true;false;false;false;false;0;0;0;0;0;0;0
+HDH;Heidenheim;Baden-Württemberg;Landkreis;0;0;HDH 1;HDH 9999;false;true;false;false;false;0;0;0;0;0;0;0
+HDL;Börde;Sachsen-Anhalt;Landkreis;0;0;HDL 1;HDL 9999;false;true;false;false;false;0;0;0;0;0;0;0
+HE;Helmstedt;Niedersachsen;Landkreis;0;0;HE 1;HE 9999;false;true;false;false;false;0;0;0;0;0;0;0
+HEB;Nürnberger Land;Bayern;Landkreis;0;0;HEB 1;HEB 9999;false;true;false;false;false;0;0;0;0;0;0;0
+HEF;Hersfeld-Rotenburg;Hessen;Landkreis;0;0;HEF 1;HEF 9999;false;true;false;false;false;0;0;0;0;0;0;0
+HEI;Dithmarschen;Schleswig-Holstein;Landkreis;0;0;HEI 1;HEI 9999;false;true;false;false;false;0;0;0;0;0;0;0
+HEL;Hessen Landtag;Hessen;Landesregierung;0;0;HEL 1;HEL 9999;false;false;false;false;true;0;0;0;0;0;0;0
+HER;Herne;Nordrhein-Westfalen;Stadt;0;0;HER 1;HER 9999;true;false;false;false;false;0;0;0;0;0;0;0
+HET;Mansfeld-Südharz;Sachsen-Anhalt;Landkreis;0;0;HET 1;HET 9999;false;true;false;false;false;0;0;0;0;0;0;0
+HF;Herford;Nordrhein-Westfalen;Landkreis;0;0;HF 1;HF 9999;false;true;false;false;false;0;0;0;0;0;0;0
+HG;Hochtaunuskreis;Hessen;Landkreis;0;0;HG 1;HG 9999;false;true;false;false;false;0;0;0;0;0;0;0
+HGN;Ludwigslust-Parchim;Mecklenburg-Vorpommern;Landkreis;0;0;HGN 1;HGN 9999;false;true;false;false;false;0;0;0;0;0;0;0
+HGW;Hansestadt Greifswald;Mecklenburg-Vorpommern;Stadt;0;0;HGW 1;HGW 9999;true;false;false;false;false;0;0;0;0;0;0;0
+HH;Freie und Hansestadt Hamburg;Hamburg;Landkreis;0;0;HH 1;HH 9999;false;true;false;false;false;0;0;0;0;0;0;0
+HHM;Burgenlandkreis;Sachsen-Anhalt;Landkreis;0;0;HHM 1;HHM 9999;false;true;false;false;false;0;0;0;0;0;0;0
+HI;Hildesheim;Niedersachsen;Landkreis;0;0;HI 1;HI 9999;false;true;false;false;false;0;0;0;0;0;0;0
+HIG;Eichsfeld;Thüringen;Landkreis;0;0;HIG 1;HIG 9999;false;true;false;false;false;0;0;0;0;0;0;0
+HIP;Roth;Bayern;Landkreis;0;0;HIP 1;HIP 9999;false;true;false;false;false;0;0;0;0;0;0;0
+HK;Heidekreis;Niedersachsen;Landkreis;0;0;HK 1;HK 9999;false;true;false;false;false;0;0;0;0;0;0;0
+HL;Hansestadt Lübeck;Schleswig-Holstein;Stadt;0;0;HL 1;HL 9999;true;false;false;false;false;0;0;0;0;0;0;0
+HM;Hameln-Pyrmont;Niedersachsen;Landkreis;0;0;HM 1;HM 9999;false;true;false;false;false;0;0;0;0;0;0;0
+HMÜ;Göttingen;Niedersachsen;Landkreis;0;0;HMÜ 1;HMÜ 9999;false;true;false;false;false;0;0;0;0;0;0;0
+HN;Heilbronn;Baden-Württemberg;Stadt;0;0;HN 1;HN 9999;true;false;false;false;false;0;0;0;0;0;0;0
+HO;Hof;Bayern;Stadt;0;0;HO 1;HO 9999;true;false;false;false;false;0;0;0;0;0;0;0
+HOG;Kassel;Hessen;Landkreis;0;0;HOG 1;HOG 9999;false;true;false;false;false;0;0;0;0;0;0;0
+HOH;Haßberge;Bayern;Landkreis;0;0;HOH 1;HOH 9999;false;true;false;false;false;0;0;0;0;0;0;0
+HOL;Holzminden;Niedersachsen;Landkreis;0;0;HOL 1;HOL 9999;false;true;false;false;false;0;0;0;0;0;0;0
+HOM;Saarpfalz-Kreis außer Stadt St. Ingbert (IGB);Saarland;Stadt;0;0;HOM 1;HOM 9999;true;false;false;false;false;0;0;0;0;0;0;0
+HOR;Freudenstadt;Baden-Württemberg;Landkreis;0;0;HOR 1;HOR 9999;false;true;false;false;false;0;0;0;0;0;0;0
+HÖS;Erlangen-Höchstadt;Bayern;Landkreis;0;0;HÖS 1;HÖS 9999;false;true;false;false;false;0;0;0;0;0;0;0
+HOT;Zwickau;Sachsen;Landkreis;0;0;HOT 1;HOT 9999;false;true;false;false;false;0;0;0;0;0;0;0
+HP;Bergstraße;Hessen;Landkreis;0;0;HP 1;HP 9999;false;true;false;false;false;0;0;0;0;0;0;0
+HR;Schwalm-Eder-Kreis;Hessen;Landkreis;0;0;HR 1;HR 9999;false;true;false;false;false;0;0;0;0;0;0;0
+HRO;Hansestadt Rostock;Mecklenburg-Vorpommern;Stadt;0;0;HRO 1;HRO 9999;true;false;false;false;false;0;0;0;0;0;0;0
+HS;Heinsberg;Nordrhein-Westfalen;Landkreis;0;0;HS 1;HS 9999;false;true;false;false;false;0;0;0;0;0;0;0
+HSK;Hochsauerlandkreis;Nordrhein-Westfalen;Landkreis;0;0;HSK 1;HSK 9999;false;true;false;false;false;0;0;0;0;0;0;0
+HST;Hansestadt Stralsund;Mecklenburg-Vorpommern;Stadt;0;0;HST 1;HST 9999;true;false;false;false;false;0;0;0;0;0;0;0
+HU;Hanau, Main-Kinzig-Kreis;Hessen;Stadt;0;0;HU 1;HU 9999;true;false;false;false;false;0;0;0;0;0;0;0
+HV;Stendal;Sachsen-Anhalt;Landkreis;0;0;HV 1;HV 9999;false;true;false;false;false;0;0;0;0;0;0;0
+HVL;Havelland;Brandenburg;Landkreis;0;0;HVL 1;HVL 9999;false;true;false;false;false;0;0;0;0;0;0;0
+HWI;Hansestadt Wismar;Mecklenburg-Vorpommern;Stadt;0;0;HWI 1;HWI 9999;true;false;false;false;false;0;0;0;0;0;0;0
+HX;Höxter;Nordrhein-Westfalen;Landkreis;0;0;HX 1;HX 9999;false;true;false;false;false;0;0;0;0;0;0;0
+HY;Bautzen;Sachsen;Landkreis;0;0;HY 1;HY 9999;false;true;false;false;false;0;0;0;0;0;0;0
+HZ;Harz;Sachsen-Anhalt;Landkreis;0;0;HZ 1;HZ 9999;false;true;false;false;false;0;0;0;0;0;0;0
+IGB;St. Ingbert;Saarland;Stadt;0;0;IGB 1;IGB 9999;true;false;false;false;false;0;0;0;0;0;0;0
+IK;Ilm-Kreis;Thüringen;Landkreis;0;0;IK 1;IK 9999;false;true;false;false;false;0;0;0;0;0;0;0
+IL;Ilm-Kreis;Thüringen;Landkreis;0;0;IL 1;IL 9999;false;true;false;false;false;0;0;0;0;0;0;0
+ILL;Neu-Ulm;Bayern;Landkreis;0;0;ILL 1;ILL 9999;false;true;false;false;false;0;0;0;0;0;0;0
+IN;Ingolstadt;Bayern;Stadt;0;0;IN 1;IN 9999;true;false;false;false;false;0;0;0;0;0;0;0
+IZ;Steinburg;Schleswig-Holstein;Landkreis;0;0;IZ 1;IZ 9999;false;true;false;false;false;0;0;0;0;0;0;0
+J;Jena;Thüringen;Stadt;0;0;J 1;J 9999;true;false;false;false;false;0;0;0;0;0;0;0
+JB;Teltow-Fläming;Brandenburg;Landkreis;0;0;JB 1;JB 9999;false;true;false;false;false;0;0;0;0;0;0;0
+JE;Wittenberg;Sachsen-Anhalt;Landkreis;0;0;JE 1;JE 9999;false;true;false;false;false;0;0;0;0;0;0;0
+JL;Jerichower Land;Sachsen-Anhalt;Landkreis;0;0;JL 1;JL 9999;false;true;false;false;false;0;0;0;0;0;0;0
+JÜL;Düren;Nordrhein-Westfalen;Landkreis;0;0;JÜL 1;JÜL 9999;false;true;false;false;false;0;0;0;0;0;0;0
+K;Köln;Nordrhein-Westfalen;Stadt;0;0;K 1;K 9999;true;false;false;false;false;0;0;0;0;0;0;0
+KA;Karlsruhe;Baden-Württemberg;Stadt;0;0;KA 1;KA 9999;true;false;false;false;false;0;0;0;0;0;0;0
+KB;Waldeck-Frankenberg;Hessen;Landkreis;0;0;KB 1;KB 9999;false;true;false;false;false;0;0;0;0;0;0;0
+KC;Kronach;Bayern;Landkreis;0;0;KC 1;KC 9999;false;true;false;false;false;0;0;0;0;0;0;0
+KE;Kempten (Allgäu);Bayern;Stadt;0;0;KE 1;KE 9999;true;false;false;false;false;0;0;0;0;0;0;0
+KEH;Kelheim;Bayern;Landkreis;0;0;KEH 1;KEH 9999;false;true;false;false;false;0;0;0;0;0;0;0
+KEL;Ortenaukreis;Baden-Württemberg;Landkreis;0;0;KEL 1;KEL 9999;false;true;false;false;false;0;0;0;0;0;0;0
+KEM;Bayreuth, Tirschenreuth;Bayern;Landkreis;0;0;KEM 1;KEM 9999;false;true;false;false;false;0;0;0;0;0;0;0
+KF;Kaufbeuren;Bayern;Stadt;0;0;KF 1;KF 9999;true;false;false;false;false;0;0;0;0;0;0;0
+KG;Bad Kissingen;Bayern;Landkreis;0;0;KG 1;KG 9999;false;true;false;false;false;0;0;0;0;0;0;0
+KH;Bad Kreuznach;Rheinland-Pfalz;Landkreis;0;0;KH 1;KH 9999;false;true;false;false;false;0;0;0;0;0;0;0
+KI;Kiel;Schleswig-Holstein;Stadt;0;0;KI 1;KI 9999;true;false;false;false;false;0;0;0;0;0;0;0
+KIB;Donnersbergkreis;Rheinland-Pfalz;Landkreis;0;0;KIB 1;KIB 9999;false;true;false;false;false;0;0;0;0;0;0;0
+KK;Viersen;Nordrhein-Westfalen;Landkreis;0;0;KK 1;KK 9999;false;true;false;false;false;0;0;0;0;0;0;0
+KL;Kaiserslautern;Rheinland-Pfalz;Stadt;0;0;KL 1;KL 9999;true;false;false;false;false;0;0;0;0;0;0;0
+KLE;Kleve;Nordrhein-Westfalen;Landkreis;0;0;KLE 1;KLE 9999;false;true;false;false;false;0;0;0;0;0;0;0
+KLZ;Altmarkkreis Salzwedel;Sachsen-Anhalt;Landkreis;0;0;KLZ 1;KLZ 9999;false;true;false;false;false;0;0;0;0;0;0;0
+KM;Bautzen;Sachsen;Landkreis;0;0;KM 1;KM 9999;false;true;false;false;false;0;0;0;0;0;0;0
+KN;Konstanz;Baden-Württemberg;Landkreis;0;0;KN 1;KN 9999;false;true;false;false;false;0;0;0;0;0;0;0
+KO;Koblenz;Rheinland-Pfalz;Stadt;0;0;KO 1;KO 9999;true;false;false;false;false;0;0;0;0;0;0;0
+KÖN;Rhön-Grabfeld;Bayern;Landkreis;0;0;KÖN 1;KÖN 9999;false;true;false;false;false;0;0;0;0;0;0;0
+KÖT;Anhalt-Bitterfeld;Sachsen-Anhalt;Landkreis;0;0;KÖT 1;KÖT 9999;false;true;false;false;false;0;0;0;0;0;0;0
+KÖZ;Cham;Bayern;Landkreis;0;0;KÖZ 1;KÖZ 9999;false;true;false;false;false;0;0;0;0;0;0;0
+KR;Krefeld;Nordrhein-Westfalen;Stadt;0;0;KR 1;KR 9999;true;false;false;false;false;0;0;0;0;0;0;0
+KRU;Günzburg;Bayern;Landkreis;0;0;KRU 1;KRU 9999;false;true;false;false;false;0;0;0;0;0;0;0
+KS;Kassel;Hessen;Landkreis;0;0;KS 1;KS 9999;false;true;false;false;false;0;0;0;0;0;0;0
+KT;Kitzingen;Bayern;Landkreis;0;0;KT 1;KT 9999;false;true;false;false;false;0;0;0;0;0;0;0
+KU;Kulmbach;Bayern;Landkreis;0;0;KU 1;KU 9999;false;true;false;false;false;0;0;0;0;0;0;0
+KÜN;Hohenlohekreis;Baden-Württemberg;Landkreis;0;0;KÜN 1;KÜN 9999;false;true;false;false;false;0;0;0;0;0;0;0
+KUS;Kusel;Rheinland-Pfalz;Landkreis;0;0;KUS 1;KUS 9999;false;true;false;false;false;0;0;0;0;0;0;0
+KW;Dahme-Spreewald;Brandenburg;Landkreis;0;0;KW 1;KW 9999;false;true;false;false;false;0;0;0;0;0;0;0
+KY;Ostprignitz-Ruppin;Brandenburg;Landkreis;0;0;KY 1;KY 9999;false;true;false;false;false;0;0;0;0;0;0;0
+KYF;Kyffhäuserkreis;Thüringen;Landkreis;0;0;KYF 1;KYF 9999;false;true;false;false;false;0;0;0;0;0;0;0
+L;Leipzig;Sachsen;Stadt;0;0;L 1;L 9999;true;false;false;false;false;0;0;0;0;0;0;0
+LA;Landshut;Bayern;Stadt;0;0;LA 1;LA 9999;true;false;false;false;false;0;0;0;0;0;0;0
+LAN;Dingolfing-Landau;Bayern;Landkreis;0;0;LAN 1;LAN 9999;false;true;false;false;false;0;0;0;0;0;0;0
+LAU;Nürnberger Land;Bayern;Landkreis;0;0;LAU 1;LAU 9999;false;true;false;false;false;0;0;0;0;0;0;0
+LB;Ludwigsburg;Baden-Württemberg;Landkreis;0;0;LB 1;LB 9999;false;true;false;false;false;0;0;0;0;0;0;0
+LBS;Saale-Orla-Kreis;Thüringen;Landkreis;0;0;LBS 1;LBS 9999;false;true;false;false;false;0;0;0;0;0;0;0
+LBZ;Ludwigslust-Parchim;Mecklenburg-Vorpommern;Landkreis;0;0;LBZ 1;LBZ 9999;false;true;false;false;false;0;0;0;0;0;0;0
+LC;Dahme-Spreewald;Brandenburg;Landkreis;0;0;LC 1;LC 9999;false;true;false;false;false;0;0;0;0;0;0;0
+LD;Landau in der Pfalz;Rheinland-Pfalz;Stadt;0;0;LD 1;LD 9999;true;false;false;false;false;0;0;0;0;0;0;0
+LDK;Lahn-Dill-Kreis in Wetzlar, Kreis;Hessen;Landkreis;0;0;LDK 1;LDK 9999;false;true;false;false;false;0;0;0;0;0;0;0
+LDS;Dahme-Spreewald;Brandenburg;Landkreis;0;0;LDS 1;LDS 9999;false;true;false;false;false;0;0;0;0;0;0;0
+LE;Lippe;Nordrhein-Westfalen;Landkreis;0;0;LE 1;LE 9999;false;true;false;false;false;0;0;0;0;0;0;0
+LEO;Böblingen;Baden-Württemberg;Landkreis;0;0;LEO 1;LEO 9999;false;true;false;false;false;0;0;0;0;0;0;0
+LER;Leer;Niedersachsen;Landkreis;0;0;LER 1;LER 9999;false;true;false;false;false;0;0;0;0;0;0;0
+LEV;Leverkusen;Nordrhein-Westfalen;Stadt;0;0;LEV 1;LEV 9999;true;false;false;false;false;0;0;0;0;0;0;0
+LF;Altötting, Berchtesgadener Land, Traunstein;Bayern;Landkreis;0;0;LF 1;LF 9999;false;true;false;false;false;0;0;0;0;0;0;0
+LG;Lüneburg;Niedersachsen;Landkreis;0;0;LG 1;LG 9999;false;true;false;false;false;0;0;0;0;0;0;0
+LH;Coesfeld, Unna;Nordrhein-Westfalen;Landkreis;0;0;LH 1;LH 9999;false;true;false;false;false;0;0;0;0;0;0;0
+LI;Lindau (Bodensee);Bayern;Landkreis;0;0;LI 1;LI 9999;false;true;false;false;false;0;0;0;0;0;0;0
+LIB;Elbe-Elster;Brandenburg;Landkreis;0;0;LIB 1;LIB 9999;false;true;false;false;false;0;0;0;0;0;0;0
+LIF;Lichtenfels;Bayern;Landkreis;0;0;LIF 1;LIF 9999;false;true;false;false;false;0;0;0;0;0;0;0
+LIP;Lippe;Nordrhein-Westfalen;Landkreis;0;0;LIP 1;LIP 9999;false;true;false;false;false;0;0;0;0;0;0;0
+LK;Minden-Lübbecke;Nordrhein-Westfalen;Landkreis;0;0;LK 1;LK 9999;false;true;false;false;false;0;0;0;0;0;0;0
+LL;Landsberg am Lech;Bayern;Landkreis;0;0;LL 1;LL 9999;false;true;false;false;false;0;0;0;0;0;0;0
+LM;Limburg-Weilburg;Hessen;Landkreis;0;0;LM 1;LM 9999;false;true;false;false;false;0;0;0;0;0;0;0
+LN;Dahme-Spreewald;Brandenburg;Landkreis;0;0;LN 1;LN 9999;false;true;false;false;false;0;0;0;0;0;0;0
+LÖ;Lörrach;Baden-Württemberg;Landkreis;0;0;LÖ 1;LÖ 9999;false;true;false;false;false;0;0;0;0;0;0;0
+LÖB;Görlitz;Sachsen;Landkreis;0;0;LÖB 1;LÖB 9999;false;true;false;false;false;0;0;0;0;0;0;0
+LOS;Oder-Spree;Brandenburg;Landkreis;0;0;LOS 1;LOS 9999;false;true;false;false;false;0;0;0;0;0;0;0
+LP;Soest;Nordrhein-Westfalen;Landkreis;0;0;LP 1;LP 9999;false;true;false;false;false;0;0;0;0;0;0;0
+LR;Ortenaukreis;Baden-Württemberg;Landkreis;0;0;LR 1;LR 9999;false;true;false;false;false;0;0;0;0;0;0;0
+LRO;Rostock, Landkreis;Mecklenburg-Vorpommern;Landkreis;0;0;LRO 1;LRO 9999;false;true;false;false;false;0;0;0;0;0;0;0
+LSA;Sachsen-Anhalt Landtag;Sachsen-Anhalt;Landesregierung;0;0;LSA 1;LSA 9999;false;false;false;false;true;0;0;0;0;0;0;0
+LSN;Sachsen Landtag;Sachsen;Landesregierung;0;0;LSN 1;LSN 9999;false;false;false;false;true;0;0;0;0;0;0;0
+LSZ;Unstrut-Hainich-Kreis;Thüringen;Landkreis;0;0;LSZ 1;LSZ 9999;false;true;false;false;false;0;0;0;0;0;0;0
+LU;Ludwigshafen am Rhein;Rheinland-Pfalz;Stadt;0;0;LU 1;LU 9999;true;false;false;false;false;0;0;0;0;0;0;0
+LUK;Teltow-Fläming;Brandenburg;Landkreis;0;0;LUK 1;LUK 9999;false;true;false;false;false;0;0;0;0;0;0;0
+LÜN;Unna;Nordrhein-Westfalen;Landkreis;0;0;LÜN 1;LÜN 9999;false;true;false;false;false;0;0;0;0;0;0;0
+LUP;Ludwigslust-Parchim;Mecklenburg-Vorpommern;Landkreis;0;0;LUP 1;LUP 9999;false;true;false;false;false;0;0;0;0;0;0;0
+LWL;Ludwigslust-Parchim;Mecklenburg-Vorpommern;Landkreis;0;0;LWL 1;LWL 9999;false;true;false;false;false;0;0;0;0;0;0;0
+M;München;Bayern;Stadt;0;0;M 1;M 9999;true;false;false;false;false;0;0;0;0;0;0;0
+MA;Mannheim;Baden-Württemberg;Stadt;0;0;MA 1;MA 9999;true;false;false;false;false;0;0;0;0;0;0;0
+MAB;Erzgebirgskreis;Sachsen;Landkreis;0;0;MAB 1;MAB 9999;false;true;false;false;false;0;0;0;0;0;0;0
+MAI;Kelheim, Landshut;Bayern;Landkreis;0;0;MAI 1;MAI 9999;false;true;false;false;false;0;0;0;0;0;0;0
+MAK;Wunsiedel i. Fichtelgebirge;Bayern;Landkreis;0;0;MAK 1;MAK 9999;false;true;false;false;false;0;0;0;0;0;0;0
+MAL;Landshut Straubing-Bogen;Bayern;Landkreis;0;0;MAL 1;MAL 9999;false;true;false;false;false;0;0;0;0;0;0;0
+MB;Miesbach;Bayern;Landkreis;0;0;MB 1;MB 9999;false;true;false;false;false;0;0;0;0;0;0;0
+MC;Mecklenburgische Seenplatte;Mecklenburg-Vorpommern;Landkreis;0;0;MC 1;MC 9999;false;true;false;false;false;0;0;0;0;0;0;0
+MD;Magdeburg;Sachsen-Anhalt;Stadt;0;0;MD 1;MD 9999;true;false;false;false;false;0;0;0;0;0;0;0
+ME;Mettmann;Nordrhein-Westfalen;Landkreis;0;0;ME 1;ME 9999;false;true;false;false;false;0;0;0;0;0;0;0
+MED;Dithmarschen;Schleswig-Holstein;Landkreis;0;0;MED 1;MED 9999;false;true;false;false;false;0;0;0;0;0;0;0
+MEG;Schwalm-Eder-Kreis;Hessen;Landkreis;0;0;MEG 1;MEG 9999;false;true;false;false;false;0;0;0;0;0;0;0
+MEI;Meißen;Sachsen;Landkreis;0;0;MEI 1;MEI 9999;false;true;false;false;false;0;0;0;0;0;0;0
+MEK;Erzgebirgskreis;Sachsen;Landkreis;0;0;MEK 1;MEK 9999;false;true;false;false;false;0;0;0;0;0;0;0
+MEL;Osnabrück;Niedersachsen;Landkreis;0;0;MEL 1;MEL 9999;false;true;false;false;false;0;0;0;0;0;0;0
+MER;Saalekreis;Sachsen-Anhalt;Landkreis;0;0;MER 1;MER 9999;false;true;false;false;false;0;0;0;0;0;0;0
+MET;Rhön-Grabfeld;Bayern;Landkreis;0;0;MET 1;MET 9999;false;true;false;false;false;0;0;0;0;0;0;0
+MG;Mönchengladbach;Nordrhein-Westfalen;Stadt;0;0;MG 1;MG 9999;true;false;false;false;false;0;0;0;0;0;0;0
+MGH;Main-Tauber-Kreis;Baden-Württemberg;Landkreis;0;0;MGH 1;MGH 9999;false;true;false;false;false;0;0;0;0;0;0;0
+MGN;Schmalkalden-Meiningen;Thüringen;Landkreis;0;0;MGN 1;MGN 9999;false;true;false;false;false;0;0;0;0;0;0;0
+MH;Mülheim an der Ruhr;Nordrhein-Westfalen;Stadt;0;0;MH 1;MH 9999;true;false;false;false;false;0;0;0;0;0;0;0
+MHL;Unstrut-Hainich-Kreis;Thüringen;Landkreis;0;0;MHL 1;MHL 9999;false;true;false;false;false;0;0;0;0;0;0;0
+MI;Minden-Lübbecke;Nordrhein-Westfalen;Landkreis;0;0;MI 1;MI 9999;false;true;false;false;false;0;0;0;0;0;0;0
+MIL;Miltenberg;Bayern;Landkreis;0;0;MIL 1;MIL 9999;false;true;false;false;false;0;0;0;0;0;0;0
+MK;Märkischer Kreis;Nordrhein-Westfalen;Landkreis;0;0;MK 1;MK 9999;false;true;false;false;false;0;0;0;0;0;0;0
+MKK;Main-Kinzig-Kreis;Hessen;Landkreis;0;0;MKK 1;MKK 9999;false;true;false;false;false;0;0;0;0;0;0;0
+ML;Mansfeld-Südharz;Sachsen-Anhalt;Landkreis;0;0;ML 1;ML 9999;false;true;false;false;false;0;0;0;0;0;0;0
+MM;Memmingen;Bayern;Stadt;0;0;MM 1;MM 9999;true;false;false;false;false;0;0;0;0;0;0;0
+MN;Unterallgäu;Bayern;Landkreis;0;0;MN 1;MN 9999;false;true;false;false;false;0;0;0;0;0;0;0
+MO;Wesel;Nordrhein-Westfalen;Landkreis;0;0;MO 1;MO 9999;false;true;false;false;false;0;0;0;0;0;0;0
+MOD;Ostallgäu;Bayern;Landkreis;0;0;MOD 1;MOD 9999;false;true;false;false;false;0;0;0;0;0;0;0
+MOL;Märkisch-Oderland;Brandenburg;Landkreis;0;0;MOL 1;MOL 9999;false;true;false;false;false;0;0;0;0;0;0;0
+MON;Aachen, Düren;Nordrhein-Westfalen;Landkreis;0;0;MON 1;MON 9999;false;true;false;false;false;0;0;0;0;0;0;0
+MOS;Neckar-Odenwald-Kreis;Baden-Württemberg;Landkreis;0;0;MOS 1;MOS 9999;false;true;false;false;false;0;0;0;0;0;0;0
+MQ;Saalekreis;Sachsen-Anhalt;Landkreis;0;0;MQ 1;MQ 9999;false;true;false;false;false;0;0;0;0;0;0;0
+MR;Marburg-Biedenkopf;Hessen;Landkreis;0;0;MR 1;MR 9999;false;true;false;false;false;0;0;0;0;0;0;0
+MS;Münster;Nordrhein-Westfalen;Stadt;0;0;MS 1;MS 9999;true;false;false;false;false;0;0;0;0;0;0;0
+MSE;Mecklenburgische Seenplatte;Mecklenburg-Vorpommern;Landkreis;0;0;MSE 1;MSE 9999;false;true;false;false;false;0;0;0;0;0;0;0
+MSH;Mansfeld-Südharz;Sachsen-Anhalt;Landkreis;0;0;MSH 1;MSH 9999;false;true;false;false;false;0;0;0;0;0;0;0
+MSP;Main-Spessart;Bayern;Landkreis;0;0;MSP 1;MSP 9999;false;true;false;false;false;0;0;0;0;0;0;0
+MST;Mecklenburgische Seenplatte;Mecklenburg-Vorpommern;Landkreis;0;0;MST 1;MST 9999;false;true;false;false;false;0;0;0;0;0;0;0
+MTK;Main-Taunus-Kreis;Hessen;Landkreis;0;0;MTK 1;MTK 9999;false;true;false;false;false;0;0;0;0;0;0;0
+MTL;Leipzig;Sachsen;Landkreis;0;0;MTL 1;MTL 9999;false;true;false;false;false;0;0;0;0;0;0;0
+MU;Landkreis München;Bayern;Landkreis;0;0;MU 1;MU 9999;false;true;false;false;false;0;0;0;0;0;0;0
+MÜ;Mühldorf am Inn;Bayern;Landkreis;0;0;MÜ 1;MÜ 9999;false;true;false;false;false;0;0;0;0;0;0;0
+MÜB;Bayreuth, Hof;Bayern;Landkreis;0;0;MÜB 1;MÜB 9999;false;true;false;false;false;0;0;0;0;0;0;0
+MUC;München;Bayern;Stadt;0;0;MUC 1;MUC 9999;true;false;false;false;false;0;0;0;0;0;0;0
+MÜL;Breisgau-Hochschwarzwald;Baden-Württemberg;Landkreis;0;0;MÜL 1;MÜL 9999;false;true;false;false;false;0;0;0;0;0;0;0
+MÜR;Mecklenburgische Seenplatte;Mecklenburg-Vorpommern;Landkreis;0;0;MÜR 1;MÜR 9999;false;true;false;false;false;0;0;0;0;0;0;0
+MVL;Mecklenburg-Vorpommern Landtag;Mecklenburg-Vorpommern;Landesregierung;0;0;MVL 1;MVL 9999;false;false;false;false;true;0;0;0;0;0;0;0
+MW;Mittelsachsen;Sachsen;Landkreis;0;0;MW 1;MW 9999;false;true;false;false;false;0;0;0;0;0;0;0
+MY;Mayen-Koblenz;Rheinland-Pfalz;Landkreis;0;0;MY 1;MY 9999;false;true;false;false;false;0;0;0;0;0;0;0
+MYK;Mayen-Koblenz;Rheinland-Pfalz;Landkreis;0;0;MYK 1;MYK 9999;false;true;false;false;false;0;0;0;0;0;0;0
+MZ;Mainz;Rheinland-Pfalz;Stadt;0;0;MZ 1;MZ 9999;true;false;false;false;false;0;0;0;0;0;0;0
+MZG;Merzig-Wadern;Saarland;Landkreis;0;0;MZG 1;MZG 9999;false;true;false;false;false;0;0;0;0;0;0;0
+N;Nürnberg Stadt, Nürnberger Land;Bayern;Stadt;0;0;N 1;N 9999;true;false;false;false;false;0;0;0;0;0;0;0
+NAB;Amberg-Sulzbach, Schwandorf;Bayern;Landkreis;0;0;NAB 1;NAB 9999;false;true;false;false;false;0;0;0;0;0;0;0
+NAI;Hof;Bayern;Landkreis;0;0;NAI 1;NAI 9999;false;true;false;false;false;0;0;0;0;0;0;0
+NAU;Havelland;Brandenburg;Landkreis;0;0;NAU 1;NAU 9999;false;true;false;false;false;0;0;0;0;0;0;0
+NB;Neubrandenburg;Mecklenburg-Vorpommern;Stadt;0;0;NB 1;NB 9999;true;false;false;false;false;0;0;0;0;0;0;0
+ND;Neuburg-Schrobenhausen;Bayern;Landkreis;0;0;ND 1;ND 9999;false;true;false;false;false;0;0;0;0;0;0;0
+NDH;Nordhausen;Thüringen;Landkreis;0;0;NDH 1;NDH 9999;false;true;false;false;false;0;0;0;0;0;0;0
+NE;Rhein-Kreis Neuss;Nordrhein-Westfalen;Landkreis;0;0;NE 1;NE 9999;false;true;false;false;false;0;0;0;0;0;0;0
+NEA;Neustadt an der Aisch-Bad Winsheim;Bayern;Landkreis;0;0;NEA 1;NEA 9999;false;true;false;false;false;0;0;0;0;0;0;0
+NEB;Burgenlandkreis;Sachsen-Anhalt;Landkreis;0;0;NEB 1;NEB 9999;false;true;false;false;false;0;0;0;0;0;0;0
+NEC;Zulassungsstelle Coburg, Zweckverband;Bayern;Stadt;0;0;NEC 1;NEC 9999;true;false;false;false;false;0;0;0;0;0;0;0
+NEN;Schwandorf;Bayern;Landkreis;0;0;NEN 1;NEN 9999;false;true;false;false;false;0;0;0;0;0;0;0
+NES;Rhön-Grabfeld;Bayern;Landkreis;0;0;NES 1;NES 9999;false;true;false;false;false;0;0;0;0;0;0;0
+NEU;Breisgau-Hochschwarzwald;Baden-Württemberg;Landkreis;0;0;NEU 1;NEU 9999;false;true;false;false;false;0;0;0;0;0;0;0
+NEW;Neustadt an der Waldnaab;Bayern;Landkreis;0;0;NEW 1;NEW 9999;false;true;false;false;false;0;0;0;0;0;0;0
+NF;Nordfriesland;Schleswig-Holstein;Landkreis;0;0;NF 1;NF 9999;false;true;false;false;false;0;0;0;0;0;0;0
+NH;Sonneberg;Thüringen;Landkreis;0;0;NH 1;NH 9999;false;true;false;false;false;0;0;0;0;0;0;0
+NI;Nienburg (Weser);Niedersachsen;Landkreis;0;0;NI 1;NI 9999;false;true;false;false;false;0;0;0;0;0;0;0
+NK;Neunkirchen Saar;Saarland;Landkreis;0;0;NK 1;NK 9999;false;true;false;false;false;0;0;0;0;0;0;0
+NL;Niedersachsen Landtag;Niedersachsen;Landesregierung;0;0;NL 1;NL 9999;false;false;false;false;true;0;0;0;0;0;0;0
+NM;Neumarkt in der Oberpfalz;Bayern;Landkreis;0;0;NM 1;NM 9999;false;true;false;false;false;0;0;0;0;0;0;0
+NMB;Burgenlandkreis;Sachsen-Anhalt;Landkreis;0;0;NMB 1;NMB 9999;false;true;false;false;false;0;0;0;0;0;0;0
+NMS;Neumünster;Schleswig-Holstein;Stadt;0;0;NMS 1;NMS 9999;true;false;false;false;false;0;0;0;0;0;0;0
+NÖ;Donau-Ries;Bayern;Landkreis;0;0;NÖ 1;NÖ 9999;false;true;false;false;false;0;0;0;0;0;0;0
+NOH;Grafschaft Bentheim;Niedersachsen;Landkreis;0;0;NOH 1;NOH 9999;false;true;false;false;false;0;0;0;0;0;0;0
+NOL;Görlitz;Sachsen;Landkreis;0;0;NOL 1;NOL 9999;false;true;false;false;false;0;0;0;0;0;0;0
+NOM;Northeim;Niedersachsen;Landkreis;0;0;NOM 1;NOM 9999;false;true;false;false;false;0;0;0;0;0;0;0
+NOR;Aurich;Niedersachsen;Landkreis;0;0;NOR 1;NOR 9999;false;true;false;false;false;0;0;0;0;0;0;0
+NP;Ostprignitz-Ruppin;Brandenburg;Landkreis;0;0;NP 1;NP 9999;false;true;false;false;false;0;0;0;0;0;0;0
+NR;Neuwied;Rheinland-Pfalz;Landkreis;0;0;NR 1;NR 9999;false;true;false;false;false;0;0;0;0;0;0;0
+NRW;Nordrhein-Westfalen Landtag;Nordrhein-Westfalen;Landesregierung;0;0;NRW 1;NRW 9999;false;false;false;false;true;0;0;0;0;0;0;0
+NT;Esslingen;Baden-Württemberg;Landkreis;0;0;NT 1;NT 9999;false;true;false;false;false;0;0;0;0;0;0;0
+NU;Neu-Ulm;Bayern;Landkreis;0;0;NU 1;NU 9999;false;true;false;false;false;0;0;0;0;0;0;0
+NVP;Vorpommern-Rügen;Mecklenburg-Vorpommern;Landkreis;0;0;NVP 1;NVP 9999;false;true;false;false;false;0;0;0;0;0;0;0
+NW;Neustadt an der Weinstraße;Rheinland-Pfalz;Stadt;0;0;NW 1;NW 9999;true;false;false;false;false;0;0;0;0;0;0;0
+NWM;Nordwestmecklenburg;Mecklenburg-Vorpommern;Landkreis;0;0;NWM 1;NWM 9999;false;true;false;false;false;0;0;0;0;0;0;0
+NY;Görlitz;Sachsen;Landkreis;0;0;NY 1;NY 9999;false;true;false;false;false;0;0;0;0;0;0;0
+NZ;Mecklenburgische Seenplatte;Mecklenburg-Vorpommern;Landkreis;0;0;NZ 1;NZ 9999;false;true;false;false;false;0;0;0;0;0;0;0
+OA;Oberallgäu;Bayern;Landkreis;0;0;OA 1;OA 9999;false;true;false;false;false;0;0;0;0;0;0;0
+OAL;Ostallgäu;Bayern;Landkreis;0;0;OAL 1;OAL 9999;false;true;false;false;false;0;0;0;0;0;0;0
+OB;Oberhausen;Nordrhein-Westfalen;Stadt;0;0;OB 1;OB 9999;true;false;false;false;false;0;0;0;0;0;0;0
+OBB;Miltenberg;Bayern;Landkreis;0;0;OBB 1;OBB 9999;false;true;false;false;false;0;0;0;0;0;0;0
+OBG;Stendal;Sachsen-Anhalt;Landkreis;0;0;OBG 1;OBG 9999;false;true;false;false;false;0;0;0;0;0;0;0
+OC;Börde;Sachsen-Anhalt;Landkreis;0;0;OC 1;OC 9999;false;true;false;false;false;0;0;0;0;0;0;0
+OCH;Würzburg;Bayern;Landkreis;0;0;OCH 1;OCH 9999;false;true;false;false;false;0;0;0;0;0;0;0
+OD;Stormarn;Schleswig-Holstein;Landkreis;0;0;OD 1;OD 9999;false;true;false;false;false;0;0;0;0;0;0;0
+OE;Olpe;Nordrhein-Westfalen;Landkreis;0;0;OE 1;OE 9999;false;true;false;false;false;0;0;0;0;0;0;0
+OF;Offenbach am Main;Hessen;Landkreis;0;0;OF 1;OF 9999;false;true;false;false;false;0;0;0;0;0;0;0
+OG;Ortenaukreis;Baden-Württemberg;Landkreis;0;0;OG 1;OG 9999;false;true;false;false;false;0;0;0;0;0;0;0
+OH;Ostholstein;Schleswig-Holstein;Landkreis;0;0;OH 1;OH 9999;false;true;false;false;false;0;0;0;0;0;0;0
+OHA;Göttingen;Niedersachsen;Landkreis;0;0;OHA 1;OHA 9999;false;true;false;false;false;0;0;0;0;0;0;0
+ÖHR;Hohenlohekreis;Baden-Württemberg;Landkreis;0;0;ÖHR 1;ÖHR 9999;false;true;false;false;false;0;0;0;0;0;0;0
+OHV;Oberhavel;Brandenburg;Landkreis;0;0;OHV 1;OHV 9999;false;true;false;false;false;0;0;0;0;0;0;0
+OHZ;Osterholz;Niedersachsen;Landkreis;0;0;OHZ 1;OHZ 9999;false;true;false;false;false;0;0;0;0;0;0;0
+OK;Börde;Sachsen-Anhalt;Landkreis;0;0;OK 1;OK 9999;false;true;false;false;false;0;0;0;0;0;0;0
+OL;Oldenburg (Oldenburg);Niedersachsen;Stadt;0;0;OL 1;OL 9999;true;false;false;false;false;0;0;0;0;0;0;0
+OP;Leverkusen;Nordrhein-Westfalen;Stadt;0;0;OP 1;OP 9999;true;false;false;false;false;0;0;0;0;0;0;0
+OPR;Ostprignitz-Ruppin;Brandenburg;Landkreis;0;0;OPR 1;OPR 9999;false;true;false;false;false;0;0;0;0;0;0;0
+OS;Osnabrück;Niedersachsen;Stadt;0;0;OS 1;OS 9999;true;false;false;false;false;0;0;0;0;0;0;0
+OSL;Oberspreewald-Lausitz;Brandenburg;Landkreis;0;0;OSL 1;OSL 9999;false;true;false;false;false;0;0;0;0;0;0;0
+OTW;Neunkirchen;Saarland;Landkreis;0;0;OTW 1;OTW 9999;false;true;false;false;false;0;0;0;0;0;0;0
+OVI;Schwandorf;Bayern;Landkreis;0;0;OVI 1;OVI 9999;false;true;false;false;false;0;0;0;0;0;0;0
+OVL;Vogtlandkreis;Sachsen;Landkreis;0;0;OVL 1;OVL 9999;false;true;false;false;false;0;0;0;0;0;0;0
+OVP;Vorpommern-Greifswald;Mecklenburg-Vorpommern;Landkreis;0;0;OVP 1;OVP 9999;false;true;false;false;false;0;0;0;0;0;0;0
+OZ;Nordsachsen;Sachsen;Landkreis;0;0;OZ 1;OZ 9999;false;true;false;false;false;0;0;0;0;0;0;0
+P;Potsdam;Brandenburg;Stadt;0;0;P 1;P 9999;true;false;false;false;false;0;0;0;0;0;0;0
+PA;Passau;Bayern;Stadt;0;0;PA 1;PA 9999;true;false;false;false;false;0;0;0;0;0;0;0
+PAF;Pfaffenhofen a. d. Ilm;Bayern;Landkreis;0;0;PAF 1;PAF 9999;false;true;false;false;false;0;0;0;0;0;0;0
+PAN;Rottal-Inn;Bayern;Landkreis;0;0;PAN 1;PAN 9999;false;true;false;false;false;0;0;0;0;0;0;0
+PAR;Kehlheim, Neumarkt i. d. Opf.;Bayern;Landkreis;0;0;PAR 1;PAR 9999;false;true;false;false;false;0;0;0;0;0;0;0
+PB;Paderborn;Nordrhein-Westfalen;Landkreis;0;0;PB 1;PB 9999;false;true;false;false;false;0;0;0;0;0;0;0
+PCH;Ludwigslust-Parchim;Mecklenburg-Vorpommern;Landkreis;0;0;PCH 1;PCH 9999;false;true;false;false;false;0;0;0;0;0;0;0
+PE;Peine;Niedersachsen;Landkreis;0;0;PE 1;PE 9999;false;true;false;false;false;0;0;0;0;0;0;0
+PEG;Bayreuth, Forchheim, Nürnberger Land;Bayern;Landkreis;0;0;PEG 1;PEG 9999;false;true;false;false;false;0;0;0;0;0;0;0
+PF;Pforzheim, Stadt, Enzkreis;Baden-Württemberg;Stadt;0;0;PF 1;PF 9999;true;false;false;false;false;0;0;0;0;0;0;0
+PI;Pinneberg;Schleswig-Holstein;Landkreis;0;0;PI 1;PI 9999;false;true;false;false;false;0;0;0;0;0;0;0
+PIR;Sächsische Schweiz-Osterzgebirge;Sachsen;Landkreis;0;0;PIR 1;PIR 9999;false;true;false;false;false;0;0;0;0;0;0;0
+PL;Vogtlandkreis;Sachsen;Landkreis;0;0;PL 1;PL 9999;false;true;false;false;false;0;0;0;0;0;0;0
+PLÖ;Plön;Schleswig-Holstein;Landkreis;0;0;PLÖ 1;PLÖ 9999;false;true;false;false;false;0;0;0;0;0;0;0
+PM;Potsdam-Mittelmark;Brandenburg;Landkreis;0;0;PM 1;PM 9999;false;true;false;false;false;0;0;0;0;0;0;0
+PN;Saale-Orla-Kreis;Thüringen;Landkreis;0;0;PN 1;PN 9999;false;true;false;false;false;0;0;0;0;0;0;0
+PR;Prignitz;Brandenburg;Landkreis;0;0;PR 1;PR 9999;false;true;false;false;false;0;0;0;0;0;0;0
+PRÜ;Eifelkreis Bitburg-Prüm;Rheinland-Pfalz;Landkreis;0;0;PRÜ 1;PRÜ 9999;false;true;false;false;false;0;0;0;0;0;0;0
+PS;Pirmasens, Stadt, Südwestpfalz;Rheinland-Pfalz;Stadt;0;0;PS 1;PS 9999;true;false;false;false;false;0;0;0;0;0;0;0
+PW;Vorpommern-Greifswald;Mecklenburg-Vorpommern;Landkreis;0;0;PW 1;PW 9999;false;true;false;false;false;0;0;0;0;0;0;0
+PZ;Uckermark;Brandenburg;Landkreis;0;0;PZ 1;PZ 9999;false;true;false;false;false;0;0;0;0;0;0;0
+QFT;Saalekreis;Sachsen-Anhalt;Landkreis;0;0;QFT 1;QFT 9999;false;true;false;false;false;0;0;0;0;0;0;0
+QLB;Harz;Sachsen-Anhalt;Landkreis;0;0;QLB 1;QLB 9999;false;true;false;false;false;0;0;0;0;0;0;0
+R;Regensburg;Bayern;Stadt;0;0;R 1;R 9999;true;false;false;false;false;0;0;0;0;0;0;0
+RA;Rastatt;Baden-Württemberg;Landkreis;0;0;RA 1;RA 9999;false;true;false;false;false;0;0;0;0;0;0;0
+RC;Vogtlandkreis;Sachsen;Landkreis;0;0;RC 1;RC 9999;false;true;false;false;false;0;0;0;0;0;0;0
+RD;Rendsburg-Eckernförde;Schleswig-Holstein;Landkreis;0;0;RD 1;RD 9999;false;true;false;false;false;0;0;0;0;0;0;0
+RDG;Vorpommern-Rügen;Mecklenburg-Vorpommern;Landkreis;0;0;RDG 1;RDG 9999;false;true;false;false;false;0;0;0;0;0;0;0
+RE;Recklinghausen;Nordrhein-Westfalen;Landkreis;0;0;RE 1;RE 9999;false;true;false;false;false;0;0;0;0;0;0;0
+REG;Regen;Bayern;Landkreis;0;0;REG 1;REG 9999;false;true;false;false;false;0;0;0;0;0;0;0
+REH;Hof, Wunsiedel im Fichtelgebirge;Bayern;Landkreis;0;0;REH 1;REH 9999;false;true;false;false;false;0;0;0;0;0;0;0
+REI;Berchtesgadener Land;Bayern;Landkreis;0;0;REI 1;REI 9999;false;true;false;false;false;0;0;0;0;0;0;0
+RG;Meißen;Sachsen;Landkreis;0;0;RG 1;RG 9999;false;true;false;false;false;0;0;0;0;0;0;0
+RH;Roth;Bayern;Landkreis;0;0;RH 1;RH 9999;false;true;false;false;false;0;0;0;0;0;0;0
+RI;Schaumburg;Niedersachsen;Landkreis;0;0;RI 1;RI 9999;false;true;false;false;false;0;0;0;0;0;0;0
+RID;Kelheim;Bayern;Landkreis;0;0;RID 1;RID 9999;false;true;false;false;false;0;0;0;0;0;0;0
+RIE;Meißen;Sachsen;Landkreis;0;0;RIE 1;RIE 9999;false;true;false;false;false;0;0;0;0;0;0;0
+RL;Mittelsachsen;Sachsen;Landkreis;0;0;RL 1;RL 9999;false;true;false;false;false;0;0;0;0;0;0;0
+RM;Mecklenburgische Seenplatte;Mecklenburg-Vorpommern;Landkreis;0;0;RM 1;RM 9999;false;true;false;false;false;0;0;0;0;0;0;0
+RN;Havelland;Brandenburg;Landkreis;0;0;RN 1;RN 9999;false;true;false;false;false;0;0;0;0;0;0;0
+RO;Rosenheim;Bayern;Stadt;0;0;RO 1;RO 9999;true;false;false;false;false;0;0;0;0;0;0;0
+ROD;Cham, Schwandorf;Bayern;Landkreis;0;0;ROD 1;ROD 9999;false;true;false;false;false;0;0;0;0;0;0;0
+ROF;Hersfeld-Rotenburg;Hessen;Landkreis;0;0;ROF 1;ROF 9999;false;true;false;false;false;0;0;0;0;0;0;0
+ROK;Donnersbergkreis;Rheinland-Pfalz;Landkreis;0;0;ROK 1;ROK 9999;false;true;false;false;false;0;0;0;0;0;0;0
+ROL;Kelheim, Landshut;Bayern;Landkreis;0;0;ROL 1;ROL 9999;false;true;false;false;false;0;0;0;0;0;0;0
+ROS;Rostock, Landkreis;Mecklenburg-Vorpommern;Landkreis;0;0;ROS 1;ROS 9999;false;true;false;false;false;0;0;0;0;0;0;0
+ROT;Ansbach;Bayern;Landkreis;0;0;ROT 1;ROT 9999;false;true;false;false;false;0;0;0;0;0;0;0
+ROW;Rotenburg (Wümme);Niedersachsen;Landkreis;0;0;ROW 1;ROW 9999;false;true;false;false;false;0;0;0;0;0;0;0
+RP;Rhein-Pfalz-Kreis;Rheinland-Pfalz;Landkreis;0;0;RP 1;RP 9999;false;true;false;false;false;0;0;0;0;0;0;0
+RPL;Rheinland-Pfalz Landtag;Rheinland-Pfalz;Landesregierung;0;0;RPL 1;RPL 9999;false;false;false;false;true;0;0;0;0;0;0;0
+RS;Remscheid;Nordrhein-Westfalen;Stadt;0;0;RS 1;RS 9999;true;false;false;false;false;0;0;0;0;0;0;0
+RSL;Dessau-Roßlau;Sachsen-Anhalt;Stadt;0;0;RSL 1;RSL 9999;true;false;false;false;false;0;0;0;0;0;0;0
+RT;Reutlingen;Baden-Württemberg;Landkreis;0;0;RT 1;RT 9999;false;true;false;false;false;0;0;0;0;0;0;0
+RU;Saalfeld-Rudolstadt;Thüringen;Landkreis;0;0;RU 1;RU 9999;false;true;false;false;false;0;0;0;0;0;0;0
+RÜD;Rheingau-Taunus Kreis;Hessen;Landkreis;0;0;RÜD 1;RÜD 9999;false;true;false;false;false;0;0;0;0;0;0;0
+RÜG;Vorpommern-Rügen;Mecklenburg-Vorpommern;Landkreis;0;0;RÜG 1;RÜG 9999;false;true;false;false;false;0;0;0;0;0;0;0
+RV;Ravensburg;Baden-Württemberg;Landkreis;0;0;RV 1;RV 9999;false;true;false;false;false;0;0;0;0;0;0;0
+RW;Rottweil;Baden-Württemberg;Landkreis;0;0;RW 1;RW 9999;false;true;false;false;false;0;0;0;0;0;0;0
+RZ;Herzogtum Lauenburg;Schleswig-Holstein;Landkreis;0;0;RZ 1;RZ 9999;false;true;false;false;false;0;0;0;0;0;0;0
+S;Stuttgart;Baden-Württemberg;Stadt;0;0;S 1;S 9999;true;false;false;false;false;0;0;0;0;0;0;0
+SAB;Trier-Saarburg;Rheinland-Pfalz;Landkreis;0;0;SAB 1;SAB 9999;false;true;false;false;false;0;0;0;0;0;0;0
+SAD;Schwandorf;Bayern;Landkreis;0;0;SAD 1;SAD 9999;false;true;false;false;false;0;0;0;0;0;0;0
+SÄK;Waldshut;Baden-Württemberg;Landkreis;0;0;SÄK 1;SÄK 9999;false;true;false;false;false;0;0;0;0;0;0;0
+SAL;Saarland Landtag;Saarland;Landesregierung;0;0;SAL 1;SAL 9999;false;false;false;false;true;0;0;0;0;0;0;0
+SAN;Hof, Kronach, Kulmbach;Bayern;Landkreis;0;0;SAN 1;SAN 9999;false;true;false;false;false;0;0;0;0;0;0;0
+SAW;Altmarkkreis Salzwedel;Sachsen-Anhalt;Landkreis;0;0;SAW 1;SAW 9999;false;true;false;false;false;0;0;0;0;0;0;0
+SB;Saarbrücken, Stadt und Stadtverband außer Völklingen, Stadt (VK);Saarland;Stadt;0;0;SB 1;SB 9999;true;false;false;false;false;0;0;0;0;0;0;0
+SBG;Vorpommern-Greifswald;Mecklenburg-Vorpommern;Landkreis;0;0;SBG 1;SBG 9999;false;true;false;false;false;0;0;0;0;0;0;0
+SBK;Salzlandkreis;Sachsen-Anhalt;Landkreis;0;0;SBK 1;SBK 9999;false;true;false;false;false;0;0;0;0;0;0;0
+SC;Schwabach;Bayern;Stadt;0;0;SC 1;SC 9999;true;false;false;false;false;0;0;0;0;0;0;0
+SCZ;Saale-Orla-Kreis;Thüringen;Landkreis;0;0;SCZ 1;SCZ 9999;false;true;false;false;false;0;0;0;0;0;0;0
+SDH;Kyffhäuserkreis;Thüringen;Landkreis;0;0;SDH 1;SDH 9999;false;true;false;false;false;0;0;0;0;0;0;0
+SDL;Stendal;Sachsen-Anhalt;Landkreis;0;0;SDL 1;SDL 9999;false;true;false;false;false;0;0;0;0;0;0;0
+SDT;Uckermark;Brandenburg;Landkreis;0;0;SDT 1;SDT 9999;false;true;false;false;false;0;0;0;0;0;0;0
+SE;Segeberg;Schleswig-Holstein;Landkreis;0;0;SE 1;SE 9999;false;true;false;false;false;0;0;0;0;0;0;0
+SEB;Sächsische Schweiz-Osterzgebirge;Sachsen;Landkreis;0;0;SEB 1;SEB 9999;false;true;false;false;false;0;0;0;0;0;0;0
+SEE;Märkisch-Oderland;Brandenburg;Landkreis;0;0;SEE 1;SEE 9999;false;true;false;false;false;0;0;0;0;0;0;0
+SEF;Neustadt a. d. Aisch-Bad Windsheim;Bayern;Landkreis;0;0;SEF 1;SEF 9999;false;true;false;false;false;0;0;0;0;0;0;0
+SEL;Wunsiedel i. Fichtelgebirge;Bayern;Landkreis;0;0;SEL 1;SEL 9999;false;true;false;false;false;0;0;0;0;0;0;0
+SFB;Oberspreewald-Lausitz;Brandenburg;Landkreis;0;0;SFB 1;SFB 9999;false;true;false;false;false;0;0;0;0;0;0;0
+SFT;Salzlandkreis;Sachsen-Anhalt;Landkreis;0;0;SFT 1;SFT 9999;false;true;false;false;false;0;0;0;0;0;0;0
+SG;Solingen;Nordrhein-Westfalen;Stadt;0;0;SG 1;SG 9999;true;false;false;false;false;0;0;0;0;0;0;0
+SGH;Mansfeld-Südharz;Sachsen-Anhalt;Landkreis;0;0;SGH 1;SGH 9999;false;true;false;false;false;0;0;0;0;0;0;0
+SH;Schleswig-Holstein Landtag;Schleswig-Holstein;Landesregierung;0;0;SH 1;SH 9999;false;false;false;false;true;0;0;0;0;0;0;0
+SHA;Schwäbisch Hall;Baden-Württemberg;Landkreis;0;0;SHA 1;SHA 9999;false;true;false;false;false;0;0;0;0;0;0;0
+SHG;Schaumburg;Niedersachsen;Landkreis;0;0;SHG 1;SHG 9999;false;true;false;false;false;0;0;0;0;0;0;0
+SHK;Saale-Holzland-Kreis;Thüringen;Landkreis;0;0;SHK 1;SHK 9999;false;true;false;false;false;0;0;0;0;0;0;0
+SHL;Suhl;Thüringen;Stadt;0;0;SHL 1;SHL 9999;true;false;false;false;false;0;0;0;0;0;0;0
+SI;Siegen-Wittgenstein;Nordrhein-Westfalen;Landkreis;0;0;SI 1;SI 9999;false;true;false;false;false;0;0;0;0;0;0;0
+SIG;Sigmaringen;Baden-Württemberg;Landkreis;0;0;SIG 1;SIG 9999;false;true;false;false;false;0;0;0;0;0;0;0
+SIM;Rhein-Hunsrück-Kreis;Rheinland-Pfalz;Landkreis;0;0;SIM 1;SIM 9999;false;true;false;false;false;0;0;0;0;0;0;0
+SK;Saalekreis;Sachsen-Anhalt;Landkreis;0;0;SK 1;SK 9999;false;true;false;false;false;0;0;0;0;0;0;0
+SL;Schleswig-Flensburg;Schleswig-Holstein;Landkreis;0;0;SL 1;SL 9999;false;true;false;false;false;0;0;0;0;0;0;0
+SLE;Düren, Euskirchen;Nordrhein-Westfalen;Landkreis;0;0;SLE 1;SLE 9999;false;true;false;false;false;0;0;0;0;0;0;0
+SLF;Saalfeld-Rudolstadt;Thüringen;Landkreis;0;0;SLF 1;SLF 9999;false;true;false;false;false;0;0;0;0;0;0;0
+SLG;Ravensburg, Sigmaringen;Baden-Württemberg;Landkreis;0;0;SLG 1;SLG 9999;false;true;false;false;false;0;0;0;0;0;0;0
+SLK;Salzlandkreis;Sachsen-Anhalt;Landkreis;0;0;SLK 1;SLK 9999;false;true;false;false;false;0;0;0;0;0;0;0
+SLN;Altenburger Land;Thüringen;Landkreis;0;0;SLN 1;SLN 9999;false;true;false;false;false;0;0;0;0;0;0;0
+SLS;Saarlouis;Saarland;Landkreis;0;0;SLS 1;SLS 9999;false;true;false;false;false;0;0;0;0;0;0;0
+SLÜ;Main-Kinzig-Kreis;Hessen;Landkreis;0;0;SLÜ 1;SLÜ 9999;false;true;false;false;false;0;0;0;0;0;0;0
+SLZ;Wartburgkreis;Thüringen;Landkreis;0;0;SLZ 1;SLZ 9999;false;true;false;false;false;0;0;0;0;0;0;0
+SM;Schmalkalden-Meiningen;Thüringen;Landkreis;0;0;SM 1;SM 9999;false;true;false;false;false;0;0;0;0;0;0;0
+SMÜ;Augsburg;Bayern;Landkreis;0;0;SMÜ 1;SMÜ 9999;false;true;false;false;false;0;0;0;0;0;0;0
+SN;Schwerin;Mecklenburg-Vorpommern;Stadt;0;0;SN 1;SN 9999;true;false;false;false;false;0;0;0;0;0;0;0
+SNH;Rhein-Neckar-Kreis;Baden-Württemberg;Landkreis;0;0;SNH 1;SNH 9999;false;true;false;false;false;0;0;0;0;0;0;0
+SO;Soest;Nordrhein-Westfalen;Landkreis;0;0;SO 1;SO 9999;false;true;false;false;false;0;0;0;0;0;0;0
+SOB;Neuburg-Schrobenhausen;Bayern;Landkreis;0;0;SOB 1;SOB 9999;false;true;false;false;false;0;0;0;0;0;0;0
+SOG;Weilheim-Schongau;Bayern;Landkreis;0;0;SOG 1;SOG 9999;false;true;false;false;false;0;0;0;0;0;0;0
+SOK;Saale-Orla-Kreis;Thüringen;Landkreis;0;0;SOK 1;SOK 9999;false;true;false;false;false;0;0;0;0;0;0;0
+SÖM;Sömmerda;Thüringen;Landkreis;0;0;SÖM 1;SÖM 9999;false;true;false;false;false;0;0;0;0;0;0;0
+SON;Sonneberg;Thüringen;Landkreis;0;0;SON 1;SON 9999;false;true;false;false;false;0;0;0;0;0;0;0
+SP;Speyer;Rheinland-Pfalz;Stadt;0;0;SP 1;SP 9999;true;false;false;false;false;0;0;0;0;0;0;0
+SPB;Spree-Neiße;Brandenburg;Landkreis;0;0;SPB 1;SPB 9999;false;true;false;false;false;0;0;0;0;0;0;0
+SPN;Spree-Neiße;Brandenburg;Landkreis;0;0;SPN 1;SPN 9999;false;true;false;false;false;0;0;0;0;0;0;0
+SR;Straubing, Straubing-Bogen;Bayern;Landkreis;0;0;SR 1;SR 9999;false;true;false;false;false;0;0;0;0;0;0;0
+SRB;Märkisch-Oderland;Brandenburg;Landkreis;0;0;SRB 1;SRB 9999;false;true;false;false;false;0;0;0;0;0;0;0
+SRO;Saale-Holzland-Kreis;Thüringen;Landkreis;0;0;SRO 1;SRO 9999;false;true;false;false;false;0;0;0;0;0;0;0
+ST;Steinfurt;Nordrhein-Westfalen;Landkreis;0;0;ST 1;ST 9999;false;true;false;false;false;0;0;0;0;0;0;0
+STA;Starnberg;Bayern;Landkreis;0;0;STA 1;STA 9999;false;true;false;false;false;0;0;0;0;0;0;0
+STB;Ludwigslust-Parchim;Mecklenburg-Vorpommern;Landkreis;0;0;STB 1;STB 9999;false;true;false;false;false;0;0;0;0;0;0;0
+STD;Stade;Niedersachsen;Landkreis;0;0;STD 1;STD 9999;false;true;false;false;false;0;0;0;0;0;0;0
+STE;Lichtenfels;Bayern;Landkreis;0;0;STE 1;STE 9999;false;true;false;false;false;0;0;0;0;0;0;0
+STL;Erzgebirgskreis;Sachsen;Landkreis;0;0;STL 1;STL 9999;false;true;false;false;false;0;0;0;0;0;0;0
+STO;Konstanz, Sigmaringen;Baden-Württemberg;Landkreis;0;0;STO 1;STO 9999;false;true;false;false;false;0;0;0;0;0;0;0
+SU;Rhein-Sieg-Kreis;Nordrhein-Westfalen;Landkreis;0;0;SU 1;SU 9999;false;true;false;false;false;0;0;0;0;0;0;0
+SUL;Amberg-Sulzbach;Bayern;Landkreis;0;0;SUL 1;SUL 9999;false;true;false;false;false;0;0;0;0;0;0;0
+SÜW;Südliche Weinstraße;Rheinland-Pfalz;Landkreis;0;0;SÜW 1;SÜW 9999;false;true;false;false;false;0;0;0;0;0;0;0
+SW;Schweinfurt;Bayern;Stadt;0;0;SW 1;SW 9999;true;false;false;false;false;0;0;0;0;0;0;0
+SWA;Rheingau-Taunus-Kreis;Hessen;Landkreis;0;0;SWA 1;SWA 9999;false;true;false;false;false;0;0;0;0;0;0;0
+SY;Diepholz;Niedersachsen;Landkreis;0;0;SY 1;SY 9999;false;true;false;false;false;0;0;0;0;0;0;0
+SZ;Salzgitter;Niedersachsen;Stadt;0;0;SZ 1;SZ 9999;true;false;false;false;false;0;0;0;0;0;0;0
+SZB;Erzgebirgskreis;Sachsen;Landkreis;0;0;SZB 1;SZB 9999;false;true;false;false;false;0;0;0;0;0;0;0
+TBB;Main-Tauber-Kreis;Baden-Württemberg;Landkreis;0;0;TBB 1;TBB 9999;false;true;false;false;false;0;0;0;0;0;0;0
+TDO;Nordsachsen;Sachsen;Landkreis;0;0;TDO 1;TDO 9999;false;true;false;false;false;0;0;0;0;0;0;0
+TE;Steinfurt;Nordrhein-Westfalen;Landkreis;0;0;TE 1;TE 9999;false;true;false;false;false;0;0;0;0;0;0;0
+TET;Rostock, Landkreis;Mecklenburg-Vorpommern;Landkreis;0;0;TET 1;TET 9999;false;true;false;false;false;0;0;0;0;0;0;0
+TF;Teltow-Fläming;Brandenburg;Landkreis;0;0;TF 1;TF 9999;false;true;false;false;false;0;0;0;0;0;0;0
+TG;Nordsachsen;Sachsen;Landkreis;0;0;TG 1;TG 9999;false;true;false;false;false;0;0;0;0;0;0;0
+THL;Thüringen Landtag;Thüringen;Landesregierung;0;0;THL 1;THL 9999;false;false;false;false;true;0;0;0;0;0;0;0
+THW;Technisches Hilfswerk;bundesweit;Bundesweit;0;0;THW 1;THW 9999;false;false;false;false;true;0;0;0;0;0;0;0
+TIR;Tirschenreuth;Bayern;Landkreis;0;0;TIR 1;TIR 9999;false;true;false;false;false;0;0;0;0;0;0;0
+TO;Nordsachsen;Sachsen;Landkreis;0;0;TO 1;TO 9999;false;true;false;false;false;0;0;0;0;0;0;0
+TÖL;Bad Tölz-Wolfratshausen;Bayern;Landkreis;0;0;TÖL 1;TÖL 9999;false;true;false;false;false;0;0;0;0;0;0;0
+TP;Uckermark;Brandenburg;Landkreis;0;0;TP 1;TP 9999;false;true;false;false;false;0;0;0;0;0;0;0
+TR;Trier, Stadt und Trier-Saarburg;Rheinland-Pfalz;Stadt;0;0;TR 1;TR 9999;true;false;false;false;false;0;0;0;0;0;0;0
+TS;Traunstein;Bayern;Landkreis;0;0;TS 1;TS 9999;false;true;false;false;false;0;0;0;0;0;0;0
+TT;Bodenseekreis;Baden-Württemberg;Landkreis;0;0;TT 1;TT 9999;false;true;false;false;false;0;0;0;0;0;0;0
+TÜ;Tübingen;Baden-Württemberg;Landkreis;0;0;TÜ 1;TÜ 9999;false;true;false;false;false;0;0;0;0;0;0;0
+TUT;Tuttlingen;Baden-Württemberg;Landkreis;0;0;TUT 1;TUT 9999;false;true;false;false;false;0;0;0;0;0;0;0
+ÜB;Ravensburg, Bodenseekreis, Sigmaringen;Baden-Württemberg;Landkreis;0;0;ÜB 1;ÜB 9999;false;true;false;false;false;0;0;0;0;0;0;0
+UE;Uelzen;Niedersachsen;Landkreis;0;0;UE 1;UE 9999;false;true;false;false;false;0;0;0;0;0;0;0
+UEM;Vorpommern-Greifswald;Mecklenburg-Vorpommern;Landkreis;0;0;UEM 1;UEM 9999;false;true;false;false;false;0;0;0;0;0;0;0
+UER;Vorpommern-Greifswald;Mecklenburg-Vorpommern;Landkreis;0;0;UER 1;UER 9999;false;true;false;false;false;0;0;0;0;0;0;0
+UFF;Neustadt a. d. Aisch-Bad Windsheim;Bayern;Landkreis;0;0;UFF 1;UFF 9999;false;true;false;false;false;0;0;0;0;0;0;0
+UH;Unstrut-Hainich-Kreis;Thüringen;Landkreis;0;0;UH 1;UH 9999;false;true;false;false;false;0;0;0;0;0;0;0
+UL;Ulm, Stadt, Alb-Donaukreis;Baden-Württemberg;Stadt;0;0;UL 1;UL 9999;true;false;false;false;false;0;0;0;0;0;0;0
+UM;Uckermark;Brandenburg;Landkreis;0;0;UM 1;UM 9999;false;true;false;false;false;0;0;0;0;0;0;0
+UN;Unna;Nordrhein-Westfalen;Landkreis;0;0;UN 1;UN 9999;false;true;false;false;false;0;0;0;0;0;0;0
+USI;Hochtaunuskreis;Hessen;Landkreis;0;0;USI 1;USI 9999;false;true;false;false;false;0;0;0;0;0;0;0
+V;Vogtlandkreis;Sachsen;Landkreis;0;0;V 1;V 9999;false;true;false;false;false;0;0;0;0;0;0;0
+VAI;Ludwigsburg;Baden-Württemberg;Landkreis;0;0;VAI 1;VAI 9999;false;true;false;false;false;0;0;0;0;0;0;0
+VB;Vogelsbergkreis;Hessen;Landkreis;0;0;VB 1;VB 9999;false;true;false;false;false;0;0;0;0;0;0;0
+VEC;Vechta;Niedersachsen;Landkreis;0;0;VEC 1;VEC 9999;false;true;false;false;false;0;0;0;0;0;0;0
+VER;Verden;Niedersachsen;Landkreis;0;0;VER 1;VER 9999;false;true;false;false;false;0;0;0;0;0;0;0
+VG;Vorpommern-Greifswald;Mecklenburg-Vorpommern;Landkreis;0;0;VG 1;VG 9999;false;true;false;false;false;0;0;0;0;0;0;0
+VIB;Landshut, Rottal-Inn;Bayern;Landkreis;0;0;VIB 1;VIB 9999;false;true;false;false;false;0;0;0;0;0;0;0
+VIE;Viersen;Nordrhein-Westfalen;Landkreis;0;0;VIE 1;VIE 9999;false;true;false;false;false;0;0;0;0;0;0;0
+VIT;Regen;Bayern;Landkreis;0;0;VIT 1;VIT 9999;false;true;false;false;false;0;0;0;0;0;0;0
+VK;Völklingen;Saarland;Stadt;0;0;VK 1;VK 9999;true;false;false;false;false;0;0;0;0;0;0;0
+VOH;Neustadt a. d. Waldnaab;Bayern;Landkreis;0;0;VOH 1;VOH 9999;false;true;false;false;false;0;0;0;0;0;0;0
+VR;Vorpommern-Rügen;Mecklenburg-Vorpommern;Landkreis;0;0;VR 1;VR 9999;false;true;false;false;false;0;0;0;0;0;0;0
+VS;Schwarzwald-Baar-Kreis;Baden-Württemberg;Landkreis;0;0;VS 1;VS 9999;false;true;false;false;false;0;0;0;0;0;0;0
+W;Wuppertal;Nordrhein-Westfalen;Stadt;0;0;W 1;W 9999;true;false;false;false;false;0;0;0;0;0;0;0
+WA;Waldeck-Frankenberg;Hessen;Landkreis;0;0;WA 1;WA 9999;false;true;false;false;false;0;0;0;0;0;0;0
+WAF;Warendorf;Nordrhein-Westfalen;Landkreis;0;0;WAF 1;WAF 9999;false;true;false;false;false;0;0;0;0;0;0;0
+WAK;Wartburgkreis;Thüringen;Landkreis;0;0;WAK 1;WAK 9999;false;true;false;false;false;0;0;0;0;0;0;0
+WAN;Herne;Nordrhein-Westfalen;Stadt;0;0;WAN 1;WAN 9999;true;false;false;false;false;0;0;0;0;0;0;0
+WAR;Höxter;Nordrhein-Westfalen;Landkreis;0;0;WAR 1;WAR 9999;false;true;false;false;false;0;0;0;0;0;0;0
+WAT;Bochum;Nordrhein-Westfalen;Stadt;0;0;WAT 1;WAT 9999;true;false;false;false;false;0;0;0;0;0;0;0
+WB;Wittenberg;Sachsen-Anhalt;Landkreis;0;0;WB 1;WB 9999;false;true;false;false;false;0;0;0;0;0;0;0
+WBG;Wolfsburg;Niedersachsen;Stadt;0;0;WBG 1;WBG 9999;true;false;false;false;false;0;0;0;0;0;0;0
+WBS;Eichsfeld;Thüringen;Landkreis;0;0;WBS 1;WBS 9999;false;true;false;false;false;0;0;0;0;0;0;0
+WDA;Zwickau;Sachsen;Landkreis;0;0;WDA 1;WDA 9999;false;true;false;false;false;0;0;0;0;0;0;0
+WE;Weimar;Thüringen;Stadt;0;0;WE 1;WE 9999;true;false;false;false;false;0;0;0;0;0;0;0
+WEL;Limburg-Weilburg;Hessen;Landkreis;0;0;WEL 1;WEL 9999;false;true;false;false;false;0;0;0;0;0;0;0
+WEN;Weiden in der Oberpfalz;Bayern;Stadt;0;0;WEN 1;WEN 9999;true;false;false;false;false;0;0;0;0;0;0;0
+WER;Augsburg, Dillingen a. d. Donau;Bayern;Landkreis;0;0;WER 1;WER 9999;false;true;false;false;false;0;0;0;0;0;0;0
+WES;Wesel;Nordrhein-Westfalen;Landkreis;0;0;WES 1;WES 9999;false;true;false;false;false;0;0;0;0;0;0;0
+WF;Wolfenbüttel;Niedersachsen;Landkreis;0;0;WF 1;WF 9999;false;true;false;false;false;0;0;0;0;0;0;0
+WG;Ravensburg;Baden-Württemberg;Landkreis;0;0;WG 1;WG 9999;false;true;false;false;false;0;0;0;0;0;0;0
+WHV;Wilhelmshaven;Niedersachsen;Stadt;0;0;WHV 1;WHV 9999;true;false;false;false;false;0;0;0;0;0;0;0
+WI;Wiesbaden;Hessen;Stadt;0;0;WI 1;WI 9999;true;false;false;false;false;0;0;0;0;0;0;0
+WIL;Bernkastel-Wittlich;Rheinland-Pfalz;Landkreis;0;0;WIL 1;WIL 9999;false;true;false;false;false;0;0;0;0;0;0;0
+WIS;Nordwestmecklenburg;Mecklenburg-Vorpommern;Landkreis;0;0;WIS 1;WIS 9999;false;true;false;false;false;0;0;0;0;0;0;0
+WIT;Ennepe-Ruhr-Kreis;Nordrhein-Westfalen;Landkreis;0;0;WIT 1;WIT 9999;false;true;false;false;false;0;0;0;0;0;0;0
+WIZ;Werra-Meißner-Kreis;Hessen;Landkreis;0;0;WIZ 1;WIZ 9999;false;true;false;false;false;0;0;0;0;0;0;0
+WK;Ostprignitz-Ruppin;Brandenburg;Landkreis;0;0;WK 1;WK 9999;false;true;false;false;false;0;0;0;0;0;0;0
+WL;Harburg;Niedersachsen;Landkreis;0;0;WL 1;WL 9999;false;true;false;false;false;0;0;0;0;0;0;0
+WLG;Vorpommern-Greifswald;Mecklenburg-Vorpommern;Landkreis;0;0;WLG 1;WLG 9999;false;true;false;false;false;0;0;0;0;0;0;0
+WM;Weilheim-Schongau;Bayern;Landkreis;0;0;WM 1;WM 9999;false;true;false;false;false;0;0;0;0;0;0;0
+WMS;Börde;Sachsen-Anhalt;Landkreis;0;0;WMS 1;WMS 9999;false;true;false;false;false;0;0;0;0;0;0;0
+WN;Rems-Murr-Kreis;Baden-Württemberg;Landkreis;0;0;WN 1;WN 9999;false;true;false;false;false;0;0;0;0;0;0;0
+WND;St. Wendel;Saarland;Landkreis;0;0;WND 1;WND 9999;false;true;false;false;false;0;0;0;0;0;0;0
+WO;Worms;Rheinland-Pfalz;Stadt;0;0;WO 1;WO 9999;true;false;false;false;false;0;0;0;0;0;0;0
+WOB;Wolfsburg;Niedersachsen;Stadt;0;0;WOB 1;WOB 9999;true;false;false;false;false;0;0;0;0;0;0;0
+WOH;Kassel;Hessen;Landkreis;0;0;WOH 1;WOH 9999;false;true;false;false;false;0;0;0;0;0;0;0
+WOL;Freudenstadt, Ortenaukreis;Baden-Württemberg;Landkreis;0;0;WOL 1;WOL 9999;false;true;false;false;false;0;0;0;0;0;0;0
+WOR;Bad Tölz-Wolfratshausen, München, Starnberg;Bayern;Landkreis;0;0;WOR 1;WOR 9999;false;true;false;false;false;0;0;0;0;0;0;0
+WOS;Freyung-Grafenau;Bayern;Landkreis;0;0;WOS 1;WOS 9999;false;true;false;false;false;0;0;0;0;0;0;0
+WR;Harz;Sachsen-Anhalt;Landkreis;0;0;WR 1;WR 9999;false;true;false;false;false;0;0;0;0;0;0;0
+WRN;Mecklenburgische Seenplatte;Mecklenburg-Vorpommern;Landkreis;0;0;WRN 1;WRN 9999;false;true;false;false;false;0;0;0;0;0;0;0
+WS;Mühldorf am Inn, Rosenheim;Bayern;Landkreis;0;0;WS 1;WS 9999;false;true;false;false;false;0;0;0;0;0;0;0
+WSF;Burgenlandkreis;Sachsen-Anhalt;Landkreis;0;0;WSF 1;WSF 9999;false;true;false;false;false;0;0;0;0;0;0;0
+WST;Ammerland;Niedersachsen;Landkreis;0;0;WST 1;WST 9999;false;true;false;false;false;0;0;0;0;0;0;0
+WSW;Görlitz;Sachsen;Landkreis;0;0;WSW 1;WSW 9999;false;true;false;false;false;0;0;0;0;0;0;0
+WT;Waldshut;Baden-Württemberg;Landkreis;0;0;WT 1;WT 9999;false;true;false;false;false;0;0;0;0;0;0;0
+WTL;Osnabrück;Niedersachsen;Landkreis;0;0;WTL 1;WTL 9999;false;true;false;false;false;0;0;0;0;0;0;0
+WTM;Wittmund;Niedersachsen;Landkreis;0;0;WTM 1;WTM 9999;false;true;false;false;false;0;0;0;0;0;0;0
+WÜ;Würzburg;Bayern;Stadt;0;0;WÜ 1;WÜ 9999;true;false;false;false;false;0;0;0;0;0;0;0
+WUG;Weißenburg-Gunzenhausen;Bayern;Landkreis;0;0;WUG 1;WUG 9999;false;true;false;false;false;0;0;0;0;0;0;0
+WÜM;Cham;Bayern;Landkreis;0;0;WÜM 1;WÜM 9999;false;true;false;false;false;0;0;0;0;0;0;0
+WUN;Wunsiedel im Fichtelgebirge;Bayern;Landkreis;0;0;WUN 1;WUN 9999;false;true;false;false;false;0;0;0;0;0;0;0
+WUR;Leipzig;Sachsen;Landkreis;0;0;WUR 1;WUR 9999;false;true;false;false;false;0;0;0;0;0;0;0
+WW;Westerwald;Rheinland-Pfalz;Landkreis;0;0;WW 1;WW 9999;false;true;false;false;false;0;0;0;0;0;0;0
+WZ;Lahn-Dill-Kreis;Hessen;Landkreis;0;0;WZ 1;WZ 9999;false;true;false;false;false;0;0;0;0;0;0;0
+WZL;Börde;Sachsen-Anhalt;Landkreis;0;0;WZL 1;WZL 9999;false;true;false;false;false;0;0;0;0;0;0;0
+X;NATO-Hauptquartiere;bundesweit;Bundesweit;0;0;X 1;X 9999;false;false;false;false;true;0;0;0;0;0;0;0
+Y;Bundeswehr;bundesweit;Bundesweit;0;0;Y 1;Y 9999;false;false;false;false;true;0;0;0;0;0;0;0
+Z;Zwickau;Sachsen;Landkreis;0;0;Z 1;Z 9999;false;true;false;false;false;0;0;0;0;0;0;0
+ZE;Anhalt-Bitterfeld;Sachsen-Anhalt;Landkreis;0;0;ZE 1;ZE 9999;false;true;false;false;false;0;0;0;0;0;0;0
+ZEL;Cochem-Zell;Rheinland-Pfalz;Landkreis;0;0;ZEL 1;ZEL 9999;false;true;false;false;false;0;0;0;0;0;0;0
+ZI;Görlitz;Sachsen;Landkreis;0;0;ZI 1;ZI 9999;false;true;false;false;false;0;0;0;0;0;0;0
+ZIG;Schwalm-Eder-Kreis;Hessen;Landkreis;0;0;ZIG 1;ZIG 9999;false;true;false;false;false;0;0;0;0;0;0;0
+ZP;Erzgebirgskreis;Sachsen;Landkreis;0;0;ZP 1;ZP 9999;false;true;false;false;false;0;0;0;0;0;0;0
+ZR;Greiz;Thüringen;Landkreis;0;0;ZR 1;ZR 9999;false;true;false;false;false;0;0;0;0;0;0;0
+ZS;Teltow-Fläming;Brandenburg;Landkreis;0;0;ZS 1;ZS 9999;false;true;false;false;false;0;0;0;0;0;0;0
+ZW;Südwestpfalz, Zweibrücken;Rheinland-Pfalz;Stadt;0;0;ZW 1;ZW 9999;true;false;false;false;false;0;0;0;0;0;0;0
+ZZ;Burgenlandkreis;Sachsen-Anhalt;Landkreis;0;0;ZZ 1;ZZ 9999;false;true;false;false;false;0;0;0;0;0;0;0

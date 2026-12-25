@@ -10,3 +10,7 @@ build/
 *.keystore
 /license-plate-app/local.properties
 *.apk
+
+# private desktop files that must never be published
+/.cache/
+/.config/
