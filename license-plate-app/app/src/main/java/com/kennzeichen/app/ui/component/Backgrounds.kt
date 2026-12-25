@@ -49,14 +49,16 @@ private fun Modifier.picture(name: String, night: Boolean, draw: DrawScope.(nigh
         onDrawBehind { drawImage(bitmap) }
     }
 
+/** Colors of the sky by day, from top to horizon. */
+internal val DaySky = listOf(Color(0xFF6FA3C8), Color(0xFFA9C8DA), Color(0xFFDDE6E6))
+
 /** Sky, distant forest, a field and the grass verge the signs stand in. */
 @Composable
 fun Modifier.landscape(): Modifier = picture("landscape", LocalDayNight.current.night) { night, random ->
     val w = size.width
     val h = size.height
     val horizon = h * 0.76f
-    val sky = if (night) listOf(Color(0xFF050912), Color(0xFF101B2E), Color(0xFF26364A))
-    else listOf(Color(0xFF6FA3C8), Color(0xFFA9C8DA), Color(0xFFDDE6E6))
+    val sky = if (night) listOf(Color(0xFF050912), Color(0xFF101B2E), Color(0xFF26364A)) else DaySky
     drawRect(Brush.verticalGradient(sky, endY = horizon))
     if (night) {
         repeat(110) {
@@ -67,13 +69,6 @@ fun Modifier.landscape(): Modifier = picture("landscape", LocalDayNight.current.
                 Offset(random.nextFloat() * w, y * horizon * 0.8f)
             )
         }
-    } else {
-        val unit = minOf(w, h * 0.6f)
-        cloud(Offset(w * 0.23f, h * 0.094f), unit * 0.42f, CloudShape.TOWER, 3, 0f, sky[0])
-        cloud(Offset(w * 0.6f, h * 0.05f), unit * 0.17f, CloudShape.SMALL, 8, 0.12f, sky[0])
-        cloud(Offset(w * 0.76f, h * 0.655f), unit * 0.5f, CloudShape.LONG, 5, 0.12f, sky[1])
-        cloud(Offset(w * 0.12f, h * 0.7f), unit * 0.34f, CloudShape.TOWER, 12, 0.22f, sky[1])
-        cloud(Offset(w * 0.47f, h * 0.715f), unit * 0.16f, CloudShape.SMALL, 6, 0.32f, sky[1])
     }
 
     val haze = if (night) Color(0xFF1B2838) else Color(0xFF9DB4B4)
