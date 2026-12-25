@@ -9,7 +9,10 @@ import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.unit.dp
 import kotlin.math.PI
+import kotlin.math.abs
 import kotlin.math.cos
+import kotlin.math.exp
+import kotlin.math.ln
 import kotlin.math.sin
 import kotlin.random.Random
 
@@ -41,9 +44,9 @@ private fun MutableList<Facet>.tuft(
     x: Float, y: Float, length: Float, width: Float, blades: Int, tone: Color, greens: Greens, random: Random
 ) {
     // the outer blades first, so that the upright ones in the middle cover them
-    val sides = List(blades) { it / (blades - 1f) * 2f - 1f }.sortedByDescending { kotlin.math.abs(it) }
+    val sides = List(blades) { it / (blades - 1f) * 2f - 1f }.sortedByDescending { abs(it) }
     for (side in sides) {
-        val l = length * (1f - 0.3f * kotlin.math.abs(side) + (random.nextFloat() - 0.5f) * 0.3f)
+        val l = length * (1f - 0.3f * abs(side) + (random.nextFloat() - 0.5f) * 0.3f)
         val lean = l * (side * 0.46f + (random.nextFloat() - 0.6f) * 0.18f)
         val base = x + side * width * 0.8f
         val bendX = base + lean * 0.3f
@@ -150,19 +153,75 @@ internal fun DrawScope.field(horizon: Float, night: Boolean) {
     bale(painter, Offset(w * 0.66f, horizon + h * 0.058f), h * 0.0122f, night, random)
 }
 
-/** A small stone: three sides of a flat, crooked pyramid. */
-private fun MutableList<Facet>.stone(x: Float, y: Float, r: Float, night: Boolean, random: Random) {
-    val light = Color(if (night) 0xFF343B40 else 0xFFB9BCB0)
-    val dark = Color(if (night) 0xFF151A1C else 0xFF5F675C)
-    val topX = x + r * (random.nextFloat() - 0.3f) * 0.5f
-    val topY = y - r * (0.7f + random.nextFloat() * 0.2f)
-    val left = x - r; val right = x + r
-    val low = y + r * 0.2f
-    flat(left, y - r * 0.1f, topX, topY, x - r * 0.25f, low, mix(dark, light, 0.35f))
-    flat(x - r * 0.25f, low, topX, topY, x + r * 0.45f, low, mix(dark, light, 0.6f))
-    flat(x + r * 0.45f, low, topX, topY, right, y - r * 0.15f, light)
-    flat(left, y - r * 0.1f, x - r * 0.25f, low, x - r * 0.7f, low - r * 0.05f, dark)
+private val RoundStone by lazy { Ball(2) }
+private val RoughStone by lazy { Ball(1) }
+
+private enum class StoneShape { BOULDER, SLAB, BLOCK, PEBBLES }
+
+/** A stone half sunk into the ground at [x], [y]: a round boulder, a flat slab, an edged block or a few pebbles. */
+private fun MutableList<Facet>.stone(x: Float, y: Float, r: Float, shape: StoneShape, night: Boolean, random: Random) {
+    if (shape == StoneShape.PEBBLES) {
+        body(x - r * 0.75f, y - r * 0.12f, r * 0.42f, 1f, 0.75f, RoundStone, 0.12f, 9f, night, random)
+        body(x + r * 0.6f, y - r * 0.2f, r * 0.3f, 1.2f, 0.7f, RoughStone, 0.2f, 9f, night, random)
+        body(x + r * 0.05f, y + r * 0.12f, r * 0.52f, 1.15f, 0.7f, RoundStone, 0.12f, 9f, night, random)
+        return
+    }
+    when (shape) {
+        StoneShape.BOULDER -> body(x, y, r * 0.85f, 1.05f, 0.95f, RoundStone, 0.14f, 9f, night, random)
+        StoneShape.SLAB -> body(x, y, r, 1.25f, 0.8f, RoughStone, 0.16f, 0.3f, night, random)
+        else -> body(x, y, r * 0.9f, 0.95f, 1.2f, RoughStone, 0.26f, 0.75f, night, random)
+    }
 }
+
+/**
+ * One closed stone: a ball stretched to [wide] and [high], with corners pushed in and out by [rough] and a
+ * slanted top cut off at about [cut].
+ */
+private fun MutableList<Facet>.body(
+    x: Float, y: Float, r: Float, wide: Float, high: Float, mesh: Ball, rough: Float, cut: Float, night: Boolean, random: Random
+) {
+    val light = Color(if (night) 0xFF343B40 else 0xFFC6C7BB)
+    val dark = Color(if (night) 0xFF12171A else 0xFF565E58)
+    val turn = random.nextFloat() * 6.28f
+    val slant = (random.nextFloat() - 0.5f) * 0.5f
+    val points = mesh.corners.map { p ->
+        val d = 1f + (random.nextFloat() - 0.5f) * 2f * rough
+        val px = (p.x * cos(turn) - p.z * sin(turn)) * wide * d
+        val pz = (p.x * sin(turn) + p.z * cos(turn)) * wide * d
+        Vec(px, (p.y * high * d).coerceIn(-0.22f, maxOf(cut + px * slant, 0.1f)), pz)
+    }
+    val base = Vec(x, -y, 0f)
+    val start = size
+    mesh.faces.forEach { (i, j, k) ->
+        val a = points[i]; val b = points[j]; val c = points[k]
+        val normal = (b - a).cross(c - a).unit()
+        // seen a little from above, so that the top shows
+        fun tilted(p: Vec) = Vec(p.x, p.y * 0.87f - p.z * 0.5f, p.z * 0.87f + p.y * 0.5f)
+        if (tilted(normal).z > 0f) {
+            val bright = 0.12f + 0.8f * normal.dot(Sun).coerceAtLeast(0f) + 0.2f * normal.y + (random.nextFloat() - 0.5f) * 0.1f
+            add(Facet(base + tilted(a) * r, base + tilted(b) * r, base + tilted(c) * r, mix(dark, light, bright.coerceIn(0f, 1f)).toArgb()))
+        }
+    }
+    // the parts of one stone stay together
+    val sorted = subList(start, size).sortedBy { it.depth }.map { f -> Facet(f.a.flat(), f.b.flat(), f.c.flat(), f.color) }
+    while (size > start) removeAt(size - 1)
+    addAll(sorted)
+}
+
+private fun Vec.flat() = Vec(x, y, 0f)
+
+/** Place of a stone: [x] as a part of the width, [near] from 0 at the field to 1 at the lower edge. */
+private class Stone(val x: Float, val near: Float, val scale: Float, val shape: StoneShape)
+
+private class Placed(val foot: Offset, val r: Float, val shape: StoneShape)
+
+// from back to front, clear of the posts
+private val Stones = listOf(
+    Stone(0.63f, 0.15f, 1.1f, StoneShape.BLOCK), Stone(0.36f, 0.24f, 1.1f, StoneShape.PEBBLES),
+    Stone(0.94f, 0.33f, 1f, StoneShape.SLAB), Stone(0.08f, 0.42f, 1.15f, StoneShape.BOULDER),
+    Stone(0.53f, 0.5f, 1.1f, StoneShape.SLAB), Stone(0.89f, 0.7f, 1f, StoneShape.PEBBLES),
+    Stone(0.35f, 0.76f, 0.9f, StoneShape.BLOCK)
+)
 
 /** A flower head of five pointed petals on a short stalk. */
 private fun MutableList<Facet>.flower(x: Float, y: Float, r: Float, petal: Color, center: Color, stalk: Color) {
@@ -182,6 +241,97 @@ private fun MutableList<Facet>.flower(x: Float, y: Float, r: Float, petal: Color
     }
 }
 
+/**
+ * Uneven ground of the meadow. Its corners are scattered at random, in some places dense and in others wide apart,
+ * so that no rows show. Bumps and hollows are lit by the sun, and some patches are drier or earthy.
+ */
+private fun DrawScope.ground(painter: FacetPainter, top: Float, greens: Greens, night: Boolean, random: Random) {
+    val w = size.width
+    val depth = size.height - top
+    val vanishY = top - depth * 0.3f
+    val near = top - vanishY
+    // u, v is the ground seen from above in such a way that equal triangles grow towards the viewer
+    val lowest = ln((size.height + depth * 0.12f - vanishY) / near) * GROUND_STRETCH
+    fun reach(v: Float) = w / 2f / (near * exp(v / GROUND_STRETCH)) + 0.6f
+    fun waves(u: Float, v: Float) = sin(u * 1.7f + v * 1.1f) + sin(u * 0.9f - v * 2.3f + 2f) + 0.6f * sin(u * 3.7f + v * 2.9f + 4f)
+
+    val corners = ArrayList<Offset>()
+    var edge = -reach(0f)
+    while (edge < reach(0f)) {
+        corners += Offset(edge, 0f)
+        edge += 0.12f + random.nextFloat() * 0.4f
+    }
+    repeat(1100) {
+        val v = random.nextFloat() * lowest
+        val p = Offset((random.nextFloat() * 2f - 1f) * reach(v), v)
+        // distance to the neighbours: from small splinters to broad surfaces
+        val room = (0.26f + 0.09f * waves(p.x * 1.6f + 5f, v * 1.6f)).coerceIn(0.13f, 0.46f)
+        if (v > 0.1f && corners.none { (it - p).getDistanceSquared() < room * room }) corners += p
+    }
+    val bumps = FloatArray(corners.size) { 0.05f * waves(corners[it].x, corners[it].y) + (random.nextFloat() - 0.5f) * 0.13f }
+    val earth = Color(if (night) 0xFF14150D else 0xFF6A5F38)
+    val dry = Color(if (night) 0xFF1E2415 else 0xFF8C9448)
+
+    val screen = corners.mapIndexed { i, p ->
+        val s = near * exp(p.y / GROUND_STRETCH)
+        val wave = if (p.y == 0f) (sin(p.x * 1.3f) * 0.03f + (random.nextFloat() - 0.5f) * 0.05f) * depth else 0f
+        Offset(w / 2f + p.x * s, vanishY + s + wave - bumps[i] * s * 0.35f)
+    }
+    drawRect(greens.ground[0], Offset(0f, top + depth * 0.08f), Size(w, depth))
+    val facets = ArrayList<Facet>()
+    for ((i, j, k) in triangles(corners)) {
+        val a = screen[i]; val b = screen[j]; val c = screen[k]
+        if (maxOf(a.x, b.x, c.x) < 0f || minOf(a.x, b.x, c.x) > w) continue
+        fun lifted(n: Int) = Vec(corners[n].x, bumps[n], corners[n].y)
+        var normal = (lifted(j) - lifted(i)).cross(lifted(k) - lifted(i)).unit()
+        if (normal.y < 0f) normal = normal * -1f
+        val u = (corners[i].x + corners[j].x + corners[k].x) / 3f
+        val v = (corners[i].y + corners[j].y + corners[k].y) / 3f
+        val patch = waves(u * 1.3f + 9f, v * 1.3f)
+        var tone = greens.ground[((waves(u * 0.8f, v) + 2.6f) / 5.2f * 4f + (random.nextFloat() - 0.5f)).toInt().coerceIn(0, 3)]
+        if (patch > 1.15f) tone = mix(tone, dry, 0.45f) else if (patch < -1.45f) tone = mix(tone, earth, 0.6f)
+        // level ground has the light Sun.y
+        val light = (normal.dot(Sun) - Sun.y) * 2.1f + (random.nextFloat() - 0.5f) * 0.16f
+        tone = if (light > 0f) mix(tone, greens.blades[3], light.coerceAtMost(0.6f)) else mix(tone, greens.shadow, (-light).coerceAtMost(0.6f))
+        val t = (minOf(a.y, b.y, c.y) - top) / depth
+        facets.flat(a.x, a.y, b.x, b.y, c.x, c.y, mix(tone, greens.shadow, (t - 0.25f).coerceAtLeast(0f) * 0.4f))
+    }
+    paint(painter, facets)
+}
+
+private const val GROUND_STRETCH = 1.8f
+
+/** Connects scattered [points] to triangles that are as little pointed as possible (Delaunay, one point after the other). */
+private fun triangles(points: List<Offset>): List<IntArray> {
+    class Circle(val corners: IntArray, val x: Double, val y: Double, val r2: Double)
+    val n = points.size
+    // three helpers far outside, removed at the end
+    val xs = DoubleArray(n + 3) { if (it < n) points[it].x.toDouble() else doubleArrayOf(-4000.0, 4000.0, 0.0)[it - n] }
+    val ys = DoubleArray(n + 3) { if (it < n) points[it].y.toDouble() else doubleArrayOf(-3000.0, -3000.0, 4000.0)[it - n] }
+    fun circle(i: Int, j: Int, k: Int): Circle? {
+        val bx = xs[j] - xs[i]; val by = ys[j] - ys[i]
+        val cx = xs[k] - xs[i]; val cy = ys[k] - ys[i]
+        val d = 2 * (bx * cy - by * cx)
+        if (d == 0.0) return null
+        val x = (cy * (bx * bx + by * by) - by * (cx * cx + cy * cy)) / d
+        val y = (bx * (cx * cx + cy * cy) - cx * (bx * bx + by * by)) / d
+        return Circle(intArrayOf(i, j, k), xs[i] + x, ys[i] + y, x * x + y * y)
+    }
+    var circles = listOfNotNull(circle(n, n + 1, n + 2))
+    for (p in 0 until n) {
+        val (hit, kept) = circles.partition { (xs[p] - it.x) * (xs[p] - it.x) + (ys[p] - it.y) * (ys[p] - it.y) < it.r2 }
+        // the outline of the hit triangles is connected with the new point
+        val outline = LinkedHashSet<Pair<Int, Int>>()
+        for (c in hit) for (e in 0 until 3) {
+            val a = c.corners[e]; val b = c.corners[(e + 1) % 3]
+            val side = minOf(a, b) to maxOf(a, b)
+            if (!outline.add(side)) outline.remove(side)
+        }
+        circles = kept + outline.mapNotNull { (a, b) -> circle(a, b, p) }
+    }
+    return circles.map { it.corners }.filter { c -> c.all { it < n } }
+}
+
 /** The meadow at the bottom of the screen. Its upper edge at about [top] is uneven. */
 internal fun DrawScope.meadow(top: Float, night: Boolean) {
     val random = Random(5)
@@ -191,47 +341,21 @@ internal fun DrawScope.meadow(top: Float, night: Boolean) {
     val depth = size.height - top
     val unit = 1.dp.toPx()
 
-    // faceted ground, cells growing towards the viewer
-    val vanishY = top - depth * 0.3f
-    val step = 0.3f
-    val first = -w / 2f / (top - vanishY) - step * 2f
-    val columns = ((w / (top - vanishY)) / step).toInt() + 5
-    val rows = 9
-    val points = List(rows + 1) { row ->
-        val t = row / rows.toFloat()
-        val y = top + depth * 1.04f * t * (0.35f + 0.65f * t)
-        val cell = step * (y - vanishY)
-        List(columns + 1) { column ->
-            val x = w / 2f + (first + column * step) * (y - vanishY) + (random.nextFloat() - 0.5f) * cell * 0.8f
-            val wave = if (row == 0) sin(x / w * 11f) * 0.026f + sin(x / w * 29f) * 0.012f + (random.nextFloat() - 0.5f) * 0.04f
-            else (random.nextFloat() - 0.5f) * 0.035f * (1f + t)
-            Offset(x, y + wave * depth)
-        }
-    }
+    ground(painter, top, greens, night, random)
     val facets = ArrayList<Facet>()
-    fun face(a: Offset, b: Offset, c: Offset, t: Float) {
-        if (maxOf(a.x, b.x, c.x) < 0f || minOf(a.x, b.x, c.x) > w) return
-        var tone = greens.ground.random(random)
-        val slope = random.nextFloat() - 0.5f
-        tone = if (slope > 0f) mix(tone, greens.blades[3], slope * 0.7f) else mix(tone, greens.shadow, -slope * 0.6f)
-        val color = mix(tone, greens.shadow, (t - 0.25f).coerceAtLeast(0f) * 0.5f)
-        facets.flat(a.x, a.y, b.x, b.y, c.x, c.y, color)
-    }
-    for (row in 0 until rows) for (column in 0 until columns) {
-        val a = points[row][column]; val b = points[row][column + 1]
-        val c = points[row + 1][column]; val d = points[row + 1][column + 1]
-        val t = row / rows.toFloat()
-        if (random.nextBoolean()) {
-            face(a, b, c, t); face(b, d, c, t)
-        } else {
-            face(a, b, d, t); face(a, d, c, t)
-        }
-    }
-    paint(painter, facets)
+    val stones = Stones.map { Placed(Offset(it.x * w, top + it.near * depth), (5.5f + 13f * it.near) * it.scale * unit, it.shape) }
+    var laid = 0
 
     // tufts from back to front, with stones and flowers in between
     var y = top + unit
     while (y < size.height + 20f * unit) {
+        while (laid < stones.size && stones[laid].foot.y <= y) {
+            val stone = stones[laid++]
+            val r = stone.r
+            drawOval(greens.shadow.copy(alpha = 0.4f), Offset(stone.foot.x - r * 1.6f, stone.foot.y - r * 0.25f), Size(r * 2.9f, r * 0.8f))
+            facets.stone(stone.foot.x, stone.foot.y, r, stone.shape, night, random)
+            paint(painter, facets)
+        }
         val near = ((y - top) / depth).coerceIn(0f, 1f)
         val gap = (13f + 31f * near) * unit
         var x = -random.nextFloat() * gap
@@ -246,9 +370,9 @@ internal fun DrawScope.meadow(top: Float, night: Boolean) {
                 .coerceIn(0, greens.blades.size - 1)
             val tone = mix(greens.blades[index], greens.shadow, (near - 0.35f).coerceAtLeast(0f) * 0.45f)
             val kind = random.nextFloat()
-            if (kind < 0.014f && near > 0.06f) {
-                facets.stone(footX, footY, (5f + 15f * near) * unit, night, random)
-            } else {
+            // no grass in front of the stones, except for its tips
+            val covers = stones.any { abs(footX - it.foot.x) < it.r * 1.3f + length * 0.4f && footY > it.foot.y - it.r * 0.3f && footY - length * 0.75f < it.foot.y }
+            if (!covers) {
                 drawOval(
                     greens.shadow.copy(alpha = 0.3f), Offset(footX - width * 2.2f, footY - width * 0.4f), Size(width * 4f, width * 1.3f)
                 )
