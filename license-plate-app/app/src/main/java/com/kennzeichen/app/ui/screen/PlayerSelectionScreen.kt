@@ -41,7 +41,7 @@ import com.kennzeichen.app.ui.component.ArrowSign
 import com.kennzeichen.app.ui.component.PlayerBadge
 import com.kennzeichen.app.ui.component.Roadside
 import com.kennzeichen.app.ui.component.Sign
-import com.kennzeichen.app.ui.theme.SignColors
+import com.kennzeichen.app.ui.theme.LocalSignTones
 
 @Composable
 fun PlayerSelectionScreen(
@@ -61,7 +61,7 @@ fun PlayerSelectionScreen(
         RankingSign(standings, compact, onPlayerClick, onDelete = { deleteId = it })
         AlbumSign(foundCount, totalCount, compact, onOpenAlbum)
         if (standings.size < MAX_PLAYERS) {
-            ArrowSign("Kind dazu", onAddPlayer, color = SignColors.White)
+            ArrowSign("Kind dazu", onAddPlayer, color = LocalSignTones.current.white, contentColor = LocalSignTones.current.onWhite)
         }
     }
 
@@ -94,7 +94,8 @@ private fun RankingSign(
     onPlayerClick: (Long) -> Unit,
     onDelete: (Long) -> Unit
 ) {
-    Sign(SignColors.Blue, SignColors.White, Modifier.fillMaxWidth()) {
+    val tones = LocalSignTones.current
+    Sign(tones.blue, tones.onBlue, Modifier.fillMaxWidth()) {
         Column(Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
             Text(
                 "Spielerliste",
@@ -109,7 +110,7 @@ private fun RankingSign(
                     .fillMaxWidth()
                     .padding(horizontal = 6.dp)
                     .height(2.5.dp)
-                    .background(SignColors.White)
+                    .background(tones.onBlue)
             )
             Column(Modifier.padding(top = 6.dp)) {
                 standings.forEach { player ->
@@ -126,7 +127,7 @@ private fun RankingSign(
             Text(
                 "Tippe auf deinen Namen, wenn du ein Kennzeichen siehst.",
                 style = MaterialTheme.typography.bodyMedium,
-                color = SignColors.White.copy(alpha = 0.8f),
+                color = tones.onBlue.copy(alpha = 0.8f),
                 modifier = Modifier.padding(start = 22.dp, end = 22.dp, top = 8.dp, bottom = 10.dp)
             )
         }
@@ -140,6 +141,7 @@ private fun RankingRow(
     onClick: () -> Unit,
     onDelete: () -> Unit
 ) {
+    val tones = LocalSignTones.current
     val points by animateIntAsState(player.punkte, tween(900), label = "points")
     val style = if (compact) MaterialTheme.typography.titleLarge else MaterialTheme.typography.headlineMedium
 
@@ -155,14 +157,14 @@ private fun RankingRow(
         Box(Modifier.weight(1f).padding(horizontal = 6.dp)) {
             // the leader is set in a yellow field, like an inset on a motorway sign
             val inset = if (player.istErster) {
-                Modifier.background(SignColors.Yellow, RoundedCornerShape(6.dp))
+                Modifier.background(tones.yellow, RoundedCornerShape(6.dp))
             } else {
                 Modifier
             }
             Text(
                 player.name,
                 style = style,
-                color = if (player.istErster) SignColors.Black else SignColors.White,
+                color = if (player.istErster) tones.onYellow else tones.onBlue,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = inset.padding(horizontal = 8.dp, vertical = 2.dp)
@@ -173,7 +175,7 @@ private fun RankingRow(
             Icon(
                 Icons.Default.Close,
                 contentDescription = "${player.name} löschen",
-                tint = SignColors.White.copy(alpha = 0.6f)
+                tint = tones.onBlue.copy(alpha = 0.6f)
             )
         }
     }
@@ -183,7 +185,7 @@ private fun RankingRow(
 private fun AlbumSign(foundCount: Int, totalCount: Int, compact: Boolean, onClick: () -> Unit) {
     val style = if (compact) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLarge
 
-    Sign(SignColors.White, SignColors.Black, Modifier.fillMaxWidth(), onClick = onClick) {
+    Sign(LocalSignTones.current.white, LocalSignTones.current.onWhite, Modifier.fillMaxWidth(), onClick = onClick) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()

@@ -44,14 +44,13 @@ import com.kennzeichen.app.ui.component.ArrowSign
 import com.kennzeichen.app.ui.component.PlayerBadge
 import com.kennzeichen.app.ui.component.Roadside
 import com.kennzeichen.app.ui.component.Sign
+import com.kennzeichen.app.ui.theme.LocalSignTones
 import com.kennzeichen.app.ui.theme.SignColors
 import com.kennzeichen.app.ui.viewmodel.PlayerSetupViewModel
 
 private const val MAX_NAME_LENGTH = 16
 
-// the name sign stays white at night, so its colors are fixed
 private val NeutralBadge = Color(0xFFB9BDBB)
-private val Hint = Color(0xFF6B6B66)
 
 @Composable
 fun PlayerSetupScreen(
@@ -69,7 +68,8 @@ fun PlayerSetupScreen(
     Roadside {
         TownSign()
 
-        Sign(SignColors.White, SignColors.Black, Modifier.fillMaxWidth()) {
+        val tones = LocalSignTones.current
+        Sign(tones.white, tones.onWhite, Modifier.fillMaxWidth()) {
             Column(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 14.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
@@ -101,21 +101,21 @@ fun PlayerSetupScreen(
                                 onDone = { focusManager.clearFocus() }
                             ),
                             colors = TextFieldDefaults.colors(
-                                focusedTextColor = SignColors.Black,
-                                unfocusedTextColor = SignColors.Black,
-                                cursorColor = SignColors.Black,
+                                focusedTextColor = tones.onWhite,
+                                unfocusedTextColor = tones.onWhite,
+                                cursorColor = tones.onWhite,
                                 selectionColors = TextSelectionColors(SignColors.Blue, SignColors.Blue.copy(alpha = 0.3f)),
-                                focusedPlaceholderColor = Hint,
-                                unfocusedPlaceholderColor = Hint,
+                                focusedPlaceholderColor = tones.hint,
+                                unfocusedPlaceholderColor = tones.hint,
                                 focusedContainerColor = Color.Transparent,
                                 unfocusedContainerColor = Color.Transparent,
-                                focusedIndicatorColor = SignColors.Black,
-                                unfocusedIndicatorColor = SignColors.Black
+                                focusedIndicatorColor = tones.onWhite,
+                                unfocusedIndicatorColor = tones.onWhite
                             )
                         )
                         if (playerNames.size > 1) {
                             IconButton(onClick = { viewModel.removePlayer(index) }) {
-                                Icon(Icons.Default.Close, contentDescription = "Feld entfernen", tint = Hint)
+                                Icon(Icons.Default.Close, contentDescription = "Feld entfernen", tint = tones.hint)
                             }
                         }
                     }
@@ -126,7 +126,7 @@ fun PlayerSetupScreen(
                         onClick = { viewModel.addPlayer(maxSlots) },
                         modifier = Modifier.heightIn(min = 48.dp),
                         shape = MaterialTheme.shapes.small,
-                        colors = ButtonDefaults.textButtonColors(contentColor = SignColors.Black)
+                        colors = ButtonDefaults.textButtonColors(contentColor = tones.onWhite)
                     ) {
                         Text("+ Noch ein Kind", style = MaterialTheme.typography.titleMedium)
                     }
@@ -144,7 +144,7 @@ fun PlayerSetupScreen(
         )
 
         if (onBack != null) {
-            ArrowSign("Zurück", onBack, color = SignColors.White)
+            ArrowSign("Zurück", onBack, color = tones.white, contentColor = tones.onWhite)
         }
     }
 }
@@ -152,7 +152,8 @@ fun PlayerSetupScreen(
 /** Yellow town sign with the name of the game. */
 @Composable
 private fun TownSign() {
-    Sign(SignColors.Yellow, SignColors.Black, Modifier.fillMaxWidth()) {
+    val tones = LocalSignTones.current
+    Sign(tones.yellow, tones.onYellow, Modifier.fillMaxWidth()) {
         Column(
             modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
             horizontalAlignment = Alignment.CenterHorizontally
@@ -175,7 +176,7 @@ private fun TownSign() {
                     .fillMaxWidth()
                     .padding(horizontal = 6.dp)
                     .height(2.5.dp)
-                    .background(SignColors.Black)
+                    .background(tones.onYellow)
             )
             Text(
                 "Wer fährt mit?",

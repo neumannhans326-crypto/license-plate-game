@@ -47,6 +47,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.kennzeichen.app.ui.theme.LocalDayNight
+import com.kennzeichen.app.ui.theme.LocalSignTones
+import com.kennzeichen.app.ui.theme.Outdoors
+import com.kennzeichen.app.ui.theme.SignTones
 import com.kennzeichen.app.ui.theme.SignColors
 import com.kennzeichen.app.ui.theme.StatusBarIcons
 import kotlin.math.hypot
@@ -88,16 +91,16 @@ private fun roundedPath(points: List<Offset>, radius: Float) = Path().apply {
  * Sheet metal sign: shadow, bare aluminium edge, slightly uneven light on the reflective film and the
  * printed border line. At night it is lit by headlights from the front. Shapes are built once per size.
  */
-private fun Modifier.signFace(shape: SignShape, face: Color, line: Color, night: Boolean) = drawWithCache {
+private fun Modifier.signFace(shape: SignShape, face: Color, line: Color, night: Boolean, tones: SignTones) = drawWithCache {
     val radius = if (shape == SignShape.BOARD) 11.dp.toPx() else 5.dp.toPx()
     fun outline(inset: Dp) = roundedPath(corners(shape, size, inset.toPx()), (radius - inset.toPx() * 0.6f).coerceAtLeast(1f))
     val edge = outline(0.dp)
     val film = outline(1.5.dp)
     val border = outline(6.dp)
-    val metal = if (night) Color(0xFF6E7375) else Color(0xFFC3C8CA)
+    val metal = if (tones.shade > 0f) tones.metal else if (night) Color(0xFF6E7375) else tones.metal
     val light = if (night) {
         Brush.radialGradient(
-            listOf(lerp(face, Color.White, 0.08f), face, lerp(face, Color.Black, 0.38f)),
+            listOf(lerp(face, Color.White, 0.08f), face, lerp(face, Color.Black, tones.edge)),
             Offset(size.width * 0.5f, size.height * 0.55f),
             maxOf(size.width, size.height) * 0.72f
         )
@@ -132,7 +135,7 @@ fun Sign(
     CompositionLocalProvider(LocalContentColor provides contentColor) {
         Box(
             modifier
-                .signFace(shape, color, contentColor, night)
+                .signFace(shape, color, contentColor, night, LocalSignTones.current)
                 .then(if (onClick != null) Modifier.clickable(enabled = enabled, role = Role.Button, onClick = onClick) else Modifier)
         ) { content() }
     }
@@ -144,14 +147,15 @@ fun ArrowSign(
     text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    color: Color = SignColors.Yellow,
-    contentColor: Color = SignColors.Black,
+    color: Color = LocalSignTones.current.yellow,
+    contentColor: Color = LocalSignTones.current.onYellow,
     enabled: Boolean = true
 ) {
+    val tones = LocalSignTones.current
     Sign(
         // a disabled sign is bleached, not see-through
-        color = if (enabled) color else lerp(color, Color(0xFFC9CBC8), 0.75f),
-        contentColor = if (enabled) contentColor else Color(0xFF8A8D8B),
+        color = if (enabled) color else lerp(color, tones.disabled, 0.75f),
+        contentColor = if (enabled) contentColor else tones.onDisabled,
         modifier = modifier.widthIn(max = 330.dp).fillMaxWidth(),
         shape = SignShape.ARROW,
         onClick = onClick,
@@ -171,19 +175,20 @@ fun ArrowSign(
 @Composable
 fun LimitSign(number: String, diameter: Dp, modifier: Modifier = Modifier) {
     val night = LocalDayNight.current.night
+    val tones = LocalSignTones.current
     Box(
         modifier.size(diameter).drawWithCache {
             val r = size.minDimension / 2
             val face = if (night) {
-                Brush.radialGradient(listOf(Color.White, Color(0xFFCBC8BC)), radius = r)
+                Brush.radialGradient(listOf(lerp(tones.white, Color.White, 0.08f), lerp(tones.white, Color.Black, 0.2f)), radius = r)
             } else {
                 Brush.linearGradient(listOf(Color.White, SignColors.White, Color(0xFFDEDCD4)))
             }
-            val ring = Brush.linearGradient(listOf(lerp(SignColors.Red, Color.White, 0.14f), SignColors.Red, lerp(SignColors.Red, Color.Black, 0.18f)))
+            val ring = Brush.linearGradient(listOf(lerp(tones.red, Color.White, 0.14f), tones.red, lerp(tones.red, Color.Black, 0.18f)))
             onDrawBehind {
                 drawCircle(Color.Black.copy(alpha = 0.13f), r, center + Offset(1.5.dp.toPx(), 5.dp.toPx()))
                 drawCircle(Color.Black.copy(alpha = 0.22f), r, center + Offset(0.8.dp.toPx(), 2.5.dp.toPx()))
-                drawCircle(if (night) Color(0xFF6E7375) else Color(0xFFC3C8CA), r)
+                drawCircle(tones.metal, r)
                 drawCircle(face, r - 1.5.dp.toPx())
                 drawCircle(ring, r * 0.86f, style = Stroke(r * 0.2f))
             }
@@ -194,7 +199,7 @@ fun LimitSign(number: String, diameter: Dp, modifier: Modifier = Modifier) {
         Text(
             number,
             style = MaterialTheme.typography.displaySmall.copy(fontSize = fontSize, lineHeight = fontSize),
-            color = SignColors.Black,
+            color = tones.onWhite,
             maxLines = 1
         )
     }
@@ -203,6 +208,7 @@ fun LimitSign(number: String, diameter: Dp, modifier: Modifier = Modifier) {
 /** Small colored field with a number, like a road number. Stands for one player. */
 @Composable
 fun PlayerBadge(color: Color, text: String, modifier: Modifier = Modifier) {
+    val shade = LocalSignTones.current.shade
     Box(
         modifier
             .size(34.dp)
@@ -210,8 +216,8 @@ fun PlayerBadge(color: Color, text: String, modifier: Modifier = Modifier) {
                 val outer = roundedPath(corners(SignShape.BOARD, size, 0f), 6.dp.toPx())
                 val inner = roundedPath(corners(SignShape.BOARD, size, 2.dp.toPx()), 5.dp.toPx())
                 onDrawBehind {
-                    drawPath(outer, SignColors.White)
-                    drawPath(inner, color)
+                    drawPath(outer, lerp(SignColors.White, Color.Black, shade))
+                    drawPath(inner, lerp(color, Color.Black, shade * 0.7f))
                 }
             },
         contentAlignment = Alignment.Center
@@ -341,7 +347,7 @@ fun Roadside(content: @Composable () -> Unit) {
             ) {
                 SunMoonButton(Modifier.align(Alignment.End).heightIn(max = 64.dp))
                 Box(Modifier.widthIn(max = 480.dp).padding(horizontal = 14.dp).padding(bottom = 34.dp)) {
-                    SignColumn(night, signsHeight, content)
+                    Outdoors { SignColumn(night, signsHeight, content) }
                 }
             }
         }
@@ -351,7 +357,7 @@ fun Roadside(content: @Composable () -> Unit) {
 /** White additional sign with a short text. */
 @Composable
 fun InfoSign(text: String, modifier: Modifier = Modifier) {
-    Sign(SignColors.White, SignColors.Black, modifier) {
+    Sign(LocalSignTones.current.white, LocalSignTones.current.onWhite, modifier) {
         Text(
             text,
             style = MaterialTheme.typography.titleMedium,

@@ -56,6 +56,8 @@ import com.kennzeichen.app.ui.component.roadColor
 import com.kennzeichen.app.ui.component.tailgate
 import com.kennzeichen.app.ui.component.plateTextStyle
 import com.kennzeichen.app.ui.theme.LocalDayNight
+import com.kennzeichen.app.ui.theme.LocalSignTones
+import com.kennzeichen.app.ui.theme.Outdoors
 import com.kennzeichen.app.ui.theme.SignColors
 import com.kennzeichen.app.ui.theme.StatusBarIcons
 
@@ -92,114 +94,116 @@ fun KennzeichenInputScreen(
     val compact = LocalConfiguration.current.screenWidthDp / LocalDensity.current.fontScale < 320f
 
     // the code is typed onto the back of a car in the color of the player
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(roadColor(LocalDayNight.current.night))
-            // includes the keyboard, so the button stays reachable above it
-            .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom))
-            .verticalScroll(rememberScrollState())
-    ) {
+    Outdoors {
         Column(
             modifier = Modifier
-                .fillMaxWidth()
-                .rearWindow(player.color)
-                .statusBarsPadding()
-                .padding(start = 24.dp, end = 20.dp, bottom = 58.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
+                .fillMaxSize()
+                .background(roadColor(LocalDayNight.current.night))
+                // includes the keyboard, so the button stays reachable above it
+                .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom))
+                .verticalScroll(rememberScrollState())
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .rearWindow(player.color)
+                    .statusBarsPadding()
+                    .padding(start = 24.dp, end = 20.dp, bottom = 58.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                Box(
-                    modifier = Modifier
-                        .heightIn(min = 48.dp)
-                        .clickable(role = Role.Button, onClick = onBack)
-                        .padding(horizontal = 4.dp),
-                    contentAlignment = Alignment.CenterStart
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    Text("‹ Spielerliste", style = MaterialTheme.typography.titleMedium, color = SignColors.White)
-                }
-                SunMoonButton()
-            }
-            Text(
-                "${player.name}, was steht drauf?",
-                style = if (compact) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.headlineMedium,
-                color = SignColors.White,
-                textAlign = TextAlign.Center
-            )
-        }
-
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .tailgate(player.color)
-                .padding(start = 14.dp, end = 14.dp, top = LampHeight + 18.dp, bottom = 20.dp),
-            contentAlignment = Alignment.Center
-        ) {
-            PlateFrame(height = PlateHeight, modifier = Modifier.widthIn(max = 460.dp).fillMaxWidth(), seals = true) {
-                BoxWithConstraints(Modifier.weight(1f).padding(horizontal = 4.dp)) {
-                    // shrink long codes so that 7 letters also fit on narrow phones
-                    val letters = maxOf(4, inputText.length)
-                    val size = minOf(PlateHeight * 0.82f, maxWidth / (letters * 0.56f))
-                    val fontSize = with(LocalDensity.current) { size.toSp() }
-                    val style = plateTextStyle(PlateHeight).copy(
-                        fontSize = fontSize,
-                        lineHeight = fontSize,
-                        letterSpacing = fontSize * 0.04f,
-                        textAlign = TextAlign.Center
-                    )
-                    BasicTextField(
-                        value = inputText,
-                        onValueChange = { onTextChange(filterPlateInput(it)) },
+                    Box(
                         modifier = Modifier
-                            .fillMaxWidth()
-                            .focusRequester(focusRequester),
-                        singleLine = true,
-                        textStyle = style,
-                        cursorBrush = SolidColor(SignColors.Black),
-                        keyboardOptions = KeyboardOptions(
-                            capitalization = KeyboardCapitalization.Characters,
-                            autoCorrect = false,
-                            imeAction = ImeAction.Done
-                        ),
-                        keyboardActions = KeyboardActions(onDone = { submit() }),
-                        decorationBox = { field ->
-                            Box(contentAlignment = Alignment.Center) {
-                                if (inputText.isEmpty()) {
-                                    Text(
-                                        "ABC",
-                                        style = style.copy(color = Color(0xFFC4C7CF), shadow = null),
-                                        modifier = Modifier.fillMaxWidth()
-                                    )
+                            .heightIn(min = 48.dp)
+                            .clickable(role = Role.Button, onClick = onBack)
+                            .padding(horizontal = 4.dp),
+                        contentAlignment = Alignment.CenterStart
+                    ) {
+                        Text("‹ Spielerliste", style = MaterialTheme.typography.titleMedium, color = LocalSignTones.current.onBlue)
+                    }
+                    SunMoonButton()
+                }
+                Text(
+                    "${player.name}, was steht drauf?",
+                    style = if (compact) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.headlineMedium,
+                    color = LocalSignTones.current.onBlue,
+                    textAlign = TextAlign.Center
+                )
+            }
+
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .tailgate(player.color)
+                    .padding(start = 14.dp, end = 14.dp, top = LampHeight + 18.dp, bottom = 20.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                PlateFrame(height = PlateHeight, modifier = Modifier.widthIn(max = 460.dp).fillMaxWidth(), seals = true) {
+                    BoxWithConstraints(Modifier.weight(1f).padding(horizontal = 4.dp)) {
+                        // shrink long codes so that 7 letters also fit on narrow phones
+                        val letters = maxOf(4, inputText.length)
+                        val size = minOf(PlateHeight * 0.82f, maxWidth / (letters * 0.56f))
+                        val fontSize = with(LocalDensity.current) { size.toSp() }
+                        val style = plateTextStyle(PlateHeight).copy(
+                            fontSize = fontSize,
+                            lineHeight = fontSize,
+                            letterSpacing = fontSize * 0.04f,
+                            textAlign = TextAlign.Center
+                        )
+                        BasicTextField(
+                            value = inputText,
+                            onValueChange = { onTextChange(filterPlateInput(it)) },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .focusRequester(focusRequester),
+                            singleLine = true,
+                            textStyle = style,
+                            cursorBrush = SolidColor(SignColors.Black),
+                            keyboardOptions = KeyboardOptions(
+                                capitalization = KeyboardCapitalization.Characters,
+                                autoCorrect = false,
+                                imeAction = ImeAction.Done
+                            ),
+                            keyboardActions = KeyboardActions(onDone = { submit() }),
+                            decorationBox = { field ->
+                                Box(contentAlignment = Alignment.Center) {
+                                    if (inputText.isEmpty()) {
+                                        Text(
+                                            "ABC",
+                                            style = style.copy(color = Color(0xFFC4C7CF), shadow = null),
+                                            modifier = Modifier.fillMaxWidth()
+                                        )
+                                    }
+                                    field()
                                 }
-                                field()
                             }
-                        }
-                    )
+                        )
+                    }
                 }
             }
-        }
 
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(min = 450.dp)
-                .bumper(player.color)
-                .padding(start = 16.dp, end = 16.dp, top = 38.dp, bottom = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Text(
-                "Nur die Buchstaben vor den Plaketten",
-                style = MaterialTheme.typography.bodyMedium,
-                color = Muted,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.padding(horizontal = 36.dp)
-            )
-            ArrowSign("Eintragen", { submit() }, enabled = inputText.isNotBlank())
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 450.dp)
+                    .bumper(player.color)
+                    .padding(start = 16.dp, end = 16.dp, top = 38.dp, bottom = 16.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Text(
+                    "Nur die Buchstaben vor den Plaketten",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = Muted,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.padding(horizontal = 36.dp)
+                )
+                ArrowSign("Eintragen", { submit() }, enabled = inputText.isNotBlank())
+            }
         }
     }
 }

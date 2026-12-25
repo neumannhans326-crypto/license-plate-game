@@ -14,6 +14,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -31,6 +32,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import com.kennzeichen.app.ui.theme.LocalDayNight
+import com.kennzeichen.app.ui.theme.LocalSignTones
 import com.kennzeichen.app.ui.theme.SignColors
 import com.kennzeichen.app.ui.theme.SignFont
 import kotlin.math.PI
@@ -68,8 +70,12 @@ fun PlateFrame(
     content: @Composable RowScope.() -> Unit
 ) {
     val night = LocalDayNight.current.night
+    val shade = LocalSignTones.current.shade
     Row(
-        modifier = modifier.height(height).drawWithCache {
+        modifier = modifier.height(height).drawWithContent {
+            drawContent()
+            if (shade > 0f) drawRoundRect(Color.Black.copy(alpha = shade), cornerRadius = CornerRadius(size.height * 0.11f))
+        }.drawWithCache {
             val h = size.height
             val rim = h * 0.035f
             val corner = CornerRadius(h * 0.11f)

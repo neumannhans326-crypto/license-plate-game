@@ -48,6 +48,46 @@ class DayNight(val night: Boolean, val toggle: () -> Unit)
 
 val LocalDayNight = staticCompositionLocalOf { DayNight(false) {} }
 
+/**
+ * Colors of the signs that stand outdoors. By night they keep their colors, only darker. The album is
+ * read indoors and always uses [SignColors].
+ */
+class SignTones(
+    val blue: Color, val onBlue: Color,
+    val yellow: Color, val onYellow: Color,
+    val white: Color, val onWhite: Color, val hint: Color,
+    val disabled: Color, val onDisabled: Color,
+    val red: Color, val metal: Color,
+    /** How much plates and badges, which keep their colors, are darkened. */
+    val shade: Float,
+    /** How much darker than the middle the edge of a sign is by night. */
+    val edge: Float
+)
+
+private val DaySigns = SignTones(
+    blue = SignColors.Blue, onBlue = SignColors.White,
+    yellow = SignColors.Yellow, onYellow = SignColors.Black,
+    white = SignColors.White, onWhite = SignColors.Black, hint = Color(0xFF6B6B66),
+    disabled = Color(0xFFC9CBC8), onDisabled = Color(0xFF8A8D8B),
+    red = SignColors.Red, metal = Color(0xFFC3C8CA), shade = 0f, edge = 0.38f
+)
+
+private val NightSigns = SignTones(
+    blue = Color(0xFF0B3450), onBlue = Color(0xFFC6D0D6),
+    yellow = Color(0xFFA67A0C), onYellow = Color(0xFF100E08),
+    white = Color(0xFFA4A49E), onWhite = Color(0xFF111111), hint = Color(0xFF41423D),
+    disabled = Color(0xFF7B7C77), onDisabled = Color(0xFF4A4B47),
+    red = Color(0xFF8F1A13), metal = Color(0xFF4B5054), shade = 0.36f, edge = 0.24f
+)
+
+val LocalSignTones = staticCompositionLocalOf { DaySigns }
+
+/** Everything in [content] stands outdoors and gets dark by night. */
+@Composable
+fun Outdoors(content: @Composable () -> Unit) {
+    CompositionLocalProvider(LocalSignTones provides if (LocalDayNight.current.night) NightSigns else DaySigns, content = content)
+}
+
 private val NightColors = darkColorScheme(
     primary = SignColors.Yellow,
     onPrimary = SignColors.Black,

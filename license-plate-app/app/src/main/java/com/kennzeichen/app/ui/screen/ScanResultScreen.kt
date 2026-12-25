@@ -47,7 +47,7 @@ import com.kennzeichen.app.ui.component.LimitSign
 import com.kennzeichen.app.ui.component.Roadside
 import com.kennzeichen.app.ui.component.Sign
 import com.kennzeichen.app.ui.component.fitPlateHeight
-import com.kennzeichen.app.ui.theme.SignColors
+import com.kennzeichen.app.ui.theme.LocalSignTones
 import java.text.NumberFormat
 import java.util.Locale
 import kotlin.math.roundToInt
@@ -79,18 +79,18 @@ fun ScanResultScreen(
                     is ScanResult.Success -> {
                         SuccessContent(result, fresh)
                         ArrowSign("Weiter suchen", onContinue)
-                        ArrowSign("Zurück zur Spielerliste", onStandings, color = SignColors.White)
+                        ArrowSign("Zurück zur Spielerliste", onStandings, color = LocalSignTones.current.white, contentColor = LocalSignTones.current.onWhite)
                         ArrowSign(
                             "Wikipedia",
                             { onWikipedia(result.kennzeichen.stadt) },
-                            color = SignColors.Blue,
-                            contentColor = SignColors.White
+                            color = LocalSignTones.current.blue,
+                            contentColor = LocalSignTones.current.onBlue
                         )
                     }
                     is ScanResult.AlreadyScanned -> {
                         AlreadyScannedContent(result, fresh)
                         ArrowSign("Weiter suchen", onContinue)
-                        ArrowSign("Zurück zur Spielerliste", onStandings, color = SignColors.White)
+                        ArrowSign("Zurück zur Spielerliste", onStandings, color = LocalSignTones.current.white, contentColor = LocalSignTones.current.onWhite)
                     }
                     is ScanResult.NotFound -> {
                         NotFoundContent(result.kennzeichen, fresh)
@@ -150,7 +150,7 @@ private fun TownSign(plate: KennzeichenEntity) {
             }
         }.joinToString(", ")
     }
-    Sign(SignColors.Yellow, SignColors.Black, Modifier.fillMaxWidth()) {
+    Sign(LocalSignTones.current.yellow, LocalSignTones.current.onYellow, Modifier.fillMaxWidth()) {
         Column(
             Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 18.dp),
             horizontalAlignment = Alignment.CenterHorizontally
@@ -247,7 +247,7 @@ private fun FittedPlate(code: String, modifier: Modifier = Modifier) {
 
 @Composable
 private fun MessageSign(title: String, message: String) {
-    Sign(SignColors.White, SignColors.Black, Modifier.fillMaxWidth()) {
+    Sign(LocalSignTones.current.white, LocalSignTones.current.onWhite, Modifier.fillMaxWidth()) {
         Column(
             Modifier.fillMaxWidth().padding(18.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
