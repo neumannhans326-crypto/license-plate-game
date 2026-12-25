@@ -1,11 +1,9 @@
 package com.kennzeichen.app.ui.component
 
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -22,18 +20,28 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Canvas
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
@@ -214,64 +222,149 @@ fun PlayerBadge(color: Color, text: String, modifier: Modifier = Modifier) {
     }
 }
 
-/** Two galvanised steel posts behind the signs, down to the grass. */
-private fun Modifier.posts(night: Boolean) = drawWithCache {
-    val width = 13.dp.toPx()
-    val shade = if (night) 0.55f else 0f
-    val steel = listOf(0xFF6F7679, 0xFFC9CED0, 0xFFA5ABAE, 0xFF5D6366).map { lerp(Color(it), Color.Black, shade) }
-    val xs = listOf(size.width * 0.2f, size.width * 0.8f - width)
-    val brushes = xs.map { Brush.horizontalGradient(0f to steel[0], 0.3f to steel[1], 0.6f to steel[2], 1f to steel[3], startX = it, endX = it + width) }
-    val top = 30.dp.toPx()
-    val random = Random(9)
-    val dark = if (night) Color(0xFF0E160B) else Color(0xFF3F5426)
-    val light = if (night) Color(0xFF2B3A20) else Color(0xFF8AA04B)
-    val tufts = List(26) {
-        val start = Offset((random.nextFloat() * 1.8f - 0.4f) * width, size.height + random.nextFloat() * 5.dp.toPx())
-        val length = (12f + random.nextFloat() * 18f).dp.toPx()
-        Triple(start, start + Offset((random.nextFloat() - 0.5f) * length * 0.8f, -length), lerp(dark, light, random.nextFloat()))
+/** Where a sign hangs: its lower edge and whether it is wide enough to cover the posts. */
+private data class Hanging(val bottom: Float, val coversPosts: Boolean)
+
+private val PostWidth = 19.dp
+private val PostTop = 13.dp
+
+/**
+ * Two galvanised tubes with plastic caps that stick out above the first sign. Signs throw a shadow on
+ * them, and the grass around the foot is drawn once into a small bitmap.
+ */
+private fun Modifier.posts(night: Boolean, signs: () -> List<Hanging>) = drawWithCache {
+    val width = PostWidth.toPx()
+    val shade = if (night) 0.5f else 0f
+    fun steel(color: Long) = lerp(Color(color), Color.Black, shade)
+    val xs = listOf(size.width * 0.2f - width / 2, size.width * 0.8f - width / 2)
+    // sun from the upper right: core shadow on the left, highlight right of the middle, soft reflection at the edges
+    val tubes = xs.map {
+        Brush.horizontalGradient(
+            0f to steel(0xFF7C8385), 0.1f to steel(0xFF62696C), 0.3f to steel(0xFF858C8F), 0.58f to steel(0xFFC4C9CA),
+            0.68f to steel(0xFFDDE0E0), 0.8f to steel(0xFFB3B9BB), 1f to steel(0xFF858C8E),
+            startX = it, endX = it + width
+        )
     }
+    val bottom = size.height
+    val random = Random(3)
+    // fine scratches along the zinc coating
+    val scratches = List(46) {
+        Triple(random.nextFloat(), random.nextFloat(), if (random.nextBoolean()) Color.White.copy(alpha = 0.12f) else Color.Black.copy(alpha = 0.09f))
+    }
+    val cap = Size(width * 1.12f, 6.dp.toPx())
+    val capBrushes = xs.map {
+        Brush.horizontalGradient(listOf(Color(0xFF17191A), steel(0xFF55595B), Color(0xFF242728)), it, it + width)
+    }
+
+    val foot = Size(96.dp.toPx(), 58.dp.toPx())
+    val grass = ImageBitmap(foot.width.toInt(), foot.height.toInt())
+    CanvasDrawScope().draw(this, layoutDirection, Canvas(grass), foot) {
+        val colors = GrassColors(night)
+        val ground = foot.height * 0.8f
+        // trodden earth and the shadow of the post, away from the sun
+        val center = Offset(foot.width * 0.45f, ground)
+        val radius = foot.width * 0.44f
+        scale(1f, 0.24f, center) {
+            drawCircle(
+                Brush.radialGradient(listOf(colors.shadow.copy(alpha = 0.85f), colors.shadow.copy(alpha = 0.4f), Color.Transparent), center, radius),
+                radius, center
+            )
+        }
+    }
+    val tufts = ImageBitmap(foot.width.toInt(), foot.height.toInt())
+    CanvasDrawScope().draw(this, layoutDirection, Canvas(tufts), foot) {
+        val colors = GrassColors(night)
+        val ground = foot.height * 0.84f
+        repeat(64) { i ->
+            val t = i / 64f
+            val side = random.nextFloat() * 2f - 1f
+            val length = (13f + 17f * random.nextFloat() * (1.1f - side * side)).dp.toPx()
+            blade(
+                Offset(foot.width / 2 + side * foot.width * 0.3f, ground + t * foot.height * 0.15f * (1f - side * side) - side * side * foot.height * 0.05f), length,
+                length * (side * 0.3f + (random.nextFloat() - 0.4f) * 0.4f), (1.5f + random.nextFloat() * 1.6f).dp.toPx(),
+                lerp(colors.shadow, colors.pick(random), 0.6f + 0.4f * t)
+            )
+        }
+    }
+
     onDrawBehind {
         xs.forEachIndexed { i, x ->
-            drawRect(brushes[i], Offset(x, top), Size(width, size.height - top))
-            // grass around the foot
-            tufts.forEach { (start, tip, color) ->
-                drawLine(color, start + Offset(x, 0f), tip + Offset(x, 0f), 1.6.dp.toPx(), StrokeCap.Round)
+            val corner = Offset(x + width / 2 - foot.width / 2, bottom - foot.height * 0.8f)
+            drawImage(grass, corner)
+            drawRect(tubes[i], Offset(x, cap.height * 0.6f), Size(width, bottom - cap.height * 0.6f))
+            clipRect(x, cap.height, x + width, bottom) {
+                scratches.forEach { (sx, sy, color) ->
+                    val from = Offset(x + sx * width, sy * bottom)
+                    drawLine(color, from, from + Offset(0f, (12f + sx * 34f).dp.toPx()), 0.8.dp.toPx())
+                }
+                signs().forEach { sign ->
+                    if (sign.coversPosts) {
+                        val length = 26.dp.toPx()
+                        drawRect(
+                            Brush.verticalGradient(
+                                0f to Color.Black.copy(alpha = 0.55f), 0.45f to Color.Black.copy(alpha = 0.3f), 1f to Color.Transparent,
+                                startY = sign.bottom, endY = sign.bottom + length
+                            ),
+                            Offset(x, sign.bottom), Size(width, length)
+                        )
+                    }
+                }
+                // darker towards the grass
+                drawRect(
+                    Brush.verticalGradient(listOf(Color.Transparent, Color(0x73202A14)), bottom - 70.dp.toPx(), bottom),
+                    Offset(x, bottom - 70.dp.toPx()), Size(width, 70.dp.toPx())
+                )
             }
+            drawRoundRect(capBrushes[i], Offset(x - (cap.width - width) / 2, 0f), cap, CornerRadius(cap.height * 0.45f))
+            drawImage(tufts, corner)
+        }
+    }
+}
+
+/** Centered column of signs on their posts, down to the grass. */
+@Composable
+private fun SignColumn(night: Boolean, minHeight: Dp, content: @Composable () -> Unit) {
+    var hanging by remember { mutableStateOf(emptyList<Hanging>()) }
+    Layout(content, Modifier.fillMaxWidth().posts(night) { hanging }) { measurables, constraints ->
+        val gap = 16.dp.roundToPx()
+        val placeables = measurables.map { it.measure(constraints.copy(minWidth = 0, minHeight = 0)) }
+        val signs = mutableListOf<Hanging>()
+        val tops = mutableListOf<Int>()
+        var y = PostTop.roundToPx()
+        placeables.forEach {
+            tops += y
+            y += it.height
+            signs += Hanging(y.toFloat(), it.width > constraints.maxWidth * 0.7f)
+            y += gap
+        }
+        if (hanging != signs) hanging = signs
+        layout(constraints.maxWidth, maxOf(minHeight.roundToPx(), y + 60.dp.roundToPx())) {
+            placeables.forEachIndexed { i, it -> it.placeRelative((constraints.maxWidth - it.width) / 2, tops[i]) }
         }
     }
 }
 
 /**
  * Screen by the roadside: landscape, sun or moon in the corner and a scrolling column of signs on two
- * posts. Children are centered; give gaps of 14.dp or more so that the posts stay visible.
+ * posts. The signs are centered with a gap in which the posts show.
  */
 @Composable
-fun Roadside(content: @Composable ColumnScope.() -> Unit) {
+fun Roadside(content: @Composable () -> Unit) {
     val night = LocalDayNight.current.night
     StatusBarIcons(dark = !night)
     Box(Modifier.fillMaxSize()) {
         // own layer: stays still while the signs scroll
         Box(Modifier.fillMaxSize().landscape())
         BoxWithConstraints(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
-            val signsHeight = maxHeight - 64.dp - 26.dp
+            val signsHeight = maxHeight - 64.dp - 34.dp
             Column(
                 Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 SunMoonButton(Modifier.align(Alignment.End).heightIn(max = 64.dp))
-                Column(
-                    modifier = Modifier
-                        .widthIn(max = 480.dp)
-                        .fillMaxWidth()
-                        .padding(horizontal = 14.dp)
-                        .padding(bottom = 26.dp)
-                        .heightIn(min = signsHeight)
-                        .posts(night)
-                        .padding(bottom = 60.dp),
-                    verticalArrangement = Arrangement.spacedBy(16.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    content = content
-                )
+                Box(Modifier.widthIn(max = 480.dp).padding(horizontal = 14.dp).padding(bottom = 34.dp)) {
+                    SignColumn(night, signsHeight, content)
+                }
             }
         }
     }
