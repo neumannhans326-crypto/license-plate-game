@@ -120,7 +120,7 @@ fun KennzeichenInputScreen(
                         .padding(horizontal = 4.dp),
                     contentAlignment = Alignment.CenterStart
                 ) {
-                    Text("‹ Rangliste", style = MaterialTheme.typography.titleMedium, color = SignColors.White)
+                    Text("‹ Spielerliste", style = MaterialTheme.typography.titleMedium, color = SignColors.White)
                 }
                 SunMoonButton()
             }

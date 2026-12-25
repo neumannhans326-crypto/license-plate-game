@@ -127,7 +127,7 @@ fun AlbumScreen(entries: List<AlbumEntry>, onBack: () -> Unit, onWikipedia: (Str
                     Modifier.heightIn(min = 48.dp).clickable(role = Role.Button, onClick = onBack),
                     contentAlignment = Alignment.CenterStart
                 ) {
-                    Text("‹ Rangliste", style = MaterialTheme.typography.titleMedium, color = ink)
+                    Text("‹ Spielerliste", style = MaterialTheme.typography.titleMedium, color = ink)
                 }
                 Text(
                     "${pages.first().entries.size} von ${entries.size}",

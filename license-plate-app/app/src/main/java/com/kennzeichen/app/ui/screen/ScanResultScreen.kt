@@ -79,7 +79,7 @@ fun ScanResultScreen(
                     is ScanResult.Success -> {
                         SuccessContent(result, fresh)
                         ArrowSign("Weiter suchen", onContinue)
-                        ArrowSign("Rangliste", onStandings, color = SignColors.White)
+                        ArrowSign("Zurück zur Spielerliste", onStandings, color = SignColors.White)
                         ArrowSign(
                             "Wikipedia",
                             { onWikipedia(result.kennzeichen.stadt) },
@@ -90,7 +90,7 @@ fun ScanResultScreen(
                     is ScanResult.AlreadyScanned -> {
                         AlreadyScannedContent(result, fresh)
                         ArrowSign("Weiter suchen", onContinue)
-                        ArrowSign("Rangliste", onStandings, color = SignColors.White)
+                        ArrowSign("Zurück zur Spielerliste", onStandings, color = SignColors.White)
                     }
                     is ScanResult.NotFound -> {
                         NotFoundContent(result.kennzeichen, fresh)
