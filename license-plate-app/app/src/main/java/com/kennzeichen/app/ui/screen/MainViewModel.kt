@@ -17,9 +17,12 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-class MainViewModel(private val database: AppDatabase) : ViewModel() {
+class MainViewModel(
+    private val database: AppDatabase,
+    punkte: Map<String, Int>
+) : ViewModel() {
 
-    private val kennzeichenRepository = KennzeichenRepository(database)
+    private val kennzeichenRepository = KennzeichenRepository(database, punkte)
     private val playerRepository = PlayerRepository(database)
     private val scannedRepository = ScannedRepository(database)
 

@@ -49,10 +49,22 @@ class DataLoader(private val context: Context) {
         }
     }
 
+    /** Points per plate code from assets/punkte.csv (small file, header row first). */
+    fun loadPunkte(): Map<String, Int> =
+        context.assets.open("punkte.csv").bufferedReader().useLines { parsePunkte(it) }
+
     private fun cell(row: List<String>, headerIndex: Map<String, Int>, header: String): String? {
         val index = headerIndex[header] ?: return null
         return row.getOrNull(index)?.trim()
     }
 
     private fun String?.toBooleanStrict(): Boolean = this?.trim().equals("true", ignoreCase = true)
+
+    companion object {
+        fun parsePunkte(lines: Sequence<String>): Map<String, Int> =
+            lines.drop(1).filter { it.isNotBlank() }.associate { line ->
+                val (kuerzel, punkte) = line.split(';')
+                kuerzel.trim() to punkte.trim().toInt()
+            }
+    }
 }

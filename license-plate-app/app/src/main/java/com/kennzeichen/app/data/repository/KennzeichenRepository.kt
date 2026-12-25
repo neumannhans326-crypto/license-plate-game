@@ -4,7 +4,10 @@ import com.kennzeichen.app.data.database.AppDatabase
 import com.kennzeichen.app.data.database.KennzeichenEntity
 import kotlinx.coroutines.flow.Flow
 
-class KennzeichenRepository(private val database: AppDatabase) {
+class KennzeichenRepository(
+    private val database: AppDatabase,
+    private val punkte: Map<String, Int>
+) {
 
     private val dao = database.kennzeichenDao()
 
@@ -34,25 +37,13 @@ class KennzeichenRepository(private val database: AppDatabase) {
         dao.markAsNotFound(kuerzel)
     }
 
-    fun calculatePunkte(kennzeichen: KennzeichenEntity): Int {
-        // Sonderfall BÜS (Büsingen am Hochrhein) = 100 Punkte
-        if (kennzeichen.kuerzel.equals("BÜS", ignoreCase = true) || kennzeichen.kuerzel.equals("BUS", ignoreCase = true)) {
-            return 100
-        }
-
-        // Basispunkte basierend auf der Kennzeichen-Größe (seltener = mehr Punkte).
-        // Fällt auf die Einwohnerzahl zurück, solange keine Kfz-Zahlen gepflegt sind.
-        val groesse = firstPositive(kennzeichen.kfz, kennzeichen.gesamt, kennzeichen.bevoelkerung)
-
-        return when {
-            groesse <= 10_000 -> 10
-            groesse <= 50_000 -> 8
-            groesse <= 100_000 -> 6
-            groesse <= 200_000 -> 4
-            groesse <= 500_000 -> 2
-            else -> 1
-        }
-    }
+    /**
+     * Points from assets/punkte.csv (see tools/punkte_build): 1-10 by number of
+     * registered vehicles, 15 or 25 for very rare codes, fixed values for codes with
+     * a special meaning, 100 for BÜS as the maximum.
+     */
+    fun calculatePunkte(kennzeichen: KennzeichenEntity): Int =
+        punkte[kennzeichen.kuerzel] ?: DEFAULT_PUNKTE
 
     fun getKennzeichenInfo(kennzeichen: KennzeichenEntity): String {
         val parts = mutableListOf<String>()
@@ -68,9 +59,6 @@ class KennzeichenRepository(private val database: AppDatabase) {
         return parts.joinToString(" · ") + "."
     }
 
-    private fun firstPositive(vararg values: Int?): Int =
-        values.firstOrNull { it != null && it > 0 } ?: 0
-
     private fun formatNumber(number: Int): String {
         return if (number >= 1_000_000) {
             "${number / 1_000_000}M"
@@ -79,5 +67,9 @@ class KennzeichenRepository(private val database: AppDatabase) {
         } else {
             number.toString()
         }
+    }
+
+    private companion object {
+        const val DEFAULT_PUNKTE = 5
     }
 }

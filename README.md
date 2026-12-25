@@ -5,8 +5,11 @@ Android app for kids to collect license plates during car trips.
 ## Concept
 
 - **Goal**: Capture as many license plates as possible
-- **Points**: Based on German KBA statistics (rarity = more points)
+- **Points**: Based on how many vehicles carry the code (rarity = more points)
   - Normal: 1–10 points per license plate
+  - Very rare codes: 15 points (under 2,500 vehicles) or 25 points (under 1,000 vehicles)
+  - Codes with a special meaning: NATO (X) 50, federal government (BD) and BYL, HEL, LSN, NL 30,
+    federal waterways (BW) 25, Bundeswehr (Y), THW and federal police (BP) 20, other state codes 15
   - Special case **BÜS** (Büsingen am Hochrhein): 100 points
 - **Duplicates**: Detected but not penalized – notice: *"Name captured XX at HH:MM already"*
 - **Multiple kids**: Play together in one session ("one car")
@@ -40,6 +43,7 @@ license-plate-app/
 │   │   │   ├── component/              # UI Components
 │   │   │   ├── viewmodel/              # ViewModels
 │   │   ├── assets/kennzeichen.csv      # KBA Data
+│   │   ├── assets/punkte.csv           # Points per code
 ```
 
 ## Build
@@ -61,6 +65,18 @@ in; to regenerate them run:
 ```bash
 python3 tools/generate_icons.py   # requires Pillow
 ```
+
+## Data sources
+
+The points in `assets/punkte.csv` are calculated by `tools/punkte_build/build_punkte.py` from:
+
+- Datenquelle: Kraftfahrt-Bundesamt, [Bestand nach Zulassungsbezirken (FZ 1)](https://www.kba.de/DE/Statistik/Produktkatalog/produkte/Fahrzeuge/fz1_b_uebersicht.html),
+  1 January 2026, retrieved 25 December 2026; [Datenlizenz by-2-0](https://www.govdata.de/dl-de/by-2-0); eigene Berechnung (data changed)
+- Vehicles per re-introduced code: [Heimatkennzeichen study](https://cdn.hs-heilbronn.de/03c1c8ceb0cbc5fb/4eec83ae2606/Heimatkennzeichen_Studie_Aug2026.pdf),
+  Hochschule Heilbronn, August 2026, based on KBA data
+
+Counts of current codes are estimates (district total minus re-introduced codes). Points for special
+codes and for MU, MUC and WBG are set by hand.
 
 ## License
 

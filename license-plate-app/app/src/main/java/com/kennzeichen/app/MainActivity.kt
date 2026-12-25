@@ -41,7 +41,7 @@ class MainActivity : ComponentActivity() {
         object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")
             override fun <T : ViewModel> create(modelClass: Class<T>): T =
-                MainViewModel(database) as T
+                MainViewModel(database, DataLoader(applicationContext).loadPunkte()) as T
         }
     }
 
