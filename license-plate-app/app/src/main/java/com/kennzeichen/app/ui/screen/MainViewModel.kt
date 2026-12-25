@@ -8,6 +8,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.kennzeichen.app.data.database.AppDatabase
 import com.kennzeichen.app.data.database.KennzeichenEntity
+import com.kennzeichen.app.data.repository.CodeFacts
 import com.kennzeichen.app.data.repository.KennzeichenRepository
 import com.kennzeichen.app.data.repository.PlayerRepository
 import com.kennzeichen.app.data.repository.ScannedRepository
@@ -36,14 +37,16 @@ data class AlbumEntry(
     val stadt: String,
     val bundesland: String,
     val punkte: Int,
-    val fund: AlbumFund?
+    val fund: AlbumFund?,
+    val facts: CodeFacts? = null
 )
 
 data class AlbumFund(val playerName: String, val playerColor: Color?, val timestamp: Long)
 
 class MainViewModel(
     private val database: AppDatabase,
-    punkte: Map<String, Int>
+    punkte: Map<String, Int>,
+    private val statistik: Map<String, CodeFacts>
 ) : ViewModel() {
 
     private val kennzeichenRepository = KennzeichenRepository(database, punkte)
@@ -73,7 +76,8 @@ class MainViewModel(
                     fund = scan?.let {
                         val player = playerById[it.playerId]
                         AlbumFund(player?.name ?: UNKNOWN_PLAYER, player?.color, it.timestamp)
-                    }
+                    },
+                    facts = statistik[entry.kuerzel]
                 )
             }
         }

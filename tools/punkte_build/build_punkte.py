@@ -125,12 +125,13 @@ def read_old_codes(path):
     return old
 
 
-def main():
-    districts = read_districts(sys.argv[1])
-    old = read_old_codes(sys.argv[2])
+def read_towns():
     with open(os.path.join(ASSETS, "kennzeichen.csv"), encoding="utf-8-sig") as f:
-        town = {r["Kürzel"]: r["Stadt"] for r in csv.DictReader(f, delimiter=";")}
+        return {r["Kürzel"]: r["Stadt"] for r in csv.DictReader(f, delimiter=";")}
 
+
+def count_vehicles(districts, old, town):
+    """code -> vehicles; also returns the districts that no current code belongs to"""
     by_name = collections.defaultdict(list)
     for key, (name, _) in districts.items():
         by_name[norm(name)].append(key)
@@ -183,6 +184,13 @@ def main():
     vehicles.update(ESTIMATE)
     for code, n in also.items():
         vehicles[code] += n
+    return vehicles, unused
+
+
+def main():
+    districts = read_districts(sys.argv[1])
+    town = read_towns()
+    vehicles, unused = count_vehicles(districts, read_old_codes(sys.argv[2]), town)
 
     points = {}
     for code in town:

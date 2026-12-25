@@ -44,12 +44,11 @@ import com.kennzeichen.app.ui.component.Confetti
 import com.kennzeichen.app.ui.component.InfoSign
 import com.kennzeichen.app.ui.component.LicensePlate
 import com.kennzeichen.app.ui.component.LimitSign
+import com.kennzeichen.app.ui.component.OriginSign
 import com.kennzeichen.app.ui.component.Roadside
 import com.kennzeichen.app.ui.component.Sign
 import com.kennzeichen.app.ui.component.fitPlateHeight
 import com.kennzeichen.app.ui.theme.LocalSignTones
-import java.text.NumberFormat
-import java.util.Locale
 import kotlin.math.roundToInt
 
 @Composable
@@ -128,6 +127,7 @@ private fun SuccessContent(result: ScanResult.Success, fresh: Boolean) {
         }
     )
     TownSign(plate)
+    OriginSign(plate.kuerzel, plate.bundesland)
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(8.dp)
@@ -139,17 +139,6 @@ private fun SuccessContent(result: ScanResult.Success, fresh: Boolean) {
 
 @Composable
 private fun TownSign(plate: KennzeichenEntity) {
-    val facts = remember(plate) {
-        val people = plate.bevoelkerung ?: 0
-        val area = plate.flaeche ?: 0.0
-        buildList {
-            if (people > 0) add(NumberFormat.getIntegerInstance(Locale.GERMANY).format(people) + " Einwohner")
-            if (area > 0) {
-                val format = NumberFormat.getNumberInstance(Locale.GERMANY).apply { maximumFractionDigits = 1 }
-                add(format.format(area) + " km²")
-            }
-        }.joinToString(", ")
-    }
     Sign(LocalSignTones.current.yellow, LocalSignTones.current.onYellow, Modifier.fillMaxWidth()) {
         Column(
             Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 18.dp),
@@ -169,9 +158,6 @@ private fun TownSign(plate: KennzeichenEntity) {
                 style = MaterialTheme.typography.titleLarge,
                 textAlign = TextAlign.Center
             )
-            if (facts.isNotEmpty()) {
-                Text(facts, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
-            }
         }
     }
 }

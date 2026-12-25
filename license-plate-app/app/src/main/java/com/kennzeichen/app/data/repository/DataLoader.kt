@@ -6,6 +6,12 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 /**
+ * What the album tells about a plate code: the districts in which it is issued with their inhabitants and
+ * area in km², and how many vehicles carry it, if that is known. [estimated] marks a rounded estimate.
+ */
+data class CodeFacts(val area: String, val inhabitants: Int, val squareKilometres: Int, val vehicles: Int?, val estimated: Boolean)
+
+/**
  * Loads the license plate catalog from the bundled CSV file (assets/kennzeichen.csv).
  * The CSV is semicolon separated with a header row.
  */
@@ -53,6 +59,10 @@ class DataLoader(private val context: Context) {
     fun loadPunkte(): Map<String, Int> =
         context.assets.open("punkte.csv").bufferedReader().useLines { parsePunkte(it) }
 
+    /** Facts per plate code from assets/statistik.csv; the special codes have none. */
+    fun loadStatistik(): Map<String, CodeFacts> =
+        context.assets.open("statistik.csv").bufferedReader().useLines { parseStatistik(it) }
+
     private fun cell(row: List<String>, headerIndex: Map<String, Int>, header: String): String? {
         val index = headerIndex[header] ?: return null
         return row.getOrNull(index)?.trim()
@@ -65,6 +75,12 @@ class DataLoader(private val context: Context) {
             lines.drop(1).filter { it.isNotBlank() }.associate { line ->
                 val (kuerzel, punkte) = line.split(';')
                 kuerzel.trim() to punkte.trim().toInt()
+            }
+
+        fun parseStatistik(lines: Sequence<String>): Map<String, CodeFacts> =
+            lines.drop(1).filter { it.isNotBlank() }.associate { line ->
+                val row = line.split(';')
+                row[0] to CodeFacts(row[1], row[2].toInt(), row[3].toInt(), row[4].toIntOrNull(), row[5] == "1")
             }
     }
 }

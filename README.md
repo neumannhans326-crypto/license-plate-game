@@ -20,8 +20,11 @@ Android app for kids to collect license plates during car trips.
 - Every screen is made of German road signs; day and night mode, switched by tapping the sun or the moon
 - Standings: a motorway sign with all players ranked by points
 - Plate entry with the device's native system keyboard
-- After capture: city on a town sign, points and Wikipedia button; confetti for plates worth 15 points or more
+- After capture: city on a town sign, a map with the place of origin, points and Wikipedia button; confetti for plates worth 15 points or more
 - Sticker album: all 736 codes, one page per federal state, with who found which plate and when
+- Map of Germany in the album: progress per district or who found what in the colors of the players; pinch to
+  zoom, tap a district to see its plates; every federal state page has its own map
+- Facts per found plate: vehicles carrying the code, inhabitants and area
 - Offline-capable (data in Assets + Room database)
 
 ## Tech Stack
@@ -47,6 +50,8 @@ license-plate-app/
 │   │   │   ├── viewmodel/              # ViewModels
 │   │   ├── assets/kennzeichen.csv      # KBA Data
 │   │   ├── assets/punkte.csv           # Points per code
+│   │   ├── assets/karte.txt            # Map of the districts as triangles
+│   │   ├── assets/statistik.csv        # Facts per code
 ```
 
 ## Build
@@ -80,6 +85,16 @@ The points in `assets/punkte.csv` are calculated by `tools/punkte_build/build_pu
 
 Counts of current codes are estimates (district total minus re-introduced codes). Points for special
 codes and for MU, MUC and WBG are set by hand.
+
+The map in `assets/karte.txt` is made by `tools/karte_build/`, the facts in `assets/statistik.csv` by
+`tools/statistik_build/build_statistik.py`. Besides the two sources above they use:
+
+- Regions of the codes: © Bundesamt für Kartographie und Geodäsie 2026, KFZ250, Datenquellen: Kraftfahrt-Bundesamt,
+  Flensburg; [Datenlizenz by-2-0](https://www.govdata.de/dl-de/by-2-0); borders simplified, mountains invented
+- Inhabitants and area of the districts: © BKG 2026, VG250-EW,
+  [data sources](https://sg.geodatenzentrum.de/web_public/gdz/datenquellen/datenquellen_vg_nuts.pdf); same licence
+
+Vehicle numbers of current codes are rounded estimates and marked with "rund" in the app.
 
 ## Font
 

@@ -29,6 +29,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.kennzeichen.app.data.database.AppDatabase
 import com.kennzeichen.app.data.repository.DataLoader
+import com.kennzeichen.app.data.repository.GermanyMap
 import com.kennzeichen.app.ui.screen.AlbumScreen
 import com.kennzeichen.app.ui.screen.KennzeichenInputScreen
 import com.kennzeichen.app.ui.screen.MainViewModel
@@ -49,7 +50,7 @@ class MainActivity : ComponentActivity() {
         object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")
             override fun <T : ViewModel> create(modelClass: Class<T>): T =
-                MainViewModel(database, DataLoader(applicationContext).loadPunkte()) as T
+                DataLoader(applicationContext).let { MainViewModel(database, it.loadPunkte(), it.loadStatistik()) } as T
         }
     }
 
@@ -67,6 +68,8 @@ class MainActivity : ComponentActivity() {
             }
         }
         loadInitialData()
+        // ready before the first find
+        lifecycleScope.launch { GermanyMap.load(applicationContext) }
     }
 
     /**

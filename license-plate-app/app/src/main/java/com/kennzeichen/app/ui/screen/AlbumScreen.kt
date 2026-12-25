@@ -64,23 +64,37 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
+import com.kennzeichen.app.data.repository.CodeFacts
+import com.kennzeichen.app.data.repository.GermanyMap
 import com.kennzeichen.app.ui.component.LicensePlate
 import com.kennzeichen.app.ui.component.PlateFrame
 import com.kennzeichen.app.ui.component.Sign
 import com.kennzeichen.app.ui.component.fitPlateHeight
 import com.kennzeichen.app.ui.component.paper
 import com.kennzeichen.app.ui.component.plateTextStyle
+import com.kennzeichen.app.ui.component.rememberGermanyMap
 import com.kennzeichen.app.ui.formatFoundAt
 import com.kennzeichen.app.ui.theme.LocalDayNight
 import com.kennzeichen.app.ui.theme.LocalSignTones
 import com.kennzeichen.app.ui.theme.Outdoors
 import com.kennzeichen.app.ui.theme.StatusBarIcons
 import java.text.Collator
+import java.text.NumberFormat
 import java.util.Locale
 import kotlinx.coroutines.launch
 
-/** One page of the album. */
-private class AlbumPage(val key: String, val title: String, val entries: List<AlbumEntry>) {
+/** Pager index of the map; the pages with plates begin at [FIRST_PAGE]. */
+private const val MAP_PAGE = 1
+private const val FIRST_PAGE = 2
+private const val MAP_TITLE = "Deutschlandkarte"
+
+private const val SOURCES = "Karte, Einwohner und Fläche: © Bundesamt für Kartographie und Geodäsie 2026, " +
+    "Datenquellen: Kraftfahrt-Bundesamt, Flensburg, und Statistisches Bundesamt; Grenzen vereinfacht, Berge frei erfunden. " +
+    "Fahrzeuge: Kraftfahrt-Bundesamt (FZ 1, 1.1.2026) und Hochschule Heilbronn, eigene Berechnung. " +
+    "Datenlizenz Deutschland, Namensnennung, Version 2.0 (govdata.de/dl-de/by-2-0)."
+
+/** One page of the album with plates. */
+private class AlbumPage(val key: String, val title: String, val entries: List<AlbumEntry>, val bundesland: String? = null) {
     val found = entries.count { it.fund != null }
 }
 
@@ -89,7 +103,7 @@ private class AlbumPage(val key: String, val title: String, val entries: List<Al
 fun AlbumScreen(entries: List<AlbumEntry>, onBack: () -> Unit, onWikipedia: (String) -> Unit) {
     var selectedCode by rememberSaveable { mutableStateOf<String?>(null) }
 
-    // "Zuletzt gefunden" first, then one page per Bundesland; the table of contents comes before them
+    // "Zuletzt gefunden" first, then one page per Bundesland; the table of contents and the map come before them
     val pages = remember(entries) {
         val collator = Collator.getInstance(Locale.GERMANY)
         val recent = entries.filter { it.fund != null }.sortedByDescending { it.fund?.timestamp }
@@ -103,13 +117,18 @@ fun AlbumScreen(entries: List<AlbumEntry>, onBack: () -> Unit, onWikipedia: (Str
                 AlbumPage(
                     key = "land:$name",
                     title = if (name == "bundesweit") "Bundesweit" else name,
-                    entries = list.sortedWith { a, b -> collator.compare(a.kuerzel, b.kuerzel) }
+                    entries = list.sortedWith { a, b -> collator.compare(a.kuerzel, b.kuerzel) },
+                    bundesland = name.takeIf { it != "bundesweit" }
                 )
             }
         listOf(AlbumPage("recent", "Zuletzt gefunden", recent)) + regions
     }
-    val pageCount = pages.size + 1
+    // contents, map, then the pages with plates
+    val pageCount = pages.size + FIRST_PAGE
     val pager = rememberPagerState { pageCount }
+    val map = rememberGermanyMap()
+    val finds = remember(entries, map) { map?.let { MapFinds(entries, it) } }
+    var mapZoomed by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
 
     BackHandler {
@@ -140,17 +159,35 @@ fun AlbumScreen(entries: List<AlbumEntry>, onBack: () -> Unit, onWikipedia: (Str
             HorizontalPager(
                 state = pager,
                 modifier = Modifier.weight(1f).fillMaxWidth(),
-                key = { index -> if (index == 0) "toc" else pages.getOrNull(index - 1)?.key ?: index }
+                // one finger moves the enlarged map
+                userScrollEnabled = !(mapZoomed && pager.currentPage == MAP_PAGE),
+                key = { index ->
+                    when (index) {
+                        0 -> "toc"
+                        MAP_PAGE -> "map"
+                        else -> pages.getOrNull(index - FIRST_PAGE)?.key ?: index
+                    }
+                }
             ) { index ->
-                if (index == 0) {
-                    Contents(pages) { target -> scope.launch { pager.scrollToPage(target) } }
-                } else {
-                    val page = pages.getOrNull(index - 1)
-                    if (page != null) StickerPage(page) { selectedCode = it }
+                when (index) {
+                    0 -> Contents(
+                        pages,
+                        mapCount = if (map != null && finds != null) "${finds.regionsFound} von ${map.regions.size}" else ""
+                    ) { target -> scope.launch { pager.scrollToPage(target) } }
+                    MAP_PAGE -> if (map != null && finds != null) {
+                        MapPage(map, finds, onSelect = { selectedCode = it }, onZoomed = { mapZoomed = it })
+                    }
+                    else -> pages.getOrNull(index - FIRST_PAGE)?.let { page ->
+                        StickerPage(page, map, finds) { selectedCode = it }
+                    }
                 }
             }
             val current = pager.currentPage
-            fun title(index: Int) = if (index == 0) "Sammelalbum" else pages.getOrNull(index - 1)?.title.orEmpty()
+            fun title(index: Int) = when (index) {
+                0 -> "Sammelalbum"
+                MAP_PAGE -> MAP_TITLE
+                else -> pages.getOrNull(index - FIRST_PAGE)?.title.orEmpty()
+            }
             Row(Modifier.fillMaxWidth().height(48.dp).padding(horizontal = 16.dp)) {
                 PageLink(
                     text = if (current > 0) "‹ " + title(current - 1) else "",
@@ -192,50 +229,65 @@ private fun PageLink(text: String, align: Alignment, enabled: Boolean, modifier:
 
 /** Table of contents. [onOpen] gets the pager index of the chosen page. */
 @Composable
-private fun Contents(pages: List<AlbumPage>, onOpen: (Int) -> Unit) {
-    val ink = MaterialTheme.colorScheme.onBackground
+private fun Contents(pages: List<AlbumPage>, mapCount: String, onOpen: (Int) -> Unit) {
     LazyColumn(
         Modifier.fillMaxSize(),
         contentPadding = PaddingValues(start = 20.dp, end = 20.dp, bottom = 16.dp)
     ) {
         item(key = "header") { PageHeader("Sammelalbum", "") }
+        item(key = "map") { ContentsLine(MAP_TITLE, mapCount) { onOpen(MAP_PAGE) } }
         itemsIndexed(pages, key = { _, page -> page.key }) { index, page ->
             val count = if (index == 0) "${page.found}" else "${page.found} von ${page.entries.size}"
-            Row(
-                Modifier
-                    .fillMaxWidth()
-                    .clickable(role = Role.Button) { onOpen(index + 1) }
-                    .heightIn(min = 48.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                // the count is measured first, so a long name wraps and never squeezes it
-                Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
-                    Text(page.title.breakable(), style = MaterialTheme.typography.titleMedium, color = ink)
-                    val dots = if (LocalDayNight.current.night) {
-                        MaterialTheme.colorScheme.secondary.copy(alpha = 0.7f)
-                    } else {
-                        MaterialTheme.colorScheme.outline
-                    }
-                    Canvas(Modifier.weight(1f).height(2.dp).padding(horizontal = 6.dp)) {
-                        drawLine(
-                            dots,
-                            Offset(0f, size.height / 2),
-                            Offset(size.width, size.height / 2),
-                            2.dp.toPx(),
-                            pathEffect = PathEffect.dashPathEffect(floatArrayOf(2.dp.toPx(), 4.dp.toPx()))
-                        )
-                    }
-                }
-                Text(count, style = MaterialTheme.typography.titleMedium, color = ink, maxLines = 1)
+            ContentsLine(page.title, count) { onOpen(index + FIRST_PAGE) }
+        }
+        // the licences of the data ask for this
+        item(key = "sources") {
+            Text(
+                SOURCES,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(top = 16.dp)
+            )
+        }
+    }
+}
+
+@Composable
+private fun ContentsLine(title: String, count: String, onClick: () -> Unit) {
+    val ink = MaterialTheme.colorScheme.onBackground
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .clickable(role = Role.Button, onClick = onClick)
+            .heightIn(min = 48.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        // the count is measured first, so a long name wraps and never squeezes it
+        Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
+            Text(title.breakable(), style = MaterialTheme.typography.titleMedium, color = ink)
+            val dots = if (LocalDayNight.current.night) {
+                MaterialTheme.colorScheme.secondary.copy(alpha = 0.7f)
+            } else {
+                MaterialTheme.colorScheme.outline
+            }
+            Canvas(Modifier.weight(1f).height(2.dp).padding(horizontal = 6.dp)) {
+                drawLine(
+                    dots,
+                    Offset(0f, size.height / 2),
+                    Offset(size.width, size.height / 2),
+                    2.dp.toPx(),
+                    pathEffect = PathEffect.dashPathEffect(floatArrayOf(2.dp.toPx(), 4.dp.toPx()))
+                )
             }
         }
+        Text(count, style = MaterialTheme.typography.titleMedium, color = ink, maxLines = 1)
     }
 }
 
 /** Headline with a count on the same baseline, or below if both do not fit, and a thick line. */
 @OptIn(ExperimentalTextApi::class)
 @Composable
-private fun PageHeader(title: String, count: String) {
+internal fun PageHeader(title: String, count: String) {
     val ink = MaterialTheme.colorScheme.onBackground
     val titleStyle = MaterialTheme.typography.headlineLarge
     val countStyle = MaterialTheme.typography.titleLarge
@@ -264,7 +316,7 @@ private fun PageHeader(title: String, count: String) {
 }
 
 @Composable
-private fun StickerPage(page: AlbumPage, onSelect: (String) -> Unit) {
+private fun StickerPage(page: AlbumPage, map: GermanyMap?, finds: MapFinds?, onSelect: (String) -> Unit) {
     val recent = page.key == "recent"
     LazyVerticalGrid(
         columns = GridCells.Adaptive(104.dp),
@@ -275,6 +327,11 @@ private fun StickerPage(page: AlbumPage, onSelect: (String) -> Unit) {
     ) {
         item(key = "header", span = { GridItemSpan(maxLineSpan) }, contentType = "header") {
             PageHeader(page.title, if (recent) "" else "${page.found} von ${page.entries.size}")
+        }
+        if (map != null && finds != null && page.bundesland != null) {
+            item(key = "map", span = { GridItemSpan(maxLineSpan) }, contentType = "map") {
+                StateMap(map, finds, page.bundesland)
+            }
         }
         if (page.entries.isEmpty()) {
             item(key = "empty", span = { GridItemSpan(maxLineSpan) }, contentType = "empty") {
@@ -415,6 +472,7 @@ private fun PlateDialog(entry: AlbumEntry, onDismiss: () -> Unit, onWikipedia: (
                         DialogText(region)
                         DialogText(points)
                         DialogText("${fund.playerName}, ${formatFoundAt(fund.timestamp)}")
+                        entry.facts?.let { Facts(entry.kuerzel, it, ink) }
                     } else {
                         FittingText(entry.kuerzel, MaterialTheme.typography.displaySmall, textAlign = TextAlign.Center)
                         FittingText("Noch nicht gefunden", MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
@@ -431,6 +489,30 @@ private fun PlateDialog(entry: AlbumEntry, onDismiss: () -> Unit, onWikipedia: (
                 }
             }
         }
+    }
+}
+
+/** How many vehicles carry the code, and size and inhabitants of the districts it belongs to. */
+@Composable
+private fun Facts(code: String, facts: CodeFacts, ink: Color) {
+    val format = remember { NumberFormat.getIntegerInstance(Locale.GERMANY) }
+    Box(Modifier.fillMaxWidth().padding(vertical = 2.dp).height(2.dp).background(ink))
+    if (facts.vehicles != null) {
+        val about = if (facts.estimated) "rund " else ""
+        Fact(about + format.format(facts.vehicles), "Fahrzeuge mit $code", Modifier.fillMaxWidth())
+    }
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Fact(format.format(facts.inhabitants), "Einwohner", Modifier.weight(1f))
+        Fact(format.format(facts.squareKilometres) + " km²", "Fläche", Modifier.weight(1f))
+    }
+    Text(facts.area.breakable(), style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
+}
+
+@Composable
+private fun Fact(value: String, name: String, modifier: Modifier) {
+    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
+        FittingText(value, MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
+        Text(name, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
     }
 }
 
