@@ -15,7 +15,6 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Canvas
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.semantics.Role
@@ -32,7 +31,7 @@ private val pictures = LruCache<PictureKey, ImageBitmap>(3)
 
 /**
  * Draws a detailed picture once into a bitmap and then only copies that bitmap. The thousands of
- * grass blades and grains cost nothing while scrolling, typing or changing screens.
+ * triangles and grains cost nothing while scrolling, typing or changing screens.
  */
 private fun Modifier.picture(name: String, night: Boolean, draw: DrawScope.(night: Boolean, random: Random) -> Unit) =
     drawWithCache {
@@ -51,7 +50,7 @@ private fun Modifier.picture(name: String, night: Boolean, draw: DrawScope.(nigh
 /** Colors of the sky by day, from top to horizon. */
 internal val DaySky = listOf(Color(0xFF6FA3C8), Color(0xFFA9C8DA), Color(0xFFDDE6E6))
 
-/** Sky, mountains, a forest edge, a field and the grass verge the signs stand in. */
+/** Sky, mountains, a forest edge, a field and the meadow the signs stand in. */
 @Composable
 fun Modifier.landscape(): Modifier = picture("landscape", LocalDayNight.current.night) { night, random ->
     val w = size.width
@@ -71,87 +70,20 @@ fun Modifier.landscape(): Modifier = picture("landscape", LocalDayNight.current.
     }
 
     mountains(horizon, night)
-    val field = if (night) listOf(Color(0xFF1A2119), Color(0xFF141B12)) else listOf(Color(0xFFC2B26A), Color(0xFFA69C52))
-    drawRect(Brush.verticalGradient(field, startY = horizon, endY = h * 0.85f), Offset(0f, horizon))
+    field(horizon, night)
     trees(horizon, night)
-    // stubble, denser towards the horizon
-    repeat(1500) {
-        val t = random.nextFloat()
-        val y = horizon + (h * 0.845f - horizon) * t * t
-        val length = (1f + 5f * t * t).dp.toPx()
-        val x = random.nextFloat() * w
-        val shade = if (random.nextBoolean()) Color.Black else Color(0xFFFFF0B0)
-        drawLine(shade.copy(alpha = if (night) 0.06f else 0.13f), Offset(x, y), Offset(x + length * 0.3f, y - length), 0.9.dp.toPx())
-    }
-    grass(h * 0.835f, night, random)
+    meadow(h * 0.835f, night)
 }
 
 /**
  * Mixes two opaque colors. The lerp of Compose converts to another color space each time, which is
- * noticeable for the thousands of blades and triangles of the landscape.
+ * noticeable for the thousands of triangles of the landscape.
  */
 internal fun mix(from: Color, to: Color, amount: Float) = Color(
     red = from.red + (to.red - from.red) * amount,
     green = from.green + (to.green - from.green) * amount,
     blue = from.blue + (to.blue - from.blue) * amount
 )
-
-/** Shades of one meadow: shadow between the blades, usual greens and a few dry stalks. */
-internal class GrassColors(night: Boolean) {
-    val shadow = if (night) Color(0xFF070B07) else Color(0xFF26351A)
-    private val greens = (if (night) listOf(0xFF1A2616, 0xFF22301B, 0xFF1D2A20, 0xFF2A3822)
-    else listOf(0xFF5B7A33, 0xFF6E8C3C, 0xFF4E6E34, 0xFF86A04A)).map { Color(it) }
-    private val dry = if (night) Color(0xFF38392A) else Color(0xFFB9AE6C)
-    val average = greens[0]
-
-    fun pick(random: Random) = if (random.nextFloat() < 0.06f) dry else greens.random(random)
-}
-
-/** One bent blade that gets thinner towards its tip. */
-internal fun DrawScope.blade(foot: Offset, length: Float, lean: Float, width: Float, color: Color) {
-    val tip = Offset(foot.x + lean, foot.y - length)
-    val bendX = foot.x + lean * 0.15f
-    val bendY = foot.y - length * 0.62f
-    drawPath(
-        Path().apply {
-            moveTo(foot.x - width / 2, foot.y)
-            quadraticBezierTo(bendX - width * 0.45f, bendY, tip.x, tip.y)
-            quadraticBezierTo(bendX + width * 0.45f, bendY, foot.x + width / 2, foot.y)
-            close()
-        },
-        color
-    )
-}
-
-private fun DrawScope.grass(top: Float, night: Boolean, random: Random) {
-    val colors = GrassColors(night)
-    val depth = size.height - top
-    drawRect(Brush.verticalGradient(listOf(mix(colors.average, colors.shadow, 0.15f), colors.shadow), top, size.height), Offset(0f, top))
-    // tufts from back to front, without visible rows; each one stands in its own shadow
-    val tufts = 1500
-    repeat(tufts) { i ->
-        val t = i / tufts.toFloat()
-        val near = t * t
-        val y = top + depth * (0.35f * t + 0.8f * near) + (random.nextFloat() - 0.5f) * depth * 0.03f
-        val x = (random.nextFloat() * 1.08f - 0.04f) * size.width
-        val length = (4.5f + 38f * near).dp.toPx() * (0.65f + random.nextFloat() * 0.6f)
-        val width = (0.9f + 2.9f * near).dp.toPx()
-        val spread = length * 0.55f
-        drawOval(colors.shadow.copy(alpha = 0.16f + 0.16f * t), Offset(x - spread, y - spread * 0.45f), Size(spread * 2f, spread * 0.7f))
-        val tone = mix(colors.average, colors.pick(random), 0.45f + 0.55f * t)
-        val blades = 4 + random.nextInt(3)
-        repeat(blades) { k ->
-            val side = k / (blades - 1f) * 2f - 1f
-            val l = length * (0.65f + random.nextFloat() * 0.45f)
-            blade(
-                Offset(x + side * width * 1.7f, y + random.nextFloat() * width), l,
-                l * (side * 0.42f + (random.nextFloat() - 0.35f) * 0.3f),
-                width * (0.65f + random.nextFloat() * 0.6f),
-                mix(tone, if (random.nextBoolean()) colors.shadow else Color.White, random.nextFloat() * 0.18f)
-            )
-        }
-    }
-}
 
 /** Page of a sticker album. */
 @Composable

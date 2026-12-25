@@ -38,7 +38,6 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipRect
-import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.layout.Layout
@@ -259,33 +258,11 @@ private fun Modifier.posts(night: Boolean, signs: () -> List<Hanging>) = drawWit
     val foot = Size(96.dp.toPx(), 58.dp.toPx())
     val grass = ImageBitmap(foot.width.toInt(), foot.height.toInt())
     CanvasDrawScope().draw(this, layoutDirection, Canvas(grass), foot) {
-        val colors = GrassColors(night)
-        val ground = foot.height * 0.8f
-        // trodden earth and the shadow of the post, away from the sun
-        val center = Offset(foot.width * 0.45f, ground)
-        val radius = foot.width * 0.44f
-        scale(1f, 0.24f, center) {
-            drawCircle(
-                Brush.radialGradient(listOf(colors.shadow.copy(alpha = 0.85f), colors.shadow.copy(alpha = 0.4f), Color.Transparent), center, radius),
-                radius, center
-            )
-        }
+        // away from the sun
+        postEarth(Offset(foot.width * 0.45f, foot.height * 0.8f), foot.width * 0.44f, night)
     }
     val tufts = ImageBitmap(foot.width.toInt(), foot.height.toInt())
-    CanvasDrawScope().draw(this, layoutDirection, Canvas(tufts), foot) {
-        val colors = GrassColors(night)
-        val ground = foot.height * 0.84f
-        repeat(64) { i ->
-            val t = i / 64f
-            val side = random.nextFloat() * 2f - 1f
-            val length = (13f + 17f * random.nextFloat() * (1.1f - side * side)).dp.toPx()
-            blade(
-                Offset(foot.width / 2 + side * foot.width * 0.3f, ground + t * foot.height * 0.15f * (1f - side * side) - side * side * foot.height * 0.05f), length,
-                length * (side * 0.3f + (random.nextFloat() - 0.4f) * 0.4f), (1.5f + random.nextFloat() * 1.6f).dp.toPx(),
-                lerp(colors.shadow, colors.pick(random), 0.6f + 0.4f * t)
-            )
-        }
-    }
+    CanvasDrawScope().draw(this, layoutDirection, Canvas(tufts), foot) { postTufts(night) }
 
     onDrawBehind {
         xs.forEachIndexed { i, x ->
