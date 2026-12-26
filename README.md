@@ -34,7 +34,8 @@ Android app for kids to collect license plates during car trips.
 - Kotlin + Jetpack Compose (Material3)
 - Room Database (offline-first)
 - CameraX and ML Kit text recognition with the bundled Latin model for scanning; camera permission is asked
-  only when scanning. ML Kit itself may send usage statistics to Google (no images)
+  only when scanning. The usage statistics of ML Kit are switched off in the manifest and the app has no
+  internet permission; check both again after updating ML Kit
 - CSV data in Assets folder (736 codes: 717 official German district codes and 19 special codes)
 - Min SDK 24, Target SDK 34
 
