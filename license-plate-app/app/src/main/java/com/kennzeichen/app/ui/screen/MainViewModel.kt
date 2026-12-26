@@ -24,7 +24,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.util.Locale
 
-enum class Screen { STANDINGS, ADD_PLAYERS, INPUT, ALBUM }
+enum class Screen { STANDINGS, ADD_PLAYERS, INPUT, ALBUM, SCAN }
 
 sealed interface ScanResult {
     data class Success(val kennzeichen: KennzeichenEntity, val punkte: Int) : ScanResult
@@ -91,6 +91,10 @@ class MainViewModel(
     var scanResult by mutableStateOf<ScanResult?>(null)
         private set
 
+    /** The plate was just filled by the camera: the keyboard stays closed so that it can be checked. */
+    var filledByCamera by mutableStateOf(false)
+        private set
+
     private var submitting = false
 
     fun addPlayers(names: List<String>) {
@@ -107,6 +111,21 @@ class MainViewModel(
     fun startInput(playerId: Long) {
         selectedPlayerId = playerId
         inputText = ""
+        filledByCamera = false
+        screen = Screen.INPUT
+    }
+
+    fun openScanner() {
+        filledByCamera = false
+        screen = Screen.SCAN
+    }
+
+    /** Only fills the plate; the player checks it and submits it. */
+    fun onPlateScanned(code: String) {
+        // a frame can still arrive while the scanner fades out after going back
+        if (screen != Screen.SCAN) return
+        inputText = code
+        filledByCamera = true
         screen = Screen.INPUT
     }
 
@@ -142,6 +161,7 @@ class MainViewModel(
     fun dismissScanResult(next: Screen) {
         scanResult = null
         inputText = ""
+        filledByCamera = false
         screen = next
     }
 

@@ -3,6 +3,7 @@ package com.kennzeichen.app
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Bundle
 import android.widget.Toast
@@ -21,6 +22,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.ViewModel
@@ -33,6 +35,7 @@ import com.kennzeichen.app.data.repository.GermanyMap
 import com.kennzeichen.app.ui.screen.AlbumScreen
 import com.kennzeichen.app.ui.screen.KennzeichenInputScreen
 import com.kennzeichen.app.ui.screen.MainViewModel
+import com.kennzeichen.app.ui.screen.PlateScanScreen
 import com.kennzeichen.app.ui.screen.PlayerSelectionScreen
 import com.kennzeichen.app.ui.screen.PlayerSetupScreen
 import com.kennzeichen.app.ui.screen.ScanResult
@@ -103,6 +106,7 @@ fun KennzeichenAppScreen(viewModel: MainViewModel) {
     val setupViewModel: PlayerSetupViewModel = viewModel()
     val standings = viewModel.standings.collectAsState().value ?: return
     val album by viewModel.album.collectAsState()
+    val hasCamera = remember { context.packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY) }
 
     val screen = if (standings.isEmpty()) Screen.ADD_PLAYERS else viewModel.screen
     AnimatedContent(
@@ -136,7 +140,14 @@ fun KennzeichenAppScreen(viewModel: MainViewModel) {
                 inputText = viewModel.inputText,
                 onTextChange = { viewModel.inputText = it },
                 onSubmit = { viewModel.onKennzeichenInput(viewModel.inputText) },
-                onBack = { viewModel.screen = Screen.STANDINGS }
+                onBack = { viewModel.screen = Screen.STANDINGS },
+                onScan = if (hasCamera) viewModel::openScanner else null,
+                openKeyboard = !viewModel.filledByCamera
+            )
+            page.screen == Screen.SCAN && player != null -> PlateScanScreen(
+                codes = remember(album) { album.mapTo(HashSet()) { it.kuerzel } },
+                onScanned = viewModel::onPlateScanned,
+                onBack = { viewModel.screen = Screen.INPUT }
             )
             else -> PlayerSelectionScreen(
                 standings = standings,

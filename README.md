@@ -20,6 +20,8 @@ Android app for kids to collect license plates during car trips.
 - Every screen is made of German road signs; day and night mode, switched by tapping the sun or the moon
 - Standings: a motorway sign with all players ranked by points
 - Plate entry with the device's native system keyboard
+- Or scan the plate with the camera: the code is read on the device (offline, no image is saved or sent) and only
+  filled in, the player checks it and submits it. If it is not certain, nothing is filled in; typing always works.
 - After capture: city on a town sign, a map with the place of origin, points and Wikipedia button; confetti for plates worth 15 points or more
 - Sticker album: all 736 codes, one page per federal state, with who found which plate and when
 - Map of Germany in the album: progress per district or who found what in the colors of the players; pinch to
@@ -31,6 +33,8 @@ Android app for kids to collect license plates during car trips.
 
 - Kotlin + Jetpack Compose (Material3)
 - Room Database (offline-first)
+- CameraX and ML Kit text recognition with the bundled Latin model for scanning; camera permission is asked
+  only when scanning. ML Kit itself may send usage statistics to Google (no images)
 - CSV data in Assets folder (736 codes: 717 official German district codes and 19 special codes)
 - Min SDK 24, Target SDK 34
 

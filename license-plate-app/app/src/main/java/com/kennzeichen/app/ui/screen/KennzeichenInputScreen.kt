@@ -71,13 +71,15 @@ fun KennzeichenInputScreen(
     inputText: String,
     onTextChange: (String) -> Unit,
     onSubmit: () -> Unit,
-    onBack: () -> Unit
+    onBack: () -> Unit,
+    onScan: (() -> Unit)?,
+    openKeyboard: Boolean
 ) {
     val focusManager = LocalFocusManager.current
     val keyboard = LocalSoftwareKeyboardController.current
     // focus the field right away so the system keyboard opens without a tap
     val focusRequester = remember { FocusRequester() }
-    LaunchedEffect(Unit) { focusRequester.requestFocus() }
+    LaunchedEffect(Unit) { if (openKeyboard) focusRequester.requestFocus() }
 
     val submit = {
         if (inputText.isNotBlank()) {
@@ -202,7 +204,48 @@ fun KennzeichenInputScreen(
                     textAlign = TextAlign.Center,
                     modifier = Modifier.padding(horizontal = 36.dp)
                 )
-                ArrowSign("Eintragen", { submit() }, enabled = inputText.isNotBlank())
+                EntrySigns(
+                    canSubmit = inputText.isNotBlank(),
+                    onSubmit = submit,
+                    onScan = onScan?.let { scan ->
+                        {
+                            focusManager.clearFocus()
+                            keyboard?.hide()
+                            scan()
+                        }
+                    }
+                )
+            }
+        }
+    }
+}
+
+/**
+ * "Eintragen" and, with a camera, the secondary "Scannen". Side by side, so that the keyboard does not hide
+ * the one below; on narrow screens "Scannen" goes underneath. "Eintragen" keeps its height either way.
+ */
+@Composable
+private fun EntrySigns(canSubmit: Boolean, onSubmit: () -> Unit, onScan: (() -> Unit)?) {
+    val tones = LocalSignTones.current
+    val submit: @Composable (Modifier) -> Unit = { modifier ->
+        ArrowSign("Eintragen", onSubmit, modifier, enabled = canSubmit)
+    }
+    val scan: @Composable (() -> Unit, Modifier) -> Unit = { onClick, modifier ->
+        ArrowSign("Scannen", onClick, modifier, color = tones.white, contentColor = tones.onWhite)
+    }
+    BoxWithConstraints(Modifier.widthIn(max = 460.dp).fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+        when {
+            onScan == null -> submit(Modifier)
+            maxWidth >= 320.dp * LocalDensity.current.fontScale -> Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                submit(Modifier.weight(1f))
+                scan(onScan, Modifier.weight(1f))
+            }
+            else -> Column(
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                submit(Modifier)
+                scan(onScan, Modifier)
             }
         }
     }
