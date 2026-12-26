@@ -122,7 +122,8 @@ fun KennzeichenAppScreen(viewModel: MainViewModel) {
                 result = page.result,
                 onContinue = { viewModel.dismissScanResult(Screen.INPUT) },
                 onStandings = { viewModel.dismissScanResult(Screen.STANDINGS) },
-                onWikipedia = { openWikipedia(context, it) }
+                onWikipedia = { openWikipedia(context, it) },
+                onUndo = viewModel::undo
             )
             page.screen == Screen.ADD_PLAYERS -> PlayerSetupScreen(
                 viewModel = setupViewModel,

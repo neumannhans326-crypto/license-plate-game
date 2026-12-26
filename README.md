@@ -23,6 +23,7 @@ Android app for kids to collect license plates during car trips.
 - Or scan the plate with the camera: the code is read on the device (offline, no image is saved or sent) and only
   filled in, the player checks it and submits it. If it is not certain, nothing is filled in; typing always works.
 - After capture: city on a town sign, a map with the place of origin, points and Wikipedia button; confetti for plates worth 15 points or more
+- "Rückgängig" on the result of a new find takes it back with its points, so that a wrong code can be corrected
 - Sticker album: all 736 codes, one page per federal state, with who found which plate and when
 - Map of Germany in the album: progress per district or who found what in the colors of the players; pinch to
   zoom, tap a district to see its plates; every federal state page has its own map

@@ -28,7 +28,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
@@ -41,8 +44,10 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.kennzeichen.app.ui.PlayerStanding
@@ -80,6 +85,9 @@ fun KennzeichenInputScreen(
     // focus the field right away so the system keyboard opens without a tap
     val focusRequester = remember { FocusRequester() }
     LaunchedEffect(Unit) { if (openKeyboard) focusRequester.requestFocus() }
+    // the cursor starts behind a code that is already on the plate, so that it can be corrected right away
+    var typed by remember { mutableStateOf(TextFieldValue(inputText, TextRange(inputText.length))) }
+    val fieldValue = if (typed.text == inputText) typed else TextFieldValue(inputText, TextRange(inputText.length))
 
     val submit = {
         if (inputText.isNotBlank()) {
@@ -157,8 +165,12 @@ fun KennzeichenInputScreen(
                             textAlign = TextAlign.Center
                         )
                         BasicTextField(
-                            value = inputText,
-                            onValueChange = { onTextChange(filterPlateInput(it)) },
+                            value = fieldValue,
+                            onValueChange = {
+                                val text = filterPlateInput(it.text)
+                                typed = it.copy(text = text)
+                                onTextChange(text)
+                            },
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .focusRequester(focusRequester),

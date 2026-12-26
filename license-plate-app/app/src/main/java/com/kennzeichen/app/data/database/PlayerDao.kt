@@ -43,6 +43,9 @@ interface PlayerDao {
     @Query("UPDATE players SET punktzahl = punktzahl + :punkte WHERE id = :id")
     suspend fun addPoints(id: Long, punkte: Int)
 
+    @Query("UPDATE players SET punktzahl = MAX(punktzahl - :punkte, 0) WHERE id = :id")
+    suspend fun subtractPoints(id: Long, punkte: Int)
+
     @Query("UPDATE players SET punktzahl = :punkte WHERE id = :id")
     suspend fun setPoints(id: Long, punkte: Int)
 }

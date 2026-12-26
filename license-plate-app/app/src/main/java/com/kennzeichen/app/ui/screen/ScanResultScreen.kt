@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -31,6 +32,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.ExperimentalTextApi
 import androidx.compose.ui.text.TextStyle
@@ -56,7 +59,8 @@ fun ScanResultScreen(
     result: ScanResult,
     onContinue: () -> Unit,
     onStandings: () -> Unit,
-    onWikipedia: (String) -> Unit
+    onWikipedia: (String) -> Unit,
+    onUndo: (ScanResult.Success) -> Unit
 ) {
     BackHandler(onBack = onContinue)
 
@@ -85,6 +89,7 @@ fun ScanResultScreen(
                             color = LocalSignTones.current.blue,
                             contentColor = LocalSignTones.current.onBlue
                         )
+                        UndoSign(result.kennzeichen.kuerzel) { onUndo(result) }
                     }
                     is ScanResult.AlreadyScanned -> {
                         AlreadyScannedContent(result, fresh)
@@ -103,6 +108,21 @@ fun ScanResultScreen(
             if (confetti > 0) {
                 key(result) { Confetti(confetti, Modifier.fillMaxSize()) }
             }
+        }
+    }
+}
+
+/** Small and last on the page, for a code that was typed or scanned wrongly. */
+@Composable
+private fun UndoSign(code: String, onClick: () -> Unit) {
+    Sign(
+        LocalSignTones.current.white,
+        LocalSignTones.current.onWhite,
+        Modifier.semantics { contentDescription = "Rückgängig, $code wieder entfernen" },
+        onClick = onClick
+    ) {
+        Box(Modifier.heightIn(min = 48.dp).padding(horizontal = 22.dp, vertical = 10.dp), contentAlignment = Alignment.Center) {
+            Text("Rückgängig", style = MaterialTheme.typography.titleMedium)
         }
     }
 }

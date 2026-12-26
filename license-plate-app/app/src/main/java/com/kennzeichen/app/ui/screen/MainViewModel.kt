@@ -1,5 +1,6 @@
 package com.kennzeichen.app.ui.screen
 
+import android.os.SystemClock
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -27,7 +28,12 @@ import java.util.Locale
 enum class Screen { STANDINGS, ADD_PLAYERS, INPUT, ALBUM, SCAN }
 
 sealed interface ScanResult {
-    data class Success(val kennzeichen: KennzeichenEntity, val punkte: Int) : ScanResult
+    data class Success(
+        val kennzeichen: KennzeichenEntity,
+        val punkte: Int,
+        val scanId: Long,
+        val playerId: Long
+    ) : ScanResult
     data class AlreadyScanned(val kennzeichen: String, val playerName: String, val foundAt: String) : ScanResult
     data class NotFound(val kennzeichen: String) : ScanResult
 }
@@ -96,6 +102,8 @@ class MainViewModel(
         private set
 
     private var submitting = false
+    private var undoing = false
+    private var undoneAt = 0L
 
     fun addPlayers(names: List<String>) {
         viewModelScope.launch {
@@ -134,6 +142,8 @@ class MainViewModel(
         val playerId = selectedPlayerId ?: return
         // a double tap must not count the same plate twice
         if (cleaned.isEmpty() || submitting) return
+        // the second tap of a double tap on "Rückgängig" can land on "Eintragen" and count the plate again
+        if (SystemClock.elapsedRealtime() - undoneAt < UNDO_TAP_GUARD_MS) return
         submitting = true
         viewModelScope.launch {
             try {
@@ -152,10 +162,33 @@ class MainViewModel(
         }
         val entry = database.kennzeichenDao().getByKuerzelSync(code) ?: return ScanResult.NotFound(code)
         val punkte = kennzeichenRepository.calculatePunkte(entry)
-        scannedRepository.addScanned(code, playerId, punkte)
+        val scanId = scannedRepository.addScanned(code, playerId, punkte)
         kennzeichenRepository.markAsFound(code, System.currentTimeMillis(), null, null)
         playerRepository.addPoints(playerId, punkte)
-        return ScanResult.Success(entry, punkte)
+        return ScanResult.Success(entry, punkte, scanId, playerId)
+    }
+
+    /** Takes back a new find and returns to the input of the same player with the code to correct it. */
+    fun undo(result: ScanResult.Success) {
+        // the old page is still on screen while it fades out
+        if (undoing || scanResult != result) return
+        undoing = true
+        viewModelScope.launch {
+            try {
+                scannedRepository.undo(result.scanId, result.playerId)
+                // the player may have moved on in the meantime
+                if (scanResult == result) {
+                    undoneAt = SystemClock.elapsedRealtime()
+                    selectedPlayerId = result.playerId
+                    inputText = result.kennzeichen.kuerzel
+                    filledByCamera = false
+                    screen = Screen.INPUT
+                    scanResult = null
+                }
+            } finally {
+                undoing = false
+            }
+        }
     }
 
     fun dismissScanResult(next: Screen) {
@@ -167,5 +200,6 @@ class MainViewModel(
 
     private companion object {
         const val UNKNOWN_PLAYER = "Jemand"
+        const val UNDO_TAP_GUARD_MS = 500L
     }
 }

@@ -33,6 +33,12 @@ interface ScannedKennzeichenDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAll(entities: List<ScannedKennzeichenEntity>)
 
+    @Query("SELECT * FROM scanned_kennzeichen WHERE id = :id LIMIT 1")
+    suspend fun getByIdSync(id: Long): ScannedKennzeichenEntity?
+
+    @Query("DELETE FROM scanned_kennzeichen WHERE id = :id")
+    suspend fun deleteById(id: Long)
+
     @Query("DELETE FROM scanned_kennzeichen")
     suspend fun deleteAll()
 }
