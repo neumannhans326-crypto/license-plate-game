@@ -24,8 +24,11 @@ private val SpecialCodes = setOf(
 )
 
 // all gaps and sizes are relative to the height of the lettering
-/** Round letters that the seals are taken for. */
-private const val SealLetters = "SBGCQ"
+/** Letters that the seals are taken for. */
+private const val SealLetters = "SBGCQE"
+
+/** Letters that the blue EU strip with its D is taken for. */
+private const val StripLetters = "BES"
 
 private const val NUMBER_GAP = 0.2f
 private const val MIN_SEAL_GAP = 0.3f
@@ -33,6 +36,12 @@ private const val CLEAR_GAP = 0.35f
 private const val ROW_GAP = 2.5f
 private const val STRIP_GAP = 0.22f
 private const val LETTER_GAP = 0.15f
+/** How far above or below the guide frame a line may reach, in frame heights: a slanted plate has a tall box. */
+private const val FRAME_SLACK = 0.25f
+/** No letter is this wide: such a box reaches into the space next to the letter. */
+private const val SWOLLEN_WIDTH = 0.8f
+/** The seal gap behind such a box, which comes out too small. Within a code up to 0.23 was seen then. */
+private const val SWOLLEN_SEAL_GAP = 0.27f
 
 private class Glyph(val char: Char, val box: OcrBox, val element: Int, val exact: Boolean) {
     val isLetter get() = char in 'A'..'Z' || char in "ÄÖÜ"
@@ -60,7 +69,7 @@ fun parsePlate(elements: List<OcrElement>, codes: Set<String>, frame: OcrBox? = 
 
 private fun OcrBox.isIn(frame: OcrBox): Boolean {
     val x = frame.width * 0.03f
-    val y = frame.height * 0.08f
+    val y = frame.height * FRAME_SLACK
     return left >= frame.left - x && right <= frame.right + x && top >= frame.top - y && bottom <= frame.bottom + y
 }
 
@@ -119,6 +128,14 @@ private fun readRow(row: List<Glyph>, codes: Set<String>, lowerLine: Boolean): S
     }
     if (line.isEmpty()) return null
 
+    // a letter O behind a digit is a zero
+    line = line.toMutableList().also {
+        for (i in 1 until it.size) {
+            val glyph = it[i]
+            if (glyph.char == 'O' && it[i - 1].isDigit) it[i] = Glyph('0', glyph.box, glyph.element, glyph.exact)
+        }
+    }
+
     // the number at the end: digits, possibly followed by E (electric) or H (historic)
     var end = line.size
     if (end > 1 && line[end - 1].char in "EH" && line[end - 2].isDigit) end--
@@ -128,6 +145,11 @@ private fun readRow(row: List<Glyph>, codes: Set<String>, lowerLine: Boolean): S
     if (number.isEmpty() || number.size > 6 || number[0].char == '0') return null
 
     val head = line.subList(0, start)
+    // federal police: two digits, a gap or dash, three digits ("BP 12-345"). Others write "BP" too.
+    val digits = line.subList(start, end)
+    val twoGroups = number.size == 5 && digits.indexOf(number[2]).let { i ->
+        digits[i - 1].isMark || (number[2].box.left - number[1].box.right) / height >= NUMBER_GAP
+    }
     val n = head.size
     if (n == 0) return null
 
@@ -141,15 +163,24 @@ private fun readRow(row: List<Glyph>, codes: Set<String>, lowerLine: Boolean): S
         it.third >= CLEAR_GAP && it.third >= 2 * maxOf(0.1f, gaps.getOrNull(1)?.third ?: 0f)
     }
 
-    class Reading(val code: String, val clear: Boolean)
+    // "B (seals) E": the box of the B reaches into the seals, so that the gap behind it looks too small. Only
+    // for two letters, one before and one behind the seals; the D could be the one of the EU strip.
+    val swollen = n == 2 && head[0].isLetter && head[1].isLetter && head[0].char != 'D' && head[0].exact &&
+        head[0].box.width / height >= SWOLLEN_WIDTH && (gap(0, 1) ?: 0f) >= SWOLLEN_SEAL_GAP
+    val sealGap = if (swollen) SWOLLEN_SEAL_GAP else MIN_SEAL_GAP
+
+    // doubtful: counts against other readings, but is not enough on its own
+    class Reading(val code: String, val clear: Boolean, val doubtful: Boolean = false)
 
     val readings = mutableListOf<Reading>()
+    // codes that a shorter reading would have cut off
+    val longerCodes = mutableListOf<String>()
     for (a in 1..minOf(3, n)) {
         val read = head.subList(0, a)
         if (read.any { !it.isLetter }) break
         val code = catalogueCode(read.joinToString("") { it.char.toString() }, codes) ?: continue
         // federal and state plates: nothing but the number follows the code
-        if (code in SpecialCodes && !lowerLine && number.size >= 3 && wide == null &&
+        if (code in SpecialCodes && (code != "BP" || twoGroups) && !lowerLine && number.size >= 3 && wide == null &&
             head.subList(a, n).all { it.isMark || it.isDigit }
         ) {
             readings += Reading(code, false)
@@ -176,6 +207,7 @@ private fun readRow(row: List<Glyph>, codes: Set<String>, lowerLine: Boolean): S
                     continue
                 }
             }
+            var doubtful = false
             val letters = junk.indices.filter { junk[it].isLetter && junk[it].char != 'O' }
             if (letters.isNotEmpty()) {
                 // The two round seals can pass for a letter. It is one if no seal gap follows it, so that the
@@ -185,6 +217,9 @@ private fun readRow(row: List<Glyph>, codes: Set<String>, lowerLine: Boolean): S
                 val before = gap(i - 1, i) ?: continue
                 val after = gap(i, i + 1) ?: continue
                 if (after >= MIN_SEAL_GAP || (before >= MIN_SEAL_GAP && rest.size < 2)) continue
+                // "BS (seals) E": with room behind it, a letter that would make another code may well be part of it
+                doubtful = a == 1 && after > LETTER_GAP &&
+                    catalogueCode("${head[0].char}${head[i].char}", codes) != null
                 // only with the number set apart, as on a plate: a word of its own or clearly spaced
                 val letter = head[n - 1]
                 val digit = line[start]
@@ -194,16 +229,34 @@ private fun readRow(row: List<Glyph>, codes: Set<String>, lowerLine: Boolean): S
             if (wide != null && (a - 1 > wide.first || b < wide.second)) continue
             val space = gap(a - 1, b)
             // on a plate the seals always keep code and letters apart
-            if (space != null && space < MIN_SEAL_GAP) continue
+            if (space != null && space < sealGap) continue
+            // "HO" seen as "H" and junk: an O or seal letter close to the code that makes another code is part of it
+            if (b > a && (head[a].char == 'O' || head[a].char in SealLetters) && (gap(a - 1, a) ?: 1f) < LETTER_GAP) {
+                val longer = catalogueCode((0..a).joinToString("") { head[it].char.toString() }, codes)
+                if (longer != null) {
+                    longerCodes += longer
+                    continue
+                }
+            }
             val inner = ((0 until a - 1) + (b until n - 1)).maxOfOrNull { gap(it, it + 1) ?: 0f } ?: 0f
-            readings += Reading(code, space != null && space >= CLEAR_GAP && space >= 2 * maxOf(0.1f, inner))
+            readings += Reading(code, space != null && space >= CLEAR_GAP && space >= 2 * maxOf(0.1f, inner), doubtful)
         }
     }
     val clear = readings.filter { it.clear }
     val code = clear.ifEmpty { readings }.map { it.code }.distinct().singleOrNull()
+    if (code != null && readings.filter { it.code == code }.all { it.doubtful }) return null
+
+    if (code != null && longerCodes.any { !code.startsWith(it) }) return null
+
+    // the strip read as a letter in front of the code: "S LB XN" is not "SL"
+    if (code != null && code.length < 3 && n >= 5 && head[0].char in StripLetters && (2..3).any { length ->
+            (0 until length).all { (gap(it, it + 1) ?: 1f) < LETTER_GAP } &&
+                catalogueCode((1..length).joinToString("") { head[it].char.toString() }, codes) != null
+        }
+    ) return null
 
     // without a seal gap, letters that are a code as a whole ("ABI 2026") are not a shorter one
-    if (code != null && wide == null) {
+    if (code != null && wide == null && !swollen) {
         val whole = catalogueCode(head.filter { it.isLetter }.joinToString("") { it.char.toString() }, codes)
         if (whole != null && whole.length > code.length) return null
     }
