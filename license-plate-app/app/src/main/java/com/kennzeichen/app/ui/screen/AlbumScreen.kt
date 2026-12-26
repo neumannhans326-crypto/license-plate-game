@@ -32,6 +32,7 @@ import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -100,8 +101,14 @@ private class AlbumPage(val key: String, val title: String, val entries: List<Al
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-fun AlbumScreen(entries: List<AlbumEntry>, onBack: () -> Unit, onWikipedia: (String) -> Unit) {
+fun AlbumScreen(
+    entries: List<AlbumEntry>,
+    onBack: () -> Unit,
+    onWikipedia: (String) -> Unit,
+    onRemove: (AlbumFund) -> Unit
+) {
     var selectedCode by rememberSaveable { mutableStateOf<String?>(null) }
+    var confirmRemove by rememberSaveable { mutableStateOf(false) }
 
     // "Zuletzt gefunden" first, then one page per Bundesland; the table of contents and the map come before them
     val pages = remember(entries) {
@@ -206,8 +213,25 @@ fun AlbumScreen(entries: List<AlbumEntry>, onBack: () -> Unit, onWikipedia: (Str
     }
 
     val selected = remember(entries, selectedCode) { entries.firstOrNull { it.kuerzel == selectedCode } }
-    if (selected != null) {
-        PlateDialog(selected, onDismiss = { selectedCode = null }, onWikipedia = onWikipedia)
+    val fund = selected?.fund
+    if (selected != null && fund != null && confirmRemove) {
+        RemoveDialog(
+            selected,
+            fund,
+            onCancel = { confirmRemove = false },
+            onConfirm = {
+                confirmRemove = false
+                selectedCode = null
+                onRemove(fund)
+            }
+        )
+    } else if (selected != null) {
+        PlateDialog(
+            selected,
+            onDismiss = { selectedCode = null },
+            onWikipedia = onWikipedia,
+            onRemove = { confirmRemove = true }
+        )
     }
 }
 
@@ -434,9 +458,34 @@ private fun Sticker(code: String) {
     }
 }
 
+/** Asks before a find is struck from the album, because its points are lost with it. */
+@Composable
+private fun RemoveDialog(entry: AlbumEntry, fund: AlbumFund, onCancel: () -> Unit, onConfirm: () -> Unit) {
+    // no line break between the number and the word
+    val points = if (entry.punkte == 1) "1\u00A0Punkt" else "${entry.punkte}\u00A0Punkte"
+    // a deleted player has no points left to lose
+    val loss = if (fund.playerColor != null) " ${fund.playerName} verliert $points." else ""
+    AlertDialog(
+        onDismissRequest = onCancel,
+        title = { Text("${entry.kuerzel} entfernen?") },
+        text = { Text("Das Kennzeichen wird aus dem Sammelalbum gestrichen.$loss") },
+        confirmButton = {
+            TextButton(onClick = onConfirm) { Text("Entfernen", color = MaterialTheme.colorScheme.error) }
+        },
+        dismissButton = {
+            TextButton(onClick = onCancel) { Text("Abbrechen") }
+        }
+    )
+}
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun PlateDialog(entry: AlbumEntry, onDismiss: () -> Unit, onWikipedia: (String) -> Unit) {
+private fun PlateDialog(
+    entry: AlbumEntry,
+    onDismiss: () -> Unit,
+    onWikipedia: (String) -> Unit,
+    onRemove: () -> Unit
+) {
     val fund = entry.fund
     val region = if (entry.bundesland == "bundesweit") "Bundesweit" else entry.bundesland
     val points = if (entry.punkte == 1) "1 Punkt" else "${entry.punkte} Punkte"
@@ -484,6 +533,7 @@ private fun PlateDialog(entry: AlbumEntry, onDismiss: () -> Unit, onWikipedia: (
                         horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)
                     ) {
                         if (fund != null) DialogButton("Wikipedia", ink) { onWikipedia(entry.stadt) }
+                        if (fund != null) DialogButton("Entfernen", ink, onRemove)
                         DialogButton("Schließen", ink, onDismiss)
                     }
                 }

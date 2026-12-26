@@ -47,7 +47,14 @@ data class AlbumEntry(
     val facts: CodeFacts? = null
 )
 
-data class AlbumFund(val playerName: String, val playerColor: Color?, val timestamp: Long)
+/** [playerColor] is null if the player has been deleted. */
+data class AlbumFund(
+    val scanId: Long,
+    val playerId: Long,
+    val playerName: String,
+    val playerColor: Color?,
+    val timestamp: Long
+)
 
 class MainViewModel(
     private val database: AppDatabase,
@@ -81,7 +88,7 @@ class MainViewModel(
                     punkte = scan?.punkte ?: kennzeichenRepository.calculatePunkte(entry),
                     fund = scan?.let {
                         val player = playerById[it.playerId]
-                        AlbumFund(player?.name ?: UNKNOWN_PLAYER, player?.color, it.timestamp)
+                        AlbumFund(it.id, it.playerId, player?.name ?: UNKNOWN_PLAYER, player?.color, it.timestamp)
                     },
                     facts = statistik[entry.kuerzel]
                 )
@@ -189,6 +196,11 @@ class MainViewModel(
                 undoing = false
             }
         }
+    }
+
+    /** Strikes a find from the album; whoever found it loses the points it gave. */
+    fun removeFind(fund: AlbumFund) {
+        viewModelScope.launch { scannedRepository.undo(fund.scanId, fund.playerId) }
     }
 
     fun dismissScanResult(next: Screen) {

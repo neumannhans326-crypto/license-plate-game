@@ -134,7 +134,8 @@ fun KennzeichenAppScreen(viewModel: MainViewModel) {
             page.screen == Screen.ALBUM -> AlbumScreen(
                 entries = album,
                 onBack = { viewModel.screen = Screen.STANDINGS },
-                onWikipedia = { openWikipedia(context, it) }
+                onWikipedia = { openWikipedia(context, it) },
+                onRemove = viewModel::removeFind
             )
             page.screen == Screen.INPUT && player != null -> KennzeichenInputScreen(
                 player = player,
