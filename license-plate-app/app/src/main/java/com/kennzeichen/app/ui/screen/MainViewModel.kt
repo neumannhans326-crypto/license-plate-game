@@ -25,7 +25,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.util.Locale
 
-enum class Screen { STANDINGS, ADD_PLAYERS, INPUT, ALBUM, SCAN }
+enum class Screen { STANDINGS, ADD_PLAYERS, INPUT, ALBUM, SCAN, SETTINGS }
 
 sealed interface ScanResult {
     data class Success(

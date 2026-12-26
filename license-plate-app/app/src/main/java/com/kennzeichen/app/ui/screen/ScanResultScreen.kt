@@ -41,6 +41,7 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.kennzeichen.app.data.database.KennzeichenEntity
+import com.kennzeichen.app.ui.AppSettings
 import com.kennzeichen.app.ui.Rarity
 import com.kennzeichen.app.ui.component.ArrowSign
 import com.kennzeichen.app.ui.component.Confetti
@@ -68,6 +69,7 @@ fun ScanResultScreen(
     var celebrated by rememberSaveable(result) { mutableStateOf(false) }
     val fresh = remember(result) { !celebrated }
     val context = LocalContext.current
+    val confettiOn = remember { AppSettings.confetti(context) }
     LaunchedEffect(result) {
         if (!celebrated) {
             vibrateFor(context, result)
@@ -103,7 +105,7 @@ fun ScanResultScreen(
                 }
             }
         }
-        if (result is ScanResult.Success && fresh) {
+        if (result is ScanResult.Success && fresh && confettiOn) {
             val confetti = Rarity.of(result.punkte).confetti
             if (confetti > 0) {
                 key(result) { Confetti(confetti, Modifier.fillMaxSize()) }
@@ -268,6 +270,7 @@ private fun MessageSign(title: String, message: String) {
 /** Longer and stronger buzz for rarer plates. */
 @Suppress("DEPRECATION")
 private fun vibrateFor(context: Context, result: ScanResult) {
+    if (!AppSettings.vibration(context)) return
     val vibrator = context.getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator ?: return
     if (!vibrator.hasVibrator()) return
     // pairs of pause and buzz in milliseconds

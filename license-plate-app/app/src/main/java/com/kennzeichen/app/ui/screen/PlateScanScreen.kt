@@ -76,6 +76,7 @@ import com.google.mlkit.vision.common.InputImage
 import android.graphics.Rect as AndroidRect
 import com.google.mlkit.vision.text.TextRecognition
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
+import com.kennzeichen.app.ui.AppSettings
 import com.kennzeichen.app.ui.OcrBox
 import com.kennzeichen.app.ui.OcrElement
 import com.kennzeichen.app.ui.OcrSymbol
@@ -371,6 +372,7 @@ private fun AndroidRect.toOcrBox() = OcrBox(left.toFloat(), top.toFloat(), right
 /** A short tap: the plate has been read. */
 @Suppress("DEPRECATION")
 private fun buzz(context: Context) {
+    if (!AppSettings.vibration(context)) return
     val vibrator = context.getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator ?: return
     if (!vibrator.hasVibrator()) return
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {

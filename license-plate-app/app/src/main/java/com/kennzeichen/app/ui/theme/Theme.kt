@@ -43,10 +43,13 @@ object SignColors {
 val SignFont = FontFamily(Font(R.font.ddin_condensed_bold, FontWeight.Bold))
 private val TextFont = FontFamily(Font(R.font.ddin_bold, FontWeight.Bold))
 
-/** Day or night on the road. [toggle] is what a tap on the sun or the moon does. */
-class DayNight(val night: Boolean, val toggle: () -> Unit)
+/**
+ * Day or night on the road. [choice] is true for night, false for day and null to follow the system;
+ * [choose] sets it. [toggle] is what a tap on the sun or the moon does.
+ */
+class DayNight(val night: Boolean, val choice: Boolean?, val choose: (Boolean?) -> Unit, val toggle: () -> Unit)
 
-val LocalDayNight = staticCompositionLocalOf { DayNight(false) {} }
+val LocalDayNight = staticCompositionLocalOf { DayNight(false, null, {}, {}) }
 
 /**
  * Colors of the signs. By night they keep their colors, only darker: outdoors and in the detail dialog
@@ -145,19 +148,20 @@ private val RoadShapes = Shapes(
     extraLarge = RoundedCornerShape(8.dp)
 )
 
-/** Follows the system until the player taps the sun or the moon; that choice is remembered. */
+/** Follows the system until the player taps the sun or the moon or picks a look in the settings; that choice is remembered. */
 @Composable
 fun RoadTripTheme(content: @Composable () -> Unit) {
     val prefs = LocalContext.current.let { remember { it.getSharedPreferences("look", Context.MODE_PRIVATE) } }
     val system = isSystemInDarkTheme()
     var choice by remember { mutableStateOf(if (prefs.contains(NIGHT)) prefs.getBoolean(NIGHT, false) else null) }
     val night = choice ?: system
-    val dayNight = remember(night, system) {
-        DayNight(night) {
-            // back to what the system uses means: follow the system again
-            choice = (!night).takeIf { it != system }
-            prefs.edit().apply { choice?.let { putBoolean(NIGHT, it) } ?: remove(NIGHT) }.apply()
+    val dayNight = remember(choice, system) {
+        val choose = { picked: Boolean? ->
+            choice = picked
+            prefs.edit().apply { picked?.let { putBoolean(NIGHT, it) } ?: remove(NIGHT) }.apply()
         }
+        // back to what the system uses means: follow the system again
+        DayNight(night, choice, choose) { choose((!night).takeIf { it != system }) }
     }
 
     CompositionLocalProvider(LocalDayNight provides dayNight) {

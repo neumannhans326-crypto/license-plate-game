@@ -41,6 +41,7 @@ import com.kennzeichen.app.ui.screen.PlayerSetupScreen
 import com.kennzeichen.app.ui.screen.ScanResult
 import com.kennzeichen.app.ui.screen.ScanResultScreen
 import com.kennzeichen.app.ui.screen.Screen
+import com.kennzeichen.app.ui.screen.SettingsScreen
 import com.kennzeichen.app.ui.theme.RoadTripTheme
 import com.kennzeichen.app.ui.viewmodel.PlayerSetupViewModel
 import kotlinx.coroutines.launch
@@ -137,6 +138,9 @@ fun KennzeichenAppScreen(viewModel: MainViewModel) {
                 onWikipedia = { openWikipedia(context, it) },
                 onRemove = viewModel::removeFind
             )
+            page.screen == Screen.SETTINGS -> SettingsScreen(
+                onBack = { viewModel.screen = Screen.STANDINGS }
+            )
             page.screen == Screen.INPUT && player != null -> KennzeichenInputScreen(
                 player = player,
                 inputText = viewModel.inputText,
@@ -166,7 +170,8 @@ fun KennzeichenAppScreen(viewModel: MainViewModel) {
                     viewModel.screen = Screen.STANDINGS
                     viewModel.deletePlayer(id)
                 },
-                onOpenAlbum = { viewModel.screen = Screen.ALBUM }
+                onOpenAlbum = { viewModel.screen = Screen.ALBUM },
+                onOpenSettings = { viewModel.screen = Screen.SETTINGS }
             )
         }
     }

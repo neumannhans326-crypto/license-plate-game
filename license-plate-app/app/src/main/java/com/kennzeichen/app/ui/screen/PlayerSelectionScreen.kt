@@ -40,6 +40,7 @@ import com.kennzeichen.app.ui.PlayerStanding
 import com.kennzeichen.app.ui.component.ArrowSign
 import com.kennzeichen.app.ui.component.PlayerBadge
 import com.kennzeichen.app.ui.component.Roadside
+import com.kennzeichen.app.ui.component.SettingsSticker
 import com.kennzeichen.app.ui.component.Sign
 import com.kennzeichen.app.ui.theme.LocalSignTones
 
@@ -51,14 +52,15 @@ fun PlayerSelectionScreen(
     onPlayerClick: (Long) -> Unit,
     onAddPlayer: () -> Unit,
     onDeletePlayer: (Long) -> Unit,
-    onOpenAlbum: () -> Unit
+    onOpenAlbum: () -> Unit,
+    onOpenSettings: () -> Unit
 ) {
     var deleteId by rememberSaveable { mutableStateOf<Long?>(null) }
     // little room for text (narrow phone or large font): use the smaller sign lettering
     val compact = LocalConfiguration.current.screenWidthDp / LocalDensity.current.fontScale < 320f
 
     Roadside {
-        RankingSign(standings, compact, onPlayerClick, onDelete = { deleteId = it })
+        RankingSign(standings, compact, onPlayerClick, onDelete = { deleteId = it }, onOpenSettings = onOpenSettings)
         AlbumSign(foundCount, totalCount, compact, onOpenAlbum)
         if (standings.size < MAX_PLAYERS) {
             ArrowSign("Kind dazu", onAddPlayer, color = LocalSignTones.current.white, contentColor = LocalSignTones.current.onWhite)
@@ -92,18 +94,23 @@ private fun RankingSign(
     standings: List<PlayerStanding>,
     compact: Boolean,
     onPlayerClick: (Long) -> Unit,
-    onDelete: (Long) -> Unit
+    onDelete: (Long) -> Unit,
+    onOpenSettings: () -> Unit
 ) {
     val tones = LocalSignTones.current
     Sign(tones.blue, tones.onBlue, Modifier.fillMaxWidth()) {
         Column(Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
-            Text(
-                "Spielerliste",
-                style = MaterialTheme.typography.headlineLarge,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.padding(start = 22.dp, end = 22.dp, top = 12.dp, bottom = 8.dp)
-            )
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    "Spielerliste",
+                    style = MaterialTheme.typography.headlineLarge,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f).padding(start = 22.dp, end = 4.dp, top = 12.dp, bottom = 8.dp)
+                )
+                // level with the lettering, inside the border line
+                SettingsSticker(onOpenSettings, Modifier.padding(top = 4.dp, end = 10.dp))
+            }
             // divider from border line to border line
             Box(
                 Modifier
