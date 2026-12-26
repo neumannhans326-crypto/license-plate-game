@@ -14,6 +14,13 @@ android {
         targetSdk = 34
         versionCode = 13
         versionName = "1.2.0"
+
+        // the text recognition brings a large library per processor type: only those of phones.
+        // For an emulator build with -PemulatorAbi
+        ndk {
+            abiFilters += listOf("arm64-v8a", "armeabi-v7a")
+            if (project.hasProperty("emulatorAbi")) abiFilters += "x86_64"
+        }
     }
 
     buildTypes {

@@ -70,6 +70,7 @@ sh gradlew assembleDebug        # or ./gradlew if the file is executable
 ```
 
 The APK is written to `license-plate-app/app/build/outputs/apk/debug/app-debug.apk`.
+It runs on phones with ARM processors; for an x86_64 emulator add `-PemulatorAbi` to the command.
 
 On the first start the app copies the 736 license plate codes from
 `assets/kennzeichen.csv` into the Room database. The launcher icons are checked
