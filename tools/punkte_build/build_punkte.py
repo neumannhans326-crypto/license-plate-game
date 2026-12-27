@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds license-plate-app/app/src/main/assets/punkte.csv (points per plate code).
+"""Fills the column "Punkte" of license-plate-app/app/src/main/assets/kennzeichen.csv (points per plate code).
 
 Points = rarity (number of registered vehicles carrying the code) plus fixed
 values for codes with a special meaning. BÜS is the maximum with 100 points.
@@ -130,6 +130,18 @@ def read_towns():
         return {r["Kürzel"]: r["Stadt"] for r in csv.DictReader(f, delimiter=";")}
 
 
+def write_points(points):
+    """sets the column "Punkte", all other columns stay as they are"""
+    path = os.path.join(ASSETS, "kennzeichen.csv")
+    with open(path, encoding="utf-8-sig") as f:
+        header, *rows = [line.split(";") for line in f.read().splitlines()]
+    code, column = header.index("Kürzel"), header.index("Punkte")
+    for row in rows:
+        row[column] = str(points[row[code]])
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.writelines(";".join(row) + "\n" for row in [header, *rows])
+
+
 def count_vehicles(districts, old, town):
     """code -> vehicles; also returns the districts that no current code belongs to"""
     by_name = collections.defaultdict(list)
@@ -202,9 +214,7 @@ def main():
             assert vehicles[code] > 0, (code, vehicles[code])
             points[code] = next((p for limit, p in TIERS if vehicles[code] < limit), 1)
 
-    with open(os.path.join(ASSETS, "punkte.csv"), "w", encoding="utf-8", newline="\n") as f:
-        f.write("Kürzel;Punkte\n")
-        f.writelines(f"{c};{p}\n" for c, p in points.items())
+    write_points(points)
 
     print(len(points), "codes,", dict(sorted(collections.Counter(points.values()).items())))
     print("districts without current code:", [(k, districts[k][0]) for k in sorted(unused)])

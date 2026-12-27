@@ -9,7 +9,7 @@ import java.io.File
 class PunkteTest {
 
     private val assets = File("src/main/assets")
-    private val punkte = File(assets, "punkte.csv").useLines { DataLoader.parsePunkte(it) }
+    private val punkte = File(assets, "kennzeichen.csv").useLines { DataLoader.parsePunkte(it) }
 
     @Test
     fun everyCodeHasPoints() {

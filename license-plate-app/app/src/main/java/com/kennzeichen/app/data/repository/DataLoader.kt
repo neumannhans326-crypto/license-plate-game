@@ -55,9 +55,9 @@ class DataLoader(private val context: Context) {
         }
     }
 
-    /** Points per plate code from assets/punkte.csv (small file, header row first). */
+    /** Points per plate code from the column "Punkte" of assets/kennzeichen.csv. */
     fun loadPunkte(): Map<String, Int> =
-        context.assets.open("punkte.csv").bufferedReader().useLines { parsePunkte(it) }
+        context.assets.open("kennzeichen.csv").bufferedReader().useLines { parsePunkte(it) }
 
     /** Facts per plate code from assets/statistik.csv; the special codes have none. */
     fun loadStatistik(): Map<String, CodeFacts> =
@@ -71,11 +71,13 @@ class DataLoader(private val context: Context) {
     private fun String?.toBooleanStrict(): Boolean = this?.trim().equals("true", ignoreCase = true)
 
     companion object {
-        fun parsePunkte(lines: Sequence<String>): Map<String, Int> =
-            lines.drop(1).filter { it.isNotBlank() }.associate { line ->
-                val (kuerzel, punkte) = line.split(';')
-                kuerzel.trim() to punkte.trim().toInt()
-            }
+        fun parsePunkte(lines: Sequence<String>): Map<String, Int> {
+            val rows = lines.filter { it.isNotBlank() }.map { line -> line.split(';').map { it.trim() } }.iterator()
+            val header = rows.next()
+            val kuerzel = header.indexOf("Kürzel")
+            val punkte = header.indexOf("Punkte")
+            return rows.asSequence().associate { it[kuerzel] to it[punkte].toInt() }
+        }
 
         fun parseStatistik(lines: Sequence<String>): Map<String, CodeFacts> =
             lines.drop(1).filter { it.isNotBlank() }.associate { line ->

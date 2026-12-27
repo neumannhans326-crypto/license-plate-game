@@ -38,7 +38,7 @@ class KennzeichenRepository(
     }
 
     /**
-     * Points from assets/punkte.csv (see tools/punkte_build): 1-10 by number of
+     * Points from the column "Punkte" of assets/kennzeichen.csv (see tools/punkte_build): 1-10 by number of
      * registered vehicles, 15 or 25 for very rare codes, fixed values for codes with
      * a special meaning, 100 for BÜS as the maximum.
      */

@@ -56,8 +56,7 @@ license-plate-app/
 │   │   │   ├── component/              # Signs, plates, backgrounds, confetti
 │   │   │   ├── theme/                  # Colors, type, shapes
 │   │   │   ├── viewmodel/              # ViewModels
-│   │   ├── assets/kennzeichen.csv      # KBA Data
-│   │   ├── assets/punkte.csv           # Points per code
+│   │   ├── assets/kennzeichen.csv      # KBA Data and points per code
 │   │   ├── assets/karte.txt            # Map of the districts as triangles
 │   │   ├── assets/statistik.csv        # Facts per code
 ```
@@ -85,7 +84,7 @@ python3 tools/generate_icons.py   # requires Pillow
 
 ## Data sources
 
-The points in `assets/punkte.csv` are calculated by `tools/punkte_build/build_punkte.py` from:
+The points in `assets/kennzeichen.csv` (column `Punkte`) are calculated by `tools/punkte_build/build_punkte.py` from:
 
 - Datenquelle: Kraftfahrt-Bundesamt, [Bestand nach Zulassungsbezirken (FZ 1)](https://www.kba.de/DE/Statistik/Produktkatalog/produkte/Fahrzeuge/fz1_b_uebersicht.html),
   1 January 2026, retrieved 25 December 2026; [Datenlizenz by-2-0](https://www.govdata.de/dl-de/by-2-0); eigene Berechnung (data changed)
