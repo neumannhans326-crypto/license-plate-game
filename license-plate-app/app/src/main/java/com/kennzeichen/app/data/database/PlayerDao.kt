@@ -48,4 +48,7 @@ interface PlayerDao {
 
     @Query("UPDATE players SET punktzahl = :punkte WHERE id = :id")
     suspend fun setPoints(id: Long, punkte: Int)
+
+    @Query("UPDATE players SET punktzahl = 0")
+    suspend fun resetPoints()
 }

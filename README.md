@@ -18,7 +18,7 @@ Android app for kids to collect license plates during car trips.
 
 - Enter player names (1–6 kids/players)
 - Every screen is made of German road signs; day and night mode, switched by tapping the sun or the moon
-- Settings behind the inspection sticker on the player list: vibration, confetti and day, night or automatic look
+- Settings behind the inspection sticker on the player list: vibration, confetti, day, night or automatic look, and deleting all progress
 - Standings: a motorway sign with all players ranked by points
 - Plate entry with the device's native system keyboard
 - Or scan the plate with the camera: the code is read on the device (offline, no image is saved or sent) and only

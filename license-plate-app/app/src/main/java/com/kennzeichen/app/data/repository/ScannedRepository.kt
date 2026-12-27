@@ -44,8 +44,13 @@ class ScannedRepository(private val database: AppDatabase) {
         }
     }
 
-    suspend fun deleteAll() {
-        dao.deleteAll()
+    /** Empties the album and sets all points to zero, all or nothing. The players stay. */
+    suspend fun resetProgress() {
+        database.withTransaction {
+            dao.deleteAll()
+            database.kennzeichenDao().markAllAsNotFound()
+            database.playerDao().resetPoints()
+        }
     }
 
     fun getTotalPoints(): Flow<Int?> = dao.getTotalPoints()

@@ -139,7 +139,8 @@ fun KennzeichenAppScreen(viewModel: MainViewModel) {
                 onRemove = viewModel::removeFind
             )
             page.screen == Screen.SETTINGS -> SettingsScreen(
-                onBack = { viewModel.screen = Screen.STANDINGS }
+                onBack = { viewModel.screen = Screen.STANDINGS },
+                onResetProgress = viewModel::resetProgress
             )
             page.screen == Screen.INPUT && player != null -> KennzeichenInputScreen(
                 player = player,

@@ -16,6 +16,7 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
@@ -23,10 +24,12 @@ import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -49,12 +52,13 @@ import com.kennzeichen.app.ui.theme.LocalSignTones
 /** The looks to choose from, with the value of [com.kennzeichen.app.ui.theme.DayNight.choice]. */
 private val Looks = listOf("Automatisch" to null, "Tag" to false, "Nacht" to true)
 
-/** Vibration, confetti and day or night on a blue road sign. Changes apply at once. */
+/** Vibration, confetti, day or night and a fresh start on a blue road sign. Changes apply at once. */
 @Composable
-fun SettingsScreen(onBack: () -> Unit) {
+fun SettingsScreen(onBack: () -> Unit, onResetProgress: () -> Unit) {
     val context = LocalContext.current
     var vibration by remember { mutableStateOf(AppSettings.vibration(context)) }
     var confetti by remember { mutableStateOf(AppSettings.confetti(context)) }
+    var askReset by rememberSaveable { mutableStateOf(false) }
     val dayNight = LocalDayNight.current
 
     BackHandler(onBack = onBack)
@@ -99,10 +103,46 @@ fun SettingsScreen(onBack: () -> Unit) {
                         LookRow(name, dayNight.choice == choice) { dayNight.choose(choice) }
                     }
                 }
+
+                Sign(
+                    tones.red, tones.onBlue,
+                    Modifier.fillMaxWidth().padding(top = 14.dp, bottom = 8.dp),
+                    onClick = { askReset = true }
+                ) {
+                    Box(Modifier.fillMaxWidth().heightIn(min = 60.dp), contentAlignment = Alignment.Center) {
+                        Text(
+                            "Fortschritt löschen",
+                            style = MaterialTheme.typography.titleMedium,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.padding(horizontal = 18.dp, vertical = 12.dp)
+                        )
+                    }
+                }
             }
         }
 
         ArrowSign("Zurück", onBack, color = tones.white, contentColor = tones.onWhite)
+    }
+
+    if (askReset) {
+        AlertDialog(
+            onDismissRequest = { askReset = false },
+            title = { Text("Fortschritt löschen?") },
+            text = {
+                Text("Alle Punkte und alle gefundenen Kennzeichen im Album gehen verloren. Die Kinder bleiben in der Spielerliste. Das lässt sich nicht rückgängig machen.")
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    askReset = false
+                    onResetProgress()
+                }) {
+                    Text("Löschen", color = MaterialTheme.colorScheme.error)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { askReset = false }) { Text("Abbrechen") }
+            }
+        )
     }
 }
 

@@ -203,6 +203,14 @@ class MainViewModel(
         viewModelScope.launch { scannedRepository.undo(fund.scanId, fund.playerId) }
     }
 
+    /** Deletes all finds and points and returns to the player list, where everyone is back at zero. */
+    fun resetProgress() {
+        viewModelScope.launch {
+            scannedRepository.resetProgress()
+            screen = Screen.STANDINGS
+        }
+    }
+
     fun dismissScanResult(next: Screen) {
         scanResult = null
         inputText = ""

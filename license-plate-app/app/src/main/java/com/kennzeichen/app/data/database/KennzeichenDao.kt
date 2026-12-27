@@ -58,6 +58,9 @@ interface KennzeichenDao {
     @Query("UPDATE kennzeichen SET istGefunden = 0, gefundenAm = NULL, fundort = NULL, notiz = NULL WHERE kuerzel = :kuerzel")
     suspend fun markAsNotFound(kuerzel: String)
 
+    @Query("UPDATE kennzeichen SET istGefunden = 0, gefundenAm = NULL, fundort = NULL, notiz = NULL")
+    suspend fun markAllAsNotFound()
+
     @Query("DELETE FROM kennzeichen")
     suspend fun deleteAll()
 }
