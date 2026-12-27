@@ -25,7 +25,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.kennzeichen.app.ui.theme.LocalDayNight
-import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
 import kotlin.random.Random
@@ -121,39 +120,44 @@ fun Modifier.paper(): Modifier = picture("paper", LocalDayNight.current.night) {
 }
 
 /**
- * Low poly crescent with a radius of one, y upwards: two rings of flat triangles between the round edge and
- * the elliptic line of shadow, pointed at both ends and tilted so that the lit side faces up and to the right.
+ * Low poly ball with a radius of one, y upwards, whose [colors] run from the shaded to the lit side. [ambient] is
+ * the light of the shaded side from 0 to 1 and [noise] how much the triangles differ from each other.
  */
-private val Crescent: List<Facet> by lazy {
-    val steps = 9
-    val tilt = 25.0 * PI / 180
-    val random = Random(11)
-    // 0 is the line of shadow, 1 the round edge; a third of the disc is lit
-    val rows = List(steps + 1) { i ->
-        val t = PI * (i.toDouble() / steps - 0.5)
-        listOf(0f, 0.55f, 1f).map { across ->
-            val bend = if (across == 0.55f) (random.nextFloat() - 0.5f) * 0.3f else 0f
-            val x = cos(t) * (0.3 + 0.7 * (across + bend))
-            val y = sin(t)
-            Vec((x * cos(tilt) - y * sin(tilt)).toFloat(), (x * sin(tilt) + y * cos(tilt)).toFloat(), 0f)
-        }
+private fun litBall(parts: Int, colors: List<Color>, towardsLight: Vec, ambient: Float, noise: Float): List<Facet> {
+    val random = Random(3)
+    val ball = Ball(parts)
+    // turned a little, so that no corner points straight at the viewer
+    val points = ball.corners.map { p ->
+        val x = p.x * cos(0.5f) - p.z * sin(0.5f)
+        val z = p.x * sin(0.5f) + p.z * cos(0.5f)
+        Vec(x, p.y * cos(0.35f) - z * sin(0.35f), p.y * sin(0.35f) + z * cos(0.35f))
     }
-    val dim = Color(0xFFCDC29F)
-    val bright = Color(0xFFFFF7DE)
-    fun facet(a: Vec, b: Vec, c: Vec, light: Float) =
-        Facet(a, b, c, mix(dim, bright, (light + (random.nextFloat() - 0.5f) * 0.4f).coerceIn(0f, 1f)).toArgb())
-    (0 until steps).flatMap { i ->
-        val low = rows[i]
-        val high = rows[i + 1]
-        (0..1).flatMap { ring ->
-            val light = if (ring == 0) 0.35f else 0.8f
-            listOf(
-                facet(low[ring], low[ring + 1], high[ring + (i + ring) % 2], light),
-                facet(high[ring], low[ring + (i + ring + 1) % 2], high[ring + 1], light)
-            )
-        }
+    return ball.faces.mapNotNull { (i, j, k) ->
+        val a = points[i]; val b = points[j]; val c = points[k]
+        val normal = (b - a).cross(c - a).unit()
+        if (normal.z <= 0f) return@mapNotNull null
+        val light = ambient + (1f - ambient) * normal.dot(towardsLight).coerceAtLeast(0f) + (random.nextFloat() - 0.5f) * noise
+        val step = light.coerceIn(0f, 1f) * (colors.size - 1)
+        val from = step.toInt().coerceAtMost(colors.size - 2)
+        Facet(a, b, c, mix(colors[from], colors[from + 1], step - from).toArgb())
     }
 }
+
+private val SunBall by lazy {
+    litBall(2, listOf(Color(0xFFE08A1E), Color(0xFFF6B838), Color(0xFFFFDC6E), Color(0xFFFFF8DC)), Sun, 0.32f, 0.12f)
+}
+
+/** The unlit side is almost as dark as the night sky. */
+private val MoonBall by lazy {
+    val light = Vec(0.72f, 0.6f, 0.35f).unit()
+    litBall(3, listOf(Color(0xFF1B2738), Color(0xFF3A4A63), Color(0xFFCDC29F), Color(0xFFFFF9E6)), light, 0.02f, 0.1f)
+}
+
+/** Wide glow of the sun: almost white at the edge of the ball, which covers the inner 0.41 of it. */
+private val SunGlow = arrayOf(
+    0.3f to Color(0xFFFFF9DC), 0.45f to Color(0xD9FFEFA8), 0.65f to Color(0x66FFE590), 1f to Color(0x00FFE08A)
+)
+private val MoonGlow = arrayOf(0f to Color(0x55DCE6F5), 0.5f to Color(0x1ADCE6F5), 1f to Color(0x00DCE6F5))
 
 /** Sun by day, moon by night. A tap switches between the two. */
 @Composable
@@ -170,28 +174,17 @@ fun SunMoonButton(modifier: Modifier = Modifier) {
                 onClick = dayNight.toggle
             )
             .drawWithCache {
-                val center = Offset(size.width / 2, size.height / 2)
-                val r = 17.dp.toPx()
-                val glow = size.minDimension / 2
-                if (dayNight.night) {
-                    val moon = 19.dp.toPx()
-                    // the glow comes from the lit side only, not from the whole disc
-                    val lit = center + Offset(moon * 0.55f, -moon * 0.25f)
-                    val reach = glow - (lit - center).getDistance()
-                    val halo = Brush.radialGradient(listOf(Color(0x55DCE6F5), Color(0x1ADCE6F5), Color.Transparent), lit, reach)
-                    val painter = FacetPainter()
-                    val facets = Crescent.toMutableList()
-                    onDrawBehind {
-                        drawCircle(halo, reach, lit)
-                        // earthshine: the dark part is barely there
-                        drawCircle(Color(0x128FA6D8), moon)
-                        drawIntoCanvas { painter.draw(it.nativeCanvas, facets, center, moon) }
-                    }
-                } else {
-                    onDrawBehind {
-                        drawCircle(Brush.radialGradient(listOf(Color(0xCCFFF6D0), Color(0x55FFEFB0), Color.Transparent), center, glow), glow)
-                        drawCircle(Brush.radialGradient(listOf(Color.White, Color(0xFFFFE79A)), center, r), r)
-                    }
+                val night = dayNight.night
+                val r = (if (night) 17.dp else 16.dp).toPx()
+                val reach = if (night) size.minDimension / 2 else r / 0.414f
+                // far enough down that the glow is not cut off at the upper edge of a scrolling screen
+                val center = Offset(size.width / 2, maxOf(size.height / 2, reach))
+                val glow = Brush.radialGradient(*(if (night) MoonGlow else SunGlow), center = center, radius = reach)
+                val painter = FacetPainter()
+                val facets = (if (night) MoonBall else SunBall).toMutableList()
+                onDrawBehind {
+                    drawCircle(glow, reach, center)
+                    drawIntoCanvas { painter.draw(it.nativeCanvas, facets, center, r) }
                 }
             }
     )
