@@ -6,22 +6,23 @@ Android app for kids to collect license plates during car trips.
 
 <table>
   <tr>
-    <td align="center" valign="top" width="20%"><img src="docs/screenshots/start.png" alt="Start screen: Who is in the car?"><br><b>Start screen</b><br>Who is in the car?</td>
-    <td align="center" valign="top" width="20%"><img src="docs/screenshots/players.png" alt="Leaderboard: Players ranked by points"><br><b>Leaderboard</b><br>Players ranked by points</td>
-    <td align="center" valign="top" width="20%"><img src="docs/screenshots/input.png" alt="Entry: Type the code"><br><b>Entry</b><br>Type the code</td>
-    <td align="center" valign="top" width="20%"><img src="docs/screenshots/scan.png" alt="Scanning: Or read it with the camera"><br><b>Scanning</b><br>Or read it with the camera</td>
-    <td align="center" valign="top" width="20%"><img src="docs/screenshots/result.png" alt="Result: Origin, map and points"><br><b>Result</b><br>Origin, map and points</td>
+    <td align="center" valign="top" width="33%"><img width="240" src="docs/screenshots/start.png" alt="Start screen: Who is in the car?"><br><b>Start screen</b><br>Who is in the car?</td>
+    <td align="center" valign="top" width="33%"><img width="240" src="docs/screenshots/players.png" alt="Leaderboard: Players ranked by points"><br><b>Leaderboard</b><br>Players ranked by points</td>
+    <td align="center" valign="top" width="33%"><img width="240" src="docs/screenshots/input.png" alt="Entry: Type the code"><br><b>Entry</b><br>Type the code</td>
   </tr>
   <tr>
-    <td align="center" valign="top" width="20%"><img src="docs/screenshots/album.png" alt="Sticker album: All finds, newest first"><br><b>Sticker album</b><br>All finds, newest first</td>
-    <td align="center" valign="top" width="20%"><img src="docs/screenshots/album-state.png" alt="Federal state: One page and map per state"><br><b>Federal state</b><br>One page and map per state</td>
-    <td align="center" valign="top" width="20%"><img src="docs/screenshots/map.png" alt="Map of Germany: Progress per district"><br><b>Map of Germany</b><br>Progress per district</td>
-    <td align="center" valign="top" width="20%"><img src="docs/screenshots/settings.png" alt="Settings: Vibration, confetti, look"><br><b>Settings</b><br>Vibration, confetti, look</td>
-    <td align="center" valign="top" width="20%"><img src="docs/screenshots/night.png" alt="Night mode: Tap the sun or the moon"><br><b>Night mode</b><br>Tap the sun or the moon</td>
+    <td align="center" valign="top" width="33%"><img width="240" src="docs/screenshots/result.png" alt="Result: Origin, map and points"><br><b>Result</b><br>Origin, map and points</td>
+    <td align="center" valign="top" width="33%"><img width="240" src="docs/screenshots/album.png" alt="Sticker album: All finds, newest first"><br><b>Sticker album</b><br>All finds, newest first</td>
+    <td align="center" valign="top" width="33%"><img width="240" src="docs/screenshots/album-state.png" alt="Federal state: One page and map per state"><br><b>Federal state</b><br>One page and map per state</td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="33%"><img width="240" src="docs/screenshots/map.png" alt="Map of Germany: Progress per district"><br><b>Map of Germany</b><br>Progress per district</td>
+    <td align="center" valign="top" width="33%"><img width="240" src="docs/screenshots/settings.png" alt="Settings: Vibration, confetti, look"><br><b>Settings</b><br>Vibration, confetti, look</td>
+    <td align="center" valign="top" width="33%"><img width="240" src="docs/screenshots/night.png" alt="Night mode: Tap the sun or the moon"><br><b>Night mode</b><br>Tap the sun or the moon</td>
   </tr>
 </table>
 
-The players are made up, and the car on the scanning picture is a drawing held in front of the emulator's camera.
+The players are made up.
 
 ## Concept
 
